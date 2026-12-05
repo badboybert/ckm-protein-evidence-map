@@ -1,0 +1,82 @@
+protein	outcome	external_outcome	kidney_marker	platform	eas_protein	eas_outcome	eas_matched	second_signal
+PCSK9	CAD	agree	not applicable	agree	not testable	not testable	inconclusive	inconclusive
+PAM	T2D	agree	not applicable	agree	not testable	not testable	inconclusive	differ
+RAD23B	T2D	agree	not applicable	agree	not testable	not testable	not testable	not testable
+ADM	AF	not applicable	not applicable	not testable	not testable	not testable	not testable	inconclusive
+BRAP	AF	not applicable	not applicable	not testable	not testable	not testable	not testable	not testable
+CCND2	AF	not applicable	not applicable	not testable	not testable	not testable	not testable	not testable
+COL15A1	AF	not applicable	not applicable	agree	agree	not testable	inconclusive	inconclusive
+DPEP1	AF	not applicable	not applicable	agree	not testable	not testable	inconclusive	inconclusive
+DTX3	AF	not applicable	not applicable	not testable	agree	not testable	inconclusive	differ
+FGF5	AF	not applicable	not applicable	not testable	agree	not testable	inconclusive	inconclusive
+FURIN	AF	not applicable	not applicable	not testable	agree	not testable	inconclusive	not testable
+BRAP	CAD	agree	not applicable	not testable	not testable	not testable	not testable	not testable
+CELSR2	CAD	agree	not applicable	not testable	agree	agree	agree	not testable
+FN1	CAD	agree	not applicable	agree	not testable	inconclusive	inconclusive	inconclusive
+FURIN	CAD	agree	not applicable	not testable	agree	agree	inconclusive	not testable
+IL6R	CAD	agree	not applicable	agree	agree	agree	agree	not testable
+NCAN	CAD	inconclusive	not applicable	agree	agree	inconclusive	inconclusive	not testable
+PECAM1	CAD	agree	not applicable	not testable	not testable	agree	not testable	not testable
+TGFB1	CAD	agree	not applicable	not testable	not testable	not testable	differ	seen
+TINAGL1	CAD	inconclusive	not applicable	agree	agree	not testable	not testable	not testable
+BRAP	CKD	not applicable	agree	not testable	not testable	not testable	not testable	not testable
+C2CD2L	CKD	not applicable	agree	not testable	agree	inconclusive	not testable	not testable
+FGF5	CKD	not applicable	agree	not testable	agree	inconclusive	inconclusive	inconclusive
+SDCCAG8	CKD	not applicable	agree	not testable	agree	inconclusive	inconclusive	differ
+CD27	HF	not applicable	not applicable	not testable	agree	inconclusive	inconclusive	not testable
+ABO	Stroke	not applicable	not applicable	not testable	agree	inconclusive	inconclusive	not testable
+BRAP	Stroke	not applicable	not applicable	not testable	not testable	not testable	not testable	not testable
+FURIN	Stroke	not applicable	not applicable	not testable	agree	inconclusive	inconclusive	not testable
+ABO	T2D	agree	not applicable	not testable	agree	agree	agree	not testable
+ARG1	T2D	agree	not applicable	agree	agree	agree	inconclusive	seen
+GALNT3	T2D	agree	not applicable	agree	agree	inconclusive	agree	seen
+GRP	T2D	agree	not applicable	not testable	agree	inconclusive	inconclusive	inconclusive
+IL17RB	T2D	inconclusive	not applicable	not testable	agree	inconclusive	inconclusive	inconclusive
+KCTD5	T2D	inconclusive	not applicable	not testable	not testable	inconclusive	not testable	not testable
+MINDY1	T2D	agree	not applicable	not testable	not testable	not testable	not testable	differ
+NUMB	T2D	inconclusive	not applicable	not testable	not testable	inconclusive	not testable	inconclusive
+PRSS27	T2D	inconclusive	not applicable	agree	not testable	inconclusive	not testable	inconclusive
+RTBDN	T2D	agree	not applicable	not testable	agree	inconclusive	inconclusive	inconclusive
+BRAP	eGFR	not applicable	agree	not testable	not testable	not testable	not testable	not testable
+C2CD2L	eGFR	not applicable	agree	not testable	agree	inconclusive	not testable	not testable
+CPVL	eGFR	not applicable	agree	not testable	agree	inconclusive	inconclusive	not testable
+DNER	eGFR	not applicable	inconclusive	not testable	agree	inconclusive	inconclusive	differ
+FGF5	eGFR	not applicable	agree	not testable	agree	agree	agree	seen
+INHBC	eGFR	not applicable	agree	agree	agree	inconclusive	inconclusive	not testable
+PFKFB2	eGFR	not applicable	agree	not testable	agree	inconclusive	inconclusive	not testable
+SDCCAG8	eGFR	not applicable	agree	not testable	agree	agree	inconclusive	differ
+SMPD3	eGFR	not applicable	inconclusive	not testable	not testable	agree	not testable	not testable
+YOD1	eGFR	not applicable	agree	not testable	not testable	inconclusive	not testable	not testable
+ANXA4	AF	not applicable	not applicable	differ	not testable	not testable	inconclusive	not testable
+FES	AF	not applicable	not applicable	not testable	agree	not testable	not testable	not testable
+PCSK9	AF	not applicable	not applicable	agree	not testable	not testable	inconclusive	inconclusive
+PFKFB2	AF	not applicable	not applicable	not testable	agree	not testable	inconclusive	not testable
+SPON1	AF	not applicable	not applicable	agree	agree	not testable	agree	seen
+TGFB2	AF	not applicable	not applicable	not testable	agree	not testable	not testable	not testable
+FLT1	CAD	agree	not applicable	not testable	not testable	agree	not testable	not testable
+SLC16A1	CAD	inconclusive	not applicable	not testable	agree	inconclusive	inconclusive	differ
+PFKFB2	CKD	not applicable	agree	not testable	agree	inconclusive	inconclusive	not testable
+PLAU	CKD	not applicable	inconclusive	differ	agree	inconclusive	inconclusive	inconclusive
+YOD1	CKD	not applicable	agree	not testable	not testable	inconclusive	not testable	not testable
+AGER	HF	not applicable	not applicable	agree	agree	inconclusive	inconclusive	not testable
+APOE	HF	not applicable	not applicable	inconclusive	agree	inconclusive	inconclusive	inconclusive
+CCL27	HF	not applicable	not applicable	agree	not testable	inconclusive	not testable	inconclusive
+CCND2	HF	not applicable	not applicable	not testable	not testable	not testable	not testable	not testable
+FGR	HF	not applicable	not applicable	agree	agree	inconclusive	not testable	inconclusive
+SLC4A1	HF	not applicable	not applicable	not testable	not testable	inconclusive	not testable	not testable
+VASN	HF	not applicable	not applicable	agree	not testable	not testable	inconclusive	inconclusive
+APOE	NAFLD	not applicable	not applicable	inconclusive	agree	not testable	not testable	inconclusive
+CD40	Stroke	not applicable	not applicable	not testable	agree	inconclusive	inconclusive	inconclusive
+GRK5	Stroke	not applicable	not applicable	not testable	not testable	not testable	not testable	not testable
+TJAP1	Stroke	not applicable	not applicable	not testable	not testable	agree	not testable	not testable
+TMPRSS5	Stroke	not applicable	not applicable	agree	agree	inconclusive	inconclusive	inconclusive
+APOE	T2D	agree	not applicable	inconclusive	agree	agree	inconclusive	not testable
+CCND2	T2D	agree	not applicable	not testable	not testable	inconclusive	not testable	not testable
+LY96	T2D	inconclusive	not applicable	not testable	not testable	inconclusive	not testable	differ
+MSRA	T2D	agree	not applicable	not testable	differ	inconclusive	inconclusive	differ
+ACP1	eGFR	not applicable	agree	differ	agree	inconclusive	not testable	differ
+ADAM15	eGFR	not applicable	agree	not testable	agree	inconclusive	inconclusive	differ
+AK1	eGFR	not applicable	inconclusive	differ	not testable	not testable	not testable	not testable
+GSTA3	eGFR	not applicable	agree	not testable	agree	inconclusive	inconclusive	inconclusive
+MINK1	eGFR	not applicable	inconclusive	not testable	not testable	inconclusive	not testable	not testable
+NECTIN2	eGFR	not applicable	agree	agree	agree	inconclusive	inconclusive	not testable

@@ -1,0 +1,31 @@
+Source	Study or resource (as listed when the search was fixed)	Identifiers	Read
+S1	Zheng J 2020, Nat Genet: phenome-wide MR of the plasma proteome	PMID 32895551	
+S2	Yuan S 2023, Cell Rep Med: proteome-wide MR, T2D and complications (CAD for a subset)	PMID 37652020	
+S3	Xu F 2023, Nat Commun: cross-ancestry cardiometabolic proteome (also item 3)	PMID 36797296	
+S4	Wang JH 2025, Cardiovasc Diabetol: plasma PWAS, cardiovascular diseases	PMID 40751156	
+S5	Ma Q 2026, Nat Commun: circulating proteome in common diseases	PMID 41387722	
+S6	Wang H 2025, Int J Mol Sci: coronary atherosclerosis	DOI 10.3390/ijms26136201	
+S7	Yi M 2025, J Transl Med: PAM and T2D (single protein)	DOI 10.1186/s12967-025-07086-x	
+S8	Mazidi 2026, JACC: China Kadoorie Biobank, ischaemic heart disease (item 3)	DOI 10.1016/j.jacc.2026.05.049	not accessible
+S9	Pozarickij A 2025, medRxiv: China Kadoorie Biobank pQTLs and drug targets (item 3)	Europe PMC PPR758297	not accessible
+S10	Zhou R 2026, Genome Biol (PMID 41606682): SMR and colocalization, cardiometabolic	PMID 41606682	
+S11	Open Targets Platform (GraphQL; release pinned when queried)	https://platform.opentargets.org (release 26.09, queried on 26 November 2026)	
+S12	Zan T 2026, Cardiovasc Diabetol: Olink pQTL screen of age-related diseases, then FGF5 in cardiorenal disease (also item 3: China Kadoorie Biobank)	PMID 42907830	
+S13	Li J 2024, Heliyon: Identification of novel proteins for coronary artery disease by integrating GWAS data and human plasma proteomes	PMID 39386869; DOI 10.1016/j.heliyon.2024.e38036	
+S14	Lee PC 2024, iScience: Instrumental variable and colocalization analyses identify endotrophin and HTRA1 as potential therapeutic targets for coronary artery disease	PMID 38989470; DOI 10.1016/j.isci.2024.110104	
+S15	Yang Y 2026, J Clin Endocrinol Metab: Blood Plasma Proteome-Wide Association Study Implicates New Proteins in Type 2 Diabetes Mellitus Pathogenesis	PMID 40796333; DOI 10.1210/clinem/dgaf462	not accessible
+S16	Yang C 2025, Nat Commun: European and African ancestry-specific plasma protein-QTL and metabolite-QTL analyses identify ancestry-specific T2D effector proteins and metabolites	PMID 40789849; DOI 10.1038/s41467-025-62463-w	
+S17	Charati H 2024, J Cardiovasc Thorac Res: Mendelian randomization reveals plasminogen as a common therapeutic target for myocardial infarction and atrial fibrillation	PMID 40027362; DOI 10.34172/jcvtr.33269	
+S18	Ning Z 2024, Cardiovasc Drugs Ther: Novel Drug Targets for Atrial Fibrillation Identified Through Mendelian Randomization Analysis of the Blood Proteome	PMID 37212950; DOI 10.1007/s10557-023-07467-8	not accessible
+S19	Lin L 2024, BMC Med Genomics: Proteome-wide mendelian randomization investigates potential associations in heart failure and its etiology: emphasis on PCSK9	PMID 38383373; DOI 10.1186/s12920-024-01826-6	
+S20	Moncla LM 2022, BMC Genomics: Mendelian randomization of circulating proteome identifies actionable targets in heart failure	PMID 35964012; DOI 10.1186/s12864-022-08811-2	
+S21	Zhao X 2025, BMC Neurol: Proteome-wide Mendelian randomization and colocalization analysis identify therapeutic targets for stroke	PMID 40596960; DOI 10.1186/s12883-025-04239-9	
+S22	Belbasis L 2026, Commun Med (Lond): Integrative proteogenomic analyses identify plasma proteins that impact the risk of ischemic stroke	PMID 42399650; DOI 10.1038/s43856-026-01734-z	
+S23	Zhao P 2024, Sci Rep: Proteome-wide mendelian randomization identifies novel therapeutic targets for chronic kidney disease	PMID 39333727; DOI 10.1038/s41598-024-72970-3	
+S24	Si S 2024, Genome Med: Identification of novel therapeutic targets for chronic kidney disease and kidney function by integrating multi-omics proteome with transcriptome	PMID 38898508; DOI 10.1186/s13073-024-01356-x	
+S25	Schlosser P 2023, Genome Biol: Transcriptome- and proteome-wide association studies nominate determinants of kidney function and damage	PMID 37365616; DOI 10.1186/s13059-023-02993-y	
+S26	Wu T 2026, Obesity (Silver Spring): Proteome-Wide Genetic Study Identified ENTPD5 as a Candidate Target for Obesity-Related MASLD	PMID 43035253; DOI 10.1002/oby.70323	not accessible
+S27	Zhong Q 2025, Front Endocrinol (Lausanne): A proteome-wide association study reveals novel plasma proteins as potential therapeutic targets for metabolic dysfunction-associated steatotic liver disease	PMID 41180196; DOI 10.3389/fendo.2025.1664691	
+S28	Chong M 2019, Circulation 140:819	PMID 31208196; DOI 10.1161/circulationaha.119.040180	abstract only
+S29	Chen L 2022, Nat Commun 13:6143	PMID 36253349; DOI 10.1038/s41467-022-33675-1	
+S30	Yao P 2025, Stroke 56:2147	PMID 40304040; DOI 10.1161/strokeaha.125.050982	abstract only

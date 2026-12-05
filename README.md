@@ -1,12 +1,32 @@
-# Release repository for "A genetic evidence map of circulating proteins across cardiovascular, kidney and metabolic outcomes", version `v2.0.9-R2`
+# Release repository for "Circulating proteins and cardiovascular, kidney and metabolic outcomes: a genetic evidence map tested across data sets, platforms, ancestries and cis signals", version `v2.1.0`
 
 Result tables, per-figure plotted frames, tables as data and analysis-tail code for the manuscript. `REPRODUCE.md` says what regenerates and what does not. `RELEASE_MANIFEST.tsv` lists every released file with its size, md5, row and column counts, source file and md5, producing script and md5, software label, citing document and licence class. The manifest cannot hold its own md5, so it and the files `README.md`, `REPRODUCE.md`, `LICENSE`, `CITATION.cff` and `.gitattributes` have no manifest row. `.gitattributes` holds the one line `* -text`, so that git never rewrites line endings and a clone equals the zip byte for byte.
 
+This version follows the numbering of the present manuscript: the figures are numbered as in the figure list below, Table 1 and Table 2 are the main tables, Table S12 is printed in the Supplemental Material, and the other supplementary tables (Tables S1–S11 and S13–S18) are sheets of the Excel Data Set. Version `v2.0.9-R2` of this repository follows the earlier submission's layout, with its Additional files and its Table 3.
+
 ## Version, licence and citation
 
-This is release `v2.0.9-R2`. `LICENSE` gives the terms: the MIT License for code the authors wrote, and `CC BY 4.0` for tables the authors derived (`own_derived` in `RELEASE_MANIFEST.tsv`); files derived from third-party data keep their providers' terms (below). `CITATION.cff` says how to cite the release. The repository is `https://github.com/badboybert/ckm-protein-evidence-map`; its archived versions are on Zenodo under the concept DOI `https://doi.org/10.5281/zenodo.23855497`, which resolves to the latest version.
+This is release `v2.1.0`. `LICENSE` gives the terms: the MIT License for code the authors wrote, and `CC BY 4.0` for tables the authors derived (`own_derived` in `RELEASE_MANIFEST.tsv`); files derived from third-party data keep their providers' terms (below). `CITATION.cff` says how to cite the release, and `.zenodo.json` gives Zenodo the same title, creators, licence and version. The repository is `https://github.com/badboybert/ckm-protein-evidence-map`; its archived versions are on Zenodo under the concept DOI `https://doi.org/10.5281/zenodo.23855497`, which resolves to the latest version.
 
-On Windows, extracting the zip or cloning the repository into a deep folder can fail once a full path exceeds the default Windows path limit (`MAX_PATH`). The longest paths inside this release are `P31R_R2_release_v2.0.9-R2/code/paper3_deposit_request_v5/scripts/scripts/_shared/eas_axis/01_acquire_and_localize_outcomes.py` and `P31R_R2_release_v2.0.9-R2/code/paper3_deposit_request_v5/scripts/scripts/paper3.1_ckm/phase3/31_candidate_susie_sensitivity.R` (for a clone, the repository folder name replaces the zip root `P31R_R2_release_v2.0.9-R2/`), so extract or clone close to the drive root, or run `git config core.longpaths true`.
+On Windows, extracting the zip or cloning the repository into a deep folder can fail once a full path exceeds the default Windows path limit (`MAX_PATH`). The longest path inside this release is `P31R_R2_release_v2.1.0/code/R2_rewrite/review_R2/s10_tools/_from_session_scratchpad_65a36875/rp0/f11c_vep_secondsignal_2026-11-30.py` (for a clone, the repository folder name replaces the zip root `P31R_R2_release_v2.1.0/`), so extract or clone close to the drive root, or run `git config core.longpaths true`.
+
+## Figures: printed number, unit, generator and frame folder
+
+The figure code, `REPRODUCE.md` and `ledger/claims_ledger_public.tsv` name each figure by its unit id (the ledger's Figure 4 is unit `Figure_4`, printed as Figure 5); the frame folders and this list use the number printed in the manuscript. A frame file keeps its unit id in its name. In the ledger, `AF3 Figure S6` names a unit of the figure registry `code/R2_rewrite/figures/af3/P31R_ACTIVE_FIGURES.json` by its unit id (`L987`); `the submitted Figure 3a` names a figure of the earlier submitted version of the manuscript, not of this one (`L628`, `L629`, `L630`, `L631` and `L632`).
+
+- Figure 1: unit `Figure_1`, generator `code/R2_rewrite/figures/scripts/P31R_PA_Fig1_f12.R`, frames in `source_data/figures/Figure_1/`.
+- Figure 2: unit `Figure_2`, generator `code/R2_rewrite/figures/scripts/P31R_PA_Fig2_f12.R`, frames in `source_data/figures/Figure_2/`.
+- Figure 3: unit `Figure_5`, generator `code/R2_rewrite/figures/scripts/P31R_Fig5_f12.R`, frames in `source_data/figures/Figure_3/`.
+- Figure 4: unit `Figure_3`, generator `code/R2_rewrite/figures/scripts/P31R_PA_Fig3_f11.R`, frames in `source_data/figures/Figure_4/`.
+- Figure 5: unit `Figure_4`, generator `code/R2_rewrite/figures/scripts/P31R_PA_Fig4_f12.R`, frames in `source_data/figures/Figure_5/`.
+- Figure S1: unit `FigureS7`, generator `code/R2_rewrite/figures/scripts/P31R_PA_FigS7_f8r.R`, frames in `source_data/figures/FigureS1/`.
+- Figure S2: unit `FigureS6`, generator `code/R2_rewrite/figures/scripts/P31R_PA_FigS6.R`, frames in `source_data/figures/FigureS2/` and `source_data/figures/FigureS2_p2/`.
+- Figure S3: unit `FigureS8`, generator `code/R2_rewrite/figures/scripts/P31R_PA_FigS8.R`, frames in `source_data/figures/FigureS3/`.
+- Figure S4: unit `FigureS5`, generator `code/R2_rewrite/figures/scripts/P31R_PA_FigS5.R`, frames in `source_data/figures/FigureS4/` and `source_data/figures/FigureS4_p2/`.
+- Figure S5: unit `FigureS4`, generator `code/R2_rewrite/figures/scripts/P31R_FigS4.R`, frames in `source_data/figures/FigureS5/`.
+- Figure S6: unit `FigureS2`, generator `code/R2_rewrite/figures/scripts/P31R_FigS2.R`, frames in `source_data/figures/FigureS6/`.
+- Figure S7: unit `FigureS9`, generator `code/R2_rewrite/figures/scripts/P31R_PA_FigS9.R`, frames in `source_data/figures/FigureS7/`.
+- Figure S8: unit `FigureS3`, generator `code/R2_rewrite/figures/scripts/P31R_FigS3.R`, frames in `source_data/figures/FigureS8/`.
 
 ## Licence tiers, third-party data and the TPMI switch
 
@@ -16,7 +36,7 @@ The release ships the authors' derived results and code. Third-party data are po
 - Second tier, per-variant values copied from a provider: ship only where redistribution is confirmed (CC0 or CC BY); otherwise the column or file is withheld, or reduced to the values plotted (regional tracks are binned). The exceptions that remain are listed in the paragraph after these tiers.
 - Third tier, no licence (TPMI): the derived per-pair values ship with a citation; the TPMI effect, standard error and allele frequency columns do not.
 
-The release does not redistribute any provider's summary-statistics file or any individual-level data. Individual per-variant provider values do appear, in four ways: (a) where the provider's licence permits; (b) where a single variant defines a per-pair estimate or the manuscript itself prints the provider's value at the analysed variant (for the FGFR4-T2D pair, TPMI's effect and standard error at the instrument follow exactly from the shipped Wald ratio and the shipped CKB exposure effect, and TPMI's own p at the instrument ships, as printed in Table 2 and Figure 2b; the CLSA arginine marginal p at the two ARG1 variants ships, as printed in the Results); (c) as values plotted in a figure (some binned or rounded); and (d) quoted in shipped code or audit notes (listed in `release_records/LEAKSCAN_COINCIDENCES.tsv`, by file, line and provider, with the reason `quoted_value`; the values are not repeated there). Separately, Additional file 1 of the article (Table S3) prints, as instrument reporting, the UKB-PPP lead-variant effect, standard error, -log10(p), F statistic and allele frequency of each colocalization-supported pair; this release withholds the same columns in `screen/cis_pqtl_instruments.csv`, which covers every instrument and not only those pairs.
+The release does not redistribute any provider's summary-statistics file or any individual-level data. Individual per-variant provider values do appear, in four ways: (a) where the provider's licence permits; (b) where a single variant defines a per-pair estimate or the manuscript itself prints the provider's value at the analysed variant (for the FGFR4-T2D pair, TPMI's effect and standard error at the instrument follow exactly from the shipped Wald ratio and the shipped CKB exposure effect, and TPMI's own p at the instrument ships, as printed in Table 2 and Figure S1; the CLSA arginine marginal p at the two ARG1 variants is not printed by the manuscript and is withheld); (c) as values plotted in a figure (some binned or rounded); and (d) quoted in shipped code or audit notes (listed in `release_records/LEAKSCAN_COINCIDENCES.tsv`, by file, line and provider, with the reason `quoted_value`; the values are not repeated there). Separately, Table S7 of the Excel Data Set of the article prints, as instrument reporting, the UKB-PPP lead-variant effect, standard error, -log10(p), F statistic and allele frequency of each colocalization-supported pair; this release withholds the same columns in `screen/cis_pqtl_instruments.csv`, which covers every instrument and not only those pairs.
 
 TPMI is one declared switch (`release_records/TIER_RULES.tsv`, row `SW1`), set to `ship` for this release. The derived per-pair TPMI values ship with a citation of the TPMI PheWeb (`PheCode 250.2`): the Wald ratio, its standard error, p, class and verdict, and the study-level case and control counts. The TPMI effect, standard error and allele frequency columns of the check table are withheld. A single-instrument Wald ratio with its standard error is a derived per-pair result (first tier) and ships. ChEMBL- and DGIdb-derived drug and stage data fields are withheld (ChEMBL is CC BY-SA); the mask covers these data fields only, and drug names in manuscript prose come from the literature. Shipped scripts that quote ChEMBL facts as string literals are declared under Code licence. Open Targets (CC0) fields are native and ship.
 
@@ -49,7 +69,7 @@ The provider list holds 35 providers, 14 named in the Declarations acknowledgeme
 | `pheweb.jp (PheWeb.jp CAD phenotype page, PHEWEB_BBJ_CAD: 32,512 cases and 146,214 controls; Kanai M et al., medRxiv 2021, doi 10.1101/2021.09.03.21262975; not a hum0197 release; also distributes Biobank Japan GWAS)` | `the PheWeb.jp CAD page` | `pheweb.jp (BioBank Japan Project / Okada lab; PheWeb fork)` |
 | `Japanese heart failure GWAS (GCST90668009; relation to Biobank Japan unconfirmed)` | `GWAS Catalog; GCST90668009` | `Japanese heart failure GWAS (GCST90668009); licence CC0 1.0` |
 | `GIANT consortium (BMI, Locke 2015)` | `giant-consortium.web.broadinstitute.org` | `GIANT consortium (Locke et al. 2015)` |
-| `International Consortium of Blood Pressure with UK Biobank (Evangelou 2018, systolic blood pressure)` | `Local file SBP_Evangelou2018_local, a hand-relabelled curated file in deposit v4 with no writer script and no download log. The project's preserved OpenGWAS metadata record for this file (deposit v4 frozen intermediate_gwasinfo) names IEU OpenGWAS id ieu-b-38; the manuscript's Additional file 1 Table S2 cites GWAS Catalog GCST006624 as the source of the sample size only; the Evangelou 2018 data statement offers the UKB+ICBP summary data on request to the corresponding authors and the ICBP summary data on request to the ICBP steering committee; route used: IEU OpenGWAS, dataset id ieu-b-38, the route the project's frozen gwasinfo record supports (the download itself is not logged)` | `International Consortium of Blood Pressure (Evangelou 2018)` |
+| `International Consortium of Blood Pressure with UK Biobank (Evangelou 2018, systolic blood pressure)` | `Local file SBP_Evangelou2018_local, a hand-relabelled curated file in deposit v4 with no writer script and no download log. The project's preserved OpenGWAS metadata record for this file (deposit v4 frozen intermediate_gwasinfo) names IEU OpenGWAS id ieu-b-38; the manuscript's Excel Data Set Table S1 (Additional file 1 Table S2 of the earlier submission) cites GWAS Catalog GCST006624 as the source of the sample size only; the Evangelou 2018 data statement offers the UKB+ICBP summary data on request to the corresponding authors and the ICBP summary data on request to the ICBP steering committee; route used: IEU OpenGWAS, dataset id ieu-b-38, the route the project's frozen gwasinfo record supports (the download itself is not logged)` | `International Consortium of Blood Pressure (Evangelou 2018)` |
 | `Global Lipids Genetics Consortium (LDL cholesterol, triglycerides, Willer 2013)` | `csg.sph.umich.edu/willer/public/lipids2013` | `Global Lipids Genetics Consortium (Willer 2013)` |
 | `MAGIC consortium (HbA1c, Wheeler 2017)` | `magicinvestigators.org` | `MAGIC consortium (Wheeler 2017)` |
 | `CHARGE Inflammation Working Group (C-reactive protein, Ligthart 2018)` | `IEU OpenGWAS ieu-b-35` | `CHARGE Inflammation Working Group (Ligthart 2018)` |
@@ -69,18 +89,22 @@ The provider list holds 35 providers, 14 named in the Declarations acknowledgeme
   Files: `phase3_coloc__coloc_results_final.csv`, `table_s_pair_evidence_tiered.csv`.
 - `decoy/`: the decoy-rate script, its log and its result table.
   Files: `S1R1_decoy_rates.R`, `S1R1_decoy_rates.log`, `S1R1_decoy_rates.tsv`.
+- `druggability/`: the druggability shortlist, the source of Excel Data Set Table S6; its Open Targets / ChEMBL development-stage, agent, mode-of-action and tractability columns ship masked (the ChEMBL licence question is open).
+  Files: `ITEM4_SHORTLIST.tsv`.
 - `east_asian/`: East Asian ancestry-matched results (workstream W7 and the stored East Asian scans).
   Files: `ancestry_branches.tsv`, `ancestry_results.tsv`, `phase2_CAD_scan.tsv`, `phase2_Stroke_scan.tsv`, `phase2_T2D_scan.tsv`, `phase2_egfr_scan.tsv`.
 - `external_outcomes/`: external outcome checks, overlap and LDSC noise correlations; extchecks/ holds the pre-stated external-check workstream.
   Files: `S1R1_outcome_checks.tsv`, `S1R1_overlap_ldsc.tsv`, `extchecks/branches.tsv`, `extchecks/results.tsv`.
-- `finemapping/`: stored SuSiE grid results and the candidate edge audit.
-  Files: `SuppTable_candidate_edge_audit.csv`, `phase3_susie__susie_grid_results.csv`.
-- `kidney/`: renal classification and the UMOD quantity table.
-  Files: `a3_umod_q.tsv`, `egfr_mirage_classification.csv`.
+- `finemapping/`: stored SuSiE grid results and the candidate edge audit; the second-signal test and the Ensembl VEP annotation of its signal variants, the sources of Excel Data Set Table S18.
+  Files: `ITEM10_RESULTS.tsv`, `SuppTable_candidate_edge_audit.csv`, `VEP_SECOND_SIGNAL_33.tsv`, `phase3_susie__susie_grid_results.csv`.
+- `intermediate_traits/`: each map pair's instrument against the intermediate traits, the source of Excel Data Set Table S3.
+  Files: `phase6_integration__strong_hits_intermediate.csv`.
+- `kidney/`: renal classification and the UMOD quantity table; the kidney proteins against further kidney markers, the source of Excel Data Set Table S9.
+  Files: `SuppTable_renal_cystatin_BUN_scrub.csv`, `a3_umod_q.tsv`, `egfr_mirage_classification.csv`.
 - `ledger/`: the public extract of the claims ledger (every number the shipped figure code prints; a row is masked, with its reason, when it holds a raw per-variant TPMI value or a ChEMBL-derived field or cites a source file withheld for another reason; a row that cites a file withheld only because it prints a TPMI line is not masked, because the derived TPMI values ship; evidence_status is defined below).
   Files: `claims_ledger_public.tsv`.
-- `literature/`: prior-art search results and the search log; the per-pair table (pairs81_priorart.tsv) compares each colocalization-supported pair with the three studies named in the pre-specification (Yuan S et al., Yi M et al. and Wang H et al.); rows marked NOT RUN needed a supplementary file or figure image that was not read; later work, such as Zan T et al., is discussed in the manuscript.
-  Files: `pairs81_priorart.tsv`, `priorart_branches.tsv`, `priorart_literature_search_log.tsv`, `priorart_results.tsv`.
+- `literature/`: prior-art search results and the search log; the per-pair table (pairs81_priorart.tsv) compares each colocalization-supported pair with the three studies named in the pre-specification (Yuan S et al., Yi M et al. and Wang H et al.); rows marked NOT RUN needed a supplementary file or figure image that was not read; later work, such as Zan T et al., is discussed in the manuscript; PAIR_SUMMARY.tsv, the source of Excel Data Set Table S4, and TABLE_S4_SOURCE_KEY.tsv, the key to that table's sources (study, identifiers and whether the source could be read); queries_manifest.tsv and screen_decisions.tsv, the recorded PubMed queries of that table's search and the screening decision for each record screened.
+  Files: `PAIR_SUMMARY.tsv`, `TABLE_S4_SOURCE_KEY.tsv`, `pairs81_priorart.tsv`, `priorart_branches.tsv`, `priorart_literature_search_log.tsv`, `priorart_results.tsv`, `queries_manifest.tsv`, `screen_decisions.tsv`.
 - `proxy/`: the partial proxy record (the full cache is on the analysis machine).
   Files: `proxy_record.tsv`.
 - `release_records/`: the authors' own release records: the tier rules, the provider terms, the code-bundle list, and the declared leak-scan coincidences without their values.
@@ -91,20 +115,21 @@ The provider list holds 35 providers, 14 named in the Declarations acknowledgeme
   Files: `cis_pqtl_instruments.csv`, `screen_ledger.csv`, `screen_nonprimary_estimates.csv`, `screen_reason_codes.csv`.
 - `sensitivity_uncited/`: a sensitivity table the manuscript does not cite.
   Files: `SuppTable_LDaware_IVW_multiinstrument.csv`.
-- `source_data/`: per-figure plotted frames (source_data/figures/<figure>/), the metabolite bridge screen and figure preparation stamps.
-  Files: `figures/FigureS1/FigureS1__posthoc_28.csv`, `figures/FigureS2/FigureS2__candidates_16.csv`, `figures/FigureS3/FigureS3__benchmark.csv`, `figures/FigureS3/FigureS3__renal_proteins.csv`, `figures/FigureS4/FigureS4__genes.csv`, `figures/FigureS4/FigureS4__marked_variants.csv`, `figures/FigureS4/FigureS4__tracks.csv`, `figures/FigureS5/FigureS5__per_signal_estimates.csv`, `figures/FigureS5/FigureS5__posterior_colocalization.csv`, `figures/FigureS5/FigureS5__whole_locus_reconciliation.csv`, `figures/FigureS5_p2/FigureS5_p2__credible_set_grid.csv`, `figures/FigureS5_p2/FigureS5_p2__overview_genes.csv`, `figures/FigureS5_p2/FigureS5_p2__overview_tracks.csv`, `figures/FigureS6/FigureS6__binary_outcome_pairs.csv`, `figures/FigureS6/FigureS6__strict_T2D.csv`, `figures/FigureS6_p2/FigureS6_p2__ckbfree_composite.csv`, `figures/Figure_1/Figure_1.json`, `figures/Figure_2/fig2_plotted.provenance.json`, `figures/Figure_2/fig2a_plotted.tsv`, `figures/Figure_2/fig2b_plotted.tsv`, `figures/Figure_2/fig2c_plotted.tsv`, `figures/Figure_3/Figure_3__3a_forest.csv`, `figures/Figure_3/Figure_3__3a_stored_results.csv`, `figures/Figure_3/Figure_3__3b_forest.csv`, `figures/Figure_4/Figure_4__4a_forest.csv`, `figures/Figure_4/Figure_4__4b_credible_set_members.csv`, `figures/Figure_4/Figure_4__4b_credible_set_rows.csv`, `figures/Figure_4/Figure_4__4b_exons.csv`, `figures/Figure_4/Figure_4__4b_genes.csv`, `figures/Figure_4/Figure_4__4b_protein_track.csv`, `figures/Figure_4/Figure_4__4b_rs2246012.csv`, `figures/Figure_4/Figure_4__4b_signal_leads.csv`, `figures/Figure_5/Figure_5__5a_boxes.csv`, `figures/Figure_5/Figure_5__5a_labels.csv`, `figures/Figure_5/Figure_5__5a_segments.csv`, `figures/Figure_5/Figure_5__5b_forest.csv`, `figures/Figure_5/Figure_5__5b_text.csv`, `l3_metabolite/bridge_screen_results.csv`, `prep_stamps/ARG1_6q23_PREP_STAMP.json`, `prep_stamps/DPEP1_16q24_PREP_STAMP.json`.
+- `source_data/`: per-figure plotted frames, one folder per printed figure (source_data/figures/<figure>/; the figure list above gives the unit and generator of each folder), the metabolite bridge screen and figure preparation stamps.
+  Files: `figures/FigureS1/figS7_plotted.tsv`, `figures/FigureS2/FigureS6__binary_outcome_pairs.csv`, `figures/FigureS2/FigureS6__strict_T2D.csv`, `figures/FigureS2_p2/FigureS6_p2__ckbfree_composite.csv`, `figures/FigureS3/FigureS8__coverage_81.csv`, `figures/FigureS3/FigureS8__metabolite_mark.csv`, `figures/FigureS4/FigureS5__per_signal_estimates.csv`, `figures/FigureS4/FigureS5__posterior_colocalization.csv`, `figures/FigureS4/FigureS5__whole_locus_reconciliation.csv`, `figures/FigureS4_p2/FigureS5_p2__credible_set_grid.csv`, `figures/FigureS4_p2/FigureS5_p2__overview_genes.csv`, `figures/FigureS4_p2/FigureS5_p2__overview_tracks.csv`, `figures/FigureS5/FigureS4__genes.csv`, `figures/FigureS5/FigureS4__marked_variants.csv`, `figures/FigureS5/FigureS4__tracks.csv`, `figures/FigureS6/FigureS2__candidates_16.csv`, `figures/FigureS7/FigureS9__forest.csv`, `figures/FigureS8/FigureS3__benchmark.csv`, `figures/FigureS8/FigureS3__renal_proteins.csv`, `figures/Figure_1/Figure_1.json`, `figures/Figure_1/fig1b_plotted.tsv`, `figures/Figure_2/Figure_2__posthoc_28.csv`, `figures/Figure_2/Figure_2__summary_bars.csv`, `figures/Figure_3/Figure_5__5a_boxes.csv`, `figures/Figure_3/Figure_5__5a_labels.csv`, `figures/Figure_3/Figure_5__5a_segments.csv`, `figures/Figure_3/Figure_5__5b_forest.csv`, `figures/Figure_3/Figure_5__5b_text.csv`, `figures/Figure_4/fig3a_plotted.tsv`, `figures/Figure_4/fig3b_plotted.tsv`, `figures/Figure_5/Figure_4__4a_forest.csv`, `figures/Figure_5/Figure_4__4b_credible_set_members.csv`, `figures/Figure_5/Figure_4__4b_credible_set_rows.csv`, `figures/Figure_5/Figure_4__4b_exons.csv`, `figures/Figure_5/Figure_4__4b_genes.csv`, `figures/Figure_5/Figure_4__4b_protein_track.csv`, `figures/Figure_5/Figure_4__4b_rs2246012.csv`, `figures/Figure_5/Figure_4__4b_signal_leads.csv`, `figures/Figure_5/Figure_4__4c_dpep1_forest.csv`, `figures/Figure_5/Figure_4__4d_umod_forest.csv`, `l3_metabolite/bridge_screen_results.csv`, `prep_stamps/ARG1_6q23_PREP_STAMP.json`, `prep_stamps/DPEP1_16q24_PREP_STAMP.json`.
 - `tables/`: Table 1 and Table 2 as data, the column definitions and the Table 2 literature search log.
   Files: `Table1_data_sources.tsv`, `Table2_evidence_cards.columns.tsv`, `Table2_evidence_cards.tsv`, `literature_search_log.tsv`.
 - `workstream_A/`: the instrument verification workstream (reconciliation, verdict and the second-reader outputs).
   Files: `VERDICT.md`, `credible_set_status.tsv`, `estimates_at_variants.tsv`, `ld_pairs_table.tsv`, `results.tsv`.
 - `workstreams/`: Stage 1 workstream result and branch tables, one folder per source id (see the map below).
   Files: `BI/branches_integrated.tsv`, `INT/corroboration.tsv`, `INT/results.tsv`, `INT/s6d_fitset_readings.tsv`, `W1/branches.tsv`, `W1/results.tsv`, `W2/branches.tsv`, `W2/results.tsv`, `W3/branches.tsv`, `W3/results.tsv`, `W4a/branches.tsv`, `W4a/results.tsv`, `W4b/branches.tsv`, `W4b/results.tsv`, `W5/branches.tsv`, `W5/results.tsv`, `W6a/branches.tsv`, `W6a/results.tsv`, `W6a/w6a_posthoc_nopurity.tsv`, `W6b/branches.tsv`, `W6b/results.tsv`, `W6b/umod_signal_se.tsv`.
+- `.zenodo.json` (at the root, with a manifest row): the metadata Zenodo reads for this release (title, creators, licence, keywords and version); its title, creators, licence and version are those of `CITATION.cff`, checked when this document is built.
 
 Workstream folders, files released: 22 files across the workstream folders: W1 2, W2 2, W3 2, W4a 2, W4b 2, W5 2, W6a 3, W6b 3, INT 3, BI 1 [L670]. Branch table: 148 rows: W1 9, W2 8, W3 11, W4a 23, W4b 17, W5 5, W6a 5, W6b 28, W7 42 [L672].
 
-## Table 3 source ids and release folders
+## Table S12 source ids and release folders
 
-The repository-row map of Table 3 (below) and `branches_integrated.tsv` name rows by source id. The ids are not all folder names:
+The repository-row map of Table S12 (below) and `branches_integrated.tsv` name rows by source id. The ids are not all folder names:
 
 | source id | release folder |
 |---|---|
@@ -121,9 +146,9 @@ The repository-row map of Table 3 (below) and `branches_integrated.tsv` name row
 | BI | `workstreams/BI/` |
 | extchecks | `external_outcomes/extchecks/` |
 
-## Repository rows behind the claims of Table 3
+## Repository rows behind the claims of Table S12
 
-Table 3 of the manuscript prints the values; this list names the result rows that hold them, as code, by folder and row-identifier prefix (rows of workstreams/BI by workstream and row number).
+Table S12 of the Supplemental Material prints the values; this list names, row by row, the result rows that hold them, as code, by folder and row-identifier prefix (rows of workstreams/BI by workstream and row number).
 
 | claim | repository rows |
 |---|---|
@@ -133,8 +158,8 @@ Table 3 of the manuscript prints the values; this list names the result rows tha
 | `**Pre-declared external outcome checks**` | `--` |
 | `Six checks, each classified on the resource's own p` | `external_outcomes/extchecks: C1.<pair>.p_wald1` |
 | `*RAD23B*–T2D in DIAMANTE: rounding of the published estimates could move the Wald p across 0.05 [[L961]]` | `workstreams/W1: S1.rad23b.ext` |
-| `DIAMANTE regional colocalizations (*PAM*–T2D supported at the default prior; *RAD23B*–T2D shared variant not resolved)` | `workstreams/W3: S3.RAD23B_T2D.pmafdrop, S3.PAM_T2D.pmafdrop; workstreams/BI: W3 rows 4, 6` |
-| `*PCSK9*–CAD regional colocalization: not a clean control` | `workstreams/W3: S3.PCSK9_CAD.betase; workstreams/BI: W3 rows 10, 11` |
+| `DIAMANTE regional colocalizations (*PAM*–T2D supported at the default prior; *RAD23B*–T2D shared variant not resolved)` | `workstreams/W3: S3.RAD23B_T2D.pmafdrop, S3.PAM_T2D.pmafdrop; workstreams/BI: W3 rows 1, 3, 4, 6` |
+| `*PCSK9*–CAD regional colocalization: not a clean control` | `workstreams/W3: S3.PCSK9_CAD.betase; workstreams/BI: W3 rows 9, 10, 11` |
 | `*TGFB1*–CAD conditional estimates differed by instrument` | `workstreams/W2: S2.het, S2.p489.het` |
 | `*TGFB1*–CAD conditional colocalization at rs12983775 is sensitive to the reference LD` | `workstreams/W2: S2.coloc_clause; workstreams/BI: W2 row 1` |
 | `**Kidney pairs among multi-signal candidates**` | `--` |
@@ -161,13 +186,13 @@ Rows of Table 1: 15 [L673]. Rows of Table 2: 8 [L671]. Table 2 ships whole excep
 
 ## The public claims ledger
 
-`ledger/claims_ledger_public.tsv` carries the id, section, claim, value, display, source, evidence_status and source_md5_before_release_transform of every ledger row. Internal notes and the verification history are dropped. A masked value is the JSON object `{"masked":true,"reason":...}`, never zero or blank, and its display reads `[masked: <reason>]`. A row whose value is a list of word statements (the Table 2 cards) stays unmasked except for the development-stage clauses that carry ChEMBL vocabulary (a stage word, such as approved or in clinical development, with the agents it names): each such clause is replaced inside its list element by `[masked: CHEMBL]`, the clauses before it (Open Targets-native, for example tractability) stay, and the display is the same list with the same replacement. `source` names the file, line and column a value was read from and the md5 of that file AS SHIPPED in this release, with the line numbers of the shipped file. Where the release rewrote the file (masking, reduction, portability rewrite or line-break replacement), `source_md5_before_release_transform` holds the md5 of the file before the rewrite, separated by `;` when a row cites several files; for a cited file that is not in the release both are the original md5, and the column is empty for a row that cites no md5. `evidence_status` is one of:
+`ledger/claims_ledger_public.tsv` carries the id, section, claim, value, display, source, evidence_status and source_md5_before_release_transform of every ledger row. Internal notes and the verification history are dropped. Each claim is the project ledger's claim except for these edits, found by comparing the two ledgers: a claim that ended in the name of a ChEMBL-derived agent reads `(agent name masked: CHEMBL)` in its place (`L110`, `L111`, `L112` and `L113`); a drive path outside the project reads `<external>/` (`L319`); a cited line of a shipped file is the shipped line (`L527`). A row masked whole has the JSON object `{"masked":true,"reason":...}` as its value, never zero or blank, and its display reads `[masked: ...]` with the reason in words. A row whose value is a list of word statements (the Table 2 cards) stays unmasked except for the development-stage clauses that carry ChEMBL vocabulary (a stage word, such as approved or in clinical development, with the agents it names): each such clause is replaced inside its list element by `[masked: CHEMBL]`, the clauses before it (Open Targets-native, for example tractability) stay, and the display is the same list with the same replacement. A row named by a `ledgerleaf` rule of `release_records/TIER_RULES.tsv` keeps its row when its value is a list: the withheld number reads `[masked: <code>]` in the value and in the display (`L246`, code `DECODE_F`); a row whose value is that one number is masked whole, with the rule's code as its reason (`L798` and `L799`, code `CLSA_P`). A row whose value is a JSON object that holds a development stage as an element of its own keeps its row (`L647`): the stage and the agent elements after it read `[masked: CHEMBL]`, and the display is kept; it names none of the masked agents. `source` names the file, line and column a value was read from and the md5 of that file AS SHIPPED in this release, with the line numbers of the shipped file; a claim that cites a line of a shipped file gives the shipped line too. Where the project ledger cited, at another project path, a byte-identical copy of the file a shipped file was taken from, `source` names the shipped file. `source_md5_before_release_transform` has one entry for each md5 that `source` cites, in the order cited and separated by `;`: the md5 of that file before the release, which differs from the md5 in `source` where the release rewrote the file (masking, reduction, portability rewrite or line-break replacement). For a cited file that is not in the release both are the original md5, as `source` cites it (in full or by its first eight characters), and the column is empty for a row that cites no md5. The files under `code/lift_inputs/` are extracts of five project files (`source_path` of `RELEASE_MANIFEST.tsv` names the file each was cut from): each keeps every row of its project file and some of its columns. They do not stand in for those files: the ledger cites the project files, never the extracts, and where it gives the md5 of one of the five project files, `source_md5_before_release_transform` gives that md5 again. `evidence_status` is one of:
 
 - `re-derived independently`: a second, separately written computation (or a blinded verifier) reproduced the value from the raw sources.
 - `source-reconciled`: the value was read from, or asserted equal to, a named source at build time; one reader, not independently re-derived.
 - `not separately checked`: computed by the analysis pipeline and carried as computed; no separate check is recorded.
 
-Masked rows in this release carry the reason `CHEMBL`. A row that cites a source file withheld only because it prints a TPMI line is not masked, because the derived TPMI values ship. No row holds a raw per-variant TPMI value, so none is masked for `TPMI_RAW`.
+Masked rows in this release carry the reason `CHEMBL`, `CLSA_P`. A row that cites a source file withheld only because it prints a TPMI line is not masked, because the derived TPMI values ship. No row holds a raw per-variant TPMI value, so none is masked for `TPMI_RAW`.
 
 ## Superseded ledger rows
 
@@ -175,47 +200,50 @@ Masked rows in this release carry the reason `CHEMBL`. A row that cites a source
 
 ## Legacy labels
 
-The label `BBJ_CAD_hum0197.v5` (also written `BBJ CAD (hum0197.v5)`) in the shipped result tables and frames is the run-time name of the PheWeb.jp CAD file (the `pheweb.jp` resource above: Kanai et al.; it is not a `hum0197` release). The release keeps the name so that a shipped table can be traced to the run output that carries it. Result tables and frames that carry it, found by scanning the shipped files: `code/lift_inputs/FigureS6/results_census.tsv`, `source_data/figures/Figure_5/Figure_5__5b_forest.csv`, `source_data/figures/FigureS6_p2/FigureS6_p2__ckbfree_composite.csv`, `workstreams/W2/results.tsv`. Code that writes or tests the label: `code/R1_stage1/S1R1_R2_02_tgfb1/w2_07_twobytwo.py`, `code/R2_rewrite/scripts/P31R_build_af1.py`, `code/V4_local/builders/eas__census_common.py`. The `hum0197.v3` labels (Biobank Japan T2D, ischemic stroke, CKD and HF) are correct and are unchanged.
+The label `BBJ_CAD_hum0197.v5` (also written `BBJ CAD (hum0197.v5)`) in the shipped result tables and frames is the run-time name of the PheWeb.jp CAD file (the `pheweb.jp` resource above: Kanai et al.; it is not a `hum0197` release). The release keeps the name so that a shipped table can be traced to the run output that carries it. Result tables and frames that carry it, found by scanning the shipped files: `code/lift_inputs/FigureS2/results_census.tsv`, `source_data/figures/Figure_3/Figure_5__5b_forest.csv`, `source_data/figures/FigureS2_p2/FigureS6_p2__ckbfree_composite.csv`, `workstreams/W2/results.tsv`. Code that writes or tests the label: `code/R1_stage1/S1R1_R2_02_tgfb1/w2_07_twobytwo.py`, `code/R2_rewrite/scripts/P31R_build_af1.py`, `code/V4_local/builders/eas__census_common.py`. The `hum0197.v3` labels (Biobank Japan T2D, ischemic stroke, CKD and HF) are correct and are unchanged.
 
 ## Column notes: the p values of the renal files
 
 - `kidney/egfr_mirage_classification.csv`, columns `crea_p`, `cys_p` and `bun_p`: the two-sided normal p of a single-instrument Wald ratio, `2 * pnorm(-abs(b / se))`, recomputed from the effect and standard error that the GWAS prints to four decimal places (script `code/paper3_ckd_rerun_v3/scripts_sent/01_renal_triad_mr.R`). `class` is concordant, mirage or other, from the cystatin-C result and the sign (the script's header defines the three).
-- `source_data/figures/FigureS3/FigureS3__renal_proteins.csv`, columns `cys_p` and `bun_p`: the CKDGen GWAS's own P value for the instrument SNP; for a single SNP it is the first-order Wald p. They set the filled and hollow markers of FigureS3 panels b and c (filled: nominally significant). `egfrcrea_p` is the shipped single-instrument eGFR Wald p. The two definitions agree on every call of nominal significance and differ in magnitude (the recomputation from four-decimal values is coarser); Supplementary Section S-R12 documents both.
+- `source_data/figures/FigureS8/FigureS3__renal_proteins.csv`, columns `cys_p` and `bun_p`: the CKDGen GWAS's own P value for the instrument SNP; for a single SNP it is the first-order Wald p. They set the filled and open markers of Figure S8, panels b and c (filled: nominally significant). `egfrcrea_p` is the shipped single-instrument eGFR Wald p. The two definitions agree on every call of nominal significance and differ in magnitude (the recomputation from four-decimal values is coarser); the legend of Figure S8 in the Supplemental Material documents both.
 
 ## Provenance columns in the plotted frames
 
 Some frame columns are not plotted. They tie each plotted value to its ledger row or printed text:
 
-- `source_data/figures/Figure_4/Figure_4__4a_forest.csv`, column `ledger_p`: ledger row id of the p value.
-- `source_data/figures/Figure_4/Figure_4__4a_forest.csv`, column `printed_p`: the p text printed on the figure.
-- `source_data/figures/Figure_4/Figure_4__4a_forest.csv`, column `ref_ld_sensitive`: flag: drawn dotted because the estimate depends on the reference LD panel.
-- `source_data/figures/Figure_3/Figure_3__3b_forest.csv`, column `quantity_ids`: ids of the quantities behind the row.
-- `source_data/figures/Figure_3/Figure_3__3b_forest.csv`, column `ledger_ids`: ledger row ids behind the row.
-- `source_data/figures/Figure_3/Figure_3__3b_forest.csv`, column `source_file`: file the row was read from.
-- `source_data/figures/Figure_3/Figure_3__3b_forest.csv`, column `printed_text`: the text printed on the figure.
-- `source_data/figures/Figure_3/Figure_3__3a_stored_results.csv`, column `ledger_id`: ledger row id of the stored value.
-- `source_data/figures/Figure_3/Figure_3__3a_stored_results.csv`, column `source`: file the value was read from.
-- `source_data/figures/Figure_4/Figure_4__4b_credible_set_rows.csv`, column `printed_text`: the text printed on the figure.
+- `source_data/figures/Figure_5/Figure_4__4a_forest.csv`, column `ledger_p`: ledger row id of the p value.
+- `source_data/figures/Figure_5/Figure_4__4a_forest.csv`, column `printed_p`: the p text printed on the figure.
+- `source_data/figures/Figure_5/Figure_4__4a_forest.csv`, column `ref_ld_sensitive`: flag: drawn dotted because the estimate depends on the reference LD panel.
+- `source_data/figures/FigureS7/FigureS9__forest.csv`, column `quantity_ids`: ids of the quantities behind the row.
+- `source_data/figures/FigureS7/FigureS9__forest.csv`, column `ledger_ids`: ledger row ids behind the row.
+- `source_data/figures/FigureS7/FigureS9__forest.csv`, column `source_file`: file the row was read from.
+- `source_data/figures/FigureS7/FigureS9__forest.csv`, column `printed_text`: the text printed on the figure.
+- `source_data/figures/Figure_2/Figure_2__summary_bars.csv`, column `ledger`: ledger row id of the drawn count.
+- `source_data/figures/Figure_5/Figure_4__4b_credible_set_rows.csv`, column `printed_text`: the text printed on the figure.
 
 ## Withheld and not shipped
 
 Files whose provider terms are unread, and files under source hold, are kept out of this repository. Individual-level dosage files and third-party summary-statistic windows are not released; `REPRODUCE.md` names them per unit.
 
+Inside a shipped file, a value the release withholds reads `withheld_pending_terms` (a provider value withheld by a rule of `release_records/TIER_RULES.tsv`, which gives the reason) or `withheld_hold_H9` (a magnitude computed from the East Asian eGFR file `EGFR_EAS_2P2M`, masked under source hold H9 until that file is source-confirmed; `release_records/PROVIDER_TERMS.tsv`, row `EGFR_EAS_2P2M_LiuH2025`). Files that carry `withheld_pending_terms`, found by scanning the shipped tree: `druggability/ITEM4_SHORTLIST.tsv`, `external_outcomes/extchecks/results.tsv`, `replication/decode_replication__decode_mr_results.csv`, `tables/Table2_evidence_cards.columns.tsv`, `tables/Table2_evidence_cards.tsv`, `workstream_A/results.tsv`, `workstreams/BI/branches_integrated.tsv`, `workstreams/W1/results.tsv`, `workstreams/W2/results.tsv`, `workstreams/W3/results.tsv`, `workstreams/W4a/branches.tsv`, `workstreams/W4a/results.tsv`, `workstreams/W5/results.tsv`. Files that carry `withheld_hold_H9`: `colocalization/table_s_pair_evidence_tiered.csv`, `east_asian/ancestry_branches.tsv`, `east_asian/ancestry_results.tsv`, `workstreams/BI/branches_integrated.tsv`.
+
 ## Code bundle
 
-`code/` holds the shipped files of `release_records/CODE_INCLUDE.tsv` at their project-relative paths, and the records the release builder wrote into it (the input map, the portability log and the reduced inputs of the level-two figures). Declared but not shipped (pending a decision): rows of that file with ship = 0, of role `deposit_v4_script`, `figure_prep`, `sm_named_script`, `stage1_workstream_script`. Declared ship = 0 but not pending, because the file ships elsewhere in the release: role `decoy_script` (already shipped byte for byte as decoy/S1R1_decoy_rates.R; the core must not copy it again). The bundle files:
+`code/` holds the shipped files of `release_records/CODE_INCLUDE.tsv` at their project-relative paths, and the records the release builder wrote into it (the input map, the portability log and the reduced inputs of the level-two figures). Declared but not shipped (pending a decision): rows of that file with ship = 0, of role `deposit_v4_script`, `figure_generator_retired`, `figure_prep`, `sm_named_script`, `stage1_workstream_script`. Declared ship = 0 but not pending, because the file ships elsewhere in the release: role `decoy_script` (already shipped byte for byte as decoy/S1R1_decoy_rates.R; the core must not copy it again). The bundle files:
 
-- `code/R2_rewrite/figures/scripts/P31R_Fig1.R`
-- `code/R2_rewrite/figures/scripts/P31R_Fig2.R`
-- `code/R2_rewrite/figures/scripts/P31R_Fig3.R`
-- `code/R2_rewrite/figures/scripts/P31R_Fig4.R`
-- `code/R2_rewrite/figures/scripts/P31R_Fig5.R`
-- `code/R2_rewrite/figures/scripts/P31R_FigS1.R`
 - `code/R2_rewrite/figures/scripts/P31R_FigS2.R`
 - `code/R2_rewrite/figures/scripts/P31R_FigS3.R`
 - `code/R2_rewrite/figures/scripts/P31R_FigS4.R`
-- `code/R2_rewrite/figures/scripts/P31R_FigS5.R`
-- `code/R2_rewrite/figures/scripts/P31R_FigS6.R`
+- `code/R2_rewrite/figures/scripts/P31R_PA_Fig1_f12.R`
+- `code/R2_rewrite/figures/scripts/P31R_PA_Fig2_f12.R`
+- `code/R2_rewrite/figures/scripts/P31R_PA_Fig3_f11.R`
+- `code/R2_rewrite/figures/scripts/P31R_PA_Fig4_f12.R`
+- `code/R2_rewrite/figures/scripts/P31R_Fig5_f12.R`
+- `code/R2_rewrite/figures/scripts/P31R_PA_FigS5.R`
+- `code/R2_rewrite/figures/scripts/P31R_PA_FigS6.R`
+- `code/R2_rewrite/figures/scripts/P31R_PA_FigS7_f8r.R`
+- `code/R2_rewrite/figures/scripts/P31R_PA_FigS8.R`
+- `code/R2_rewrite/figures/scripts/P31R_PA_FigS9.R`
 - `code/R2_rewrite/figures/scripts/P31R_fig_common.R`
 - `code/R2_rewrite/figures/af3/P31R_af3_common.R`
 - `code/R2_rewrite/figures/af3/P31R_af3_glyphs.R`
@@ -246,6 +274,7 @@ Files whose provider terms are unread, and files under source hold, are kept out
 - `code/paper3_deposit_request_v4/scripts/scripts/paper3.1_ckm/cascade/04_coloc.R`
 - `code/paper3_deposit_request_v4/scripts/scripts/paper3.1_ckm/cascade/05_coloc_egfr.R`
 - `code/paper3_deposit_request_v4/scripts/scripts/paper3.1_ckm/cascade/06_combine_coloc.R`
+- `code/paper3_deposit_request_v4/scripts/scripts/paper3.1_ckm/phase6/05_integrate_strong_hits.R`
 - `code/R1_stage1/S1R1_R2_01_rad23b/w1_common.R`
 - `code/R1_stage1/S1R1_R2_01_rad23b/w1_compare_seen.R`
 - `code/R1_stage1/S1R1_R2_01_rad23b/w1_extract.R`
@@ -312,6 +341,10 @@ Files whose provider terms are unread, and files under source hold, are kept out
 - `code/R1_stage1/S1R1_06_claims_ledger/ext_r2_release.py`
 - `code/R1_stage1/S1R1_06_claims_ledger/ext_r2_stage1.py`
 - `code/R1_stage1/S1R1_06_claims_ledger/ext_r2_stage5.py`
+- `code/R1_stage1/S1R1_06_claims_ledger/ext_r2_stage6.py`
+- `code/R1_stage1/S1R1_06_claims_ledger/ext_r2_stage7.py`
+- `code/R1_stage1/S1R1_06_claims_ledger/ext_r2_item10.py`
+- `code/R1_stage1/S1R1_06_claims_ledger/ext_r2_pathA.py`
 - `code/R1_stage1/S1R1_06_claims_ledger/ext_supp.py`
 - `code/R1_stage1/S1R1_06_claims_ledger/ext_supp2.py`
 - `code/R1_stage1/S1R1_06_claims_ledger/ext_table1.py`
@@ -432,16 +465,23 @@ Files whose provider terms are unread, and files under source hold, are kept out
 - `code/R1_stage1/S1R1_R2_08_proxy_record/w8_proxy_record.py`
 - `code/R1_stage1/S1R1_R2_08_proxy_record/w8_raw_scan.py`
 - `code/R1_stage1/S1R1_R2_08_proxy_record/w8_export_ld.R`
+- `code/R2_rewrite/review_R2/s10_tools/_from_session_scratchpad_65a36875/rp0/item2b_tally.py`
+- `code/R2_rewrite/review_R2/s10_tools/_from_session_scratchpad_65a36875/rp0/r3b_s4key_build_2026-12-04.py`
+- `code/R2_rewrite/review_R2/s10_tools/_from_session_scratchpad_65a36875/rp0/item4_build_shortlist.py`
+- `code/V4/source_data/scripts/build_supptables_from_sources.py`
+- `code/R1_stage1/S1R1_R2_17_item10/i10_04_summarise.py`
+- `code/R2_rewrite/review_R2/s10_tools/_from_session_scratchpad_65a36875/rp0/r3_apply2_2026-12-04.py`
+- `code/R2_rewrite/review_R2/s10_tools/_from_session_scratchpad_65a36875/rp0/f11c_vep_secondsignal_2026-11-30.py`
 
 The release builder also wrote these files into `code/` (the input map, the portability log and the reduced inputs of the level-two figures):
 
 - `code/P31R_INPUT_MAP.tsv`
 - `code/P31R_PORTABILITY_LOG.tsv`
-- `code/lift_inputs/FigureS1/P31R_posthoc_results.tsv`
-- `code/lift_inputs/FigureS6/SuppTable_EAS_axis.csv`
-- `code/lift_inputs/FigureS6/results_census.tsv`
-- `code/lift_inputs/FigureS6/results_ckbfree.tsv`
-- `code/lift_inputs/Figure_2/CLAIM_OUTLINE_novelty_ledger.md`
+- `code/lift_inputs/FigureS2/SuppTable_EAS_axis.csv`
+- `code/lift_inputs/FigureS2/results_census.tsv`
+- `code/lift_inputs/FigureS2/results_ckbfree.tsv`
+- `code/lift_inputs/Figure_2/P31R_posthoc_results.tsv`
+- `code/lift_inputs/Figure_2/STEP2_COVERAGE_PROPOSED.tsv`
 
 ## Provenance labels of the engine and deposit scripts
 
@@ -490,6 +530,7 @@ Files labelled `timestamp evidence only`:
 - `code/paper3_deposit_request_v4/scripts/scripts/_shared/localize/_local_outcome_extract.R`
 - `code/paper3_deposit_request_v4/scripts/scripts/paper3.1_ckm/cascade/04_coloc.R`
 - `code/paper3_deposit_request_v4/scripts/scripts/paper3.1_ckm/cascade/06_combine_coloc.R`
+- `code/paper3_deposit_request_v4/scripts/scripts/paper3.1_ckm/phase6/05_integrate_strong_hits.R`
 - `code/paper3_ckd_rerun_v3/scripts_sent/01_renal_triad_mr.R`
 - `code/paper3_ckd_rerun_v3/scripts_sent/02_renal_coloc_concordance.R`
 - `code/paper3_deposit_request_v5/scripts/R/_ld_namespace.R`

@@ -22,7 +22,7 @@ RELEASE_INPUTS.tsv columns that --pin rewrites: source_md5, source_bytes, cited_
 count (the step 1c ledger rows) must read only the other columns, or the ledger and the pins never settle on a fixed point (the ledger CSV is itself pinned).
 licence_class "module_reported" (module_output rows only) means: the class is whatever the module returns for that file (it knows its providers).
 Hand-declared tables under inputs/ (DECLARED; no mode rewrites them): PROVIDER_ALIASES, PROVIDER_DECLARATIONS, PROVIDERS_PENDING_DECLARATIONS, CANONICAL_SOURCES,
-ORPHAN_FRAMES, NOT_SHIPPED_DECLARED, NOT_SHIPPED_OVERRIDES, DERIVED_PAIR_KEYS, DERIVED_ROWS. SOURCE_CLASS_RULES is hand-declared too (class + basis).
+ORPHAN_FRAMES, NOT_SHIPPED_DECLARED, NOT_SHIPPED_OVERRIDES, DERIVED_PAIR_KEYS, DERIVED_ROWS, FIGURE_PRINT_MAP. SOURCE_CLASS_RULES is hand-declared too (class + basis).
 Check ids (letter + number, matched exactly): P pins (P4 PROVIDERS.tsv stale), D declarations (D3 provider declaration, D4 typed count, D5 note path, D6 cite token,
 D7 provider list, D8 provider coverage of Table S2 / SM), L licence (L3 derived class, L4 module provider), M modules, C claims, S leak scan (S8-S11 pair-keyed derived scan), H hold H9 (H3 row content),
 N not-shipped (N4 undeclared override), F frames (F2 undeclared orphan), G canonical copies, R regenerability, Q copyright, K holds in text, E scope, X cited_by drift.
@@ -89,6 +89,7 @@ DECLARED = {
     "DERIVED_PAIR_KEYS.tsv": ["key_id", "class", "target", "key_regex", "reason"],
     "LEDGER_DYNAMIC_DECLARED.tsv": ["unit", "line_text", "reason"],
     "DERIVED_ROWS.tsv": ["row_id", "class", "release_glob", "where", "status", "derived_cols", "label_cols", "quantities", "reason"],
+    "FIGURE_PRINT_MAP.tsv": ["unit", "print_folder", "print_label", "evidence"],
 }
 PROVIDER_COLS = ["provider_id", "display_name", "aliases", "role", "named_in", "in_declarations", "licence_class", "terms_status", "release_handling"]
 OPERATIVE_DIRS = ("sections_R2", "figures/af3/legends", "tables", "supplement")    # spec section 4: where cited_by is grepped
@@ -380,9 +381,12 @@ def provider_set_of_class(cls):
     return {t for c in cls.split("|") if c.startswith("third_party_derived:") for t in c.split(":", 1)[1].split("+")}
 
 
-def unit_of_frame(release_path):
+def unit_of_frame(ctx, release_path):
+    """The unit whose plotted data a release path holds: its folder is the PRINTED figure number (print_folders), mapped back to the unit id. None when no unit maps to it."""
     m = re.match(r"source_data/figures/([^/]+)/", release_path)
-    return m.group(1) if m else None
+    if not m:
+        return None
+    return {v: k for k, v in print_folders(ctx).items()}.get(m.group(1))
 
 
 def unit_provider_sets(ctx, decls, byid, chk):
@@ -409,7 +413,7 @@ def expected_licences(ctx, rows, chk):
         if r["role"] == "module_output":
             continue
         if r["origin"] == "derived_frames":
-            u = unit_of_frame(r["release_path"])
+            u = unit_of_frame(ctx, r["release_path"])
             if u not in mids:
                 chk.fail("D3", "%s: frame unit %r is not an active unit" % (r["input_id"], u))
                 continue
@@ -806,17 +810,43 @@ def active_units(ctx):
     return units
 
 
-def fig2_writer_files(ctx):
-    """Frames of Figure 2 come from the writer calls in P31R_Fig2.R, not from a glob: dfd <- file.path(P31R_FIGS, "data", "Figure_2") and
-    every file.path(dfd, "<name>")."""
-    src = (ctx.r2 / "figures" / "scripts" / "P31R_Fig2.R").read_text(encoding="utf-8")
+def print_folders(ctx):
+    """{unit, and each page unit <id>_p<k>: the release folder of its plotted data, named by the figure number the manuscript PRINTS}. R2b (USER 2026-12-03):
+    a reader looks for Figure 3's data under Figure_3/, so the folder is the printed number; the unit id stays the generator's and the file names stay as the
+    generator writes them. From the hand-declared inputs/FIGURE_PRINT_MAP.tsv; refuses unless it has exactly one row per active unit and distinct,
+    well-formed folders. Cached on ctx."""
+    pf = getattr(ctx, "_print_folders", None)
+    if pf is not None:
+        return pf
+    rows = load_declared(ctx, "FIGURE_PRINT_MAP.tsv")
+    base = {r["unit"]: r["print_folder"] for r in rows}
+    ids = [f["id"] for f in json.loads((ctx.r2 / "figures" / "af3" / "P31R_ACTIVE_FIGURES.json").read_text(encoding="utf-8"))["figures"]]
+    if len(rows) != len(base) or sorted(base) != sorted(ids):
+        raise Refusal("FIGURE_PRINT_MAP.tsv: units %s differ from the active registry %s" % (sorted(base), sorted(ids)))
+    if len(set(base.values())) != len(base) or not all(re.fullmatch(r"Figure_[1-9]\d*|FigureS[1-9]\d*", v) for v in base.values()):
+        raise Refusal("FIGURE_PRINT_MAP.tsv: print folders must be distinct and read Figure_<n> or FigureS<n>: %s" % sorted(base.values()))
+    pf = {}
+    for unit, _ in active_units(ctx):
+        mp = re.fullmatch(r"(.+)_p(\d+)", unit)
+        pf[unit] = base[mp.group(1)] + "_p" + mp.group(2) if mp and mp.group(1) in base else base[unit]
+    ctx._print_folders = pf
+    return pf
+
+
+def generator_writer_files(ctx, gen_rel):
+    """Plotted-data files an ACTIVE generator writes with its own writer calls, not from a glob: dfd <- file.path(P31R_FIGS, "data", "<dir>")
+    and every file.path(dfd, "<name>"). (None, []) when the generator has neither; a writer call without the folder line refuses.
+    (R2 2026-12-03: replaces fig2_writer_files, which read the writer calls of scripts/P31R_Fig2.R by name, a generator Path A retires.)"""
+    src = (ctx.v3 / gen_rel).read_text(encoding="utf-8")
     m = re.search(r'dfd\s*<-\s*file\.path\(P31R_FIGS((?:,\s*"[^"]+")+)\)', src)
-    if not m:
-        raise Refusal("P31R_Fig2.R: cannot find the dfd <- file.path(P31R_FIGS, ...) line that names the frame folder")
-    parts = re.findall(r'"([^"]+)"', m.group(1))
     names = sorted(set(re.findall(r'file\.path\(dfd,\s*"([^"]+)"\)', src)))
+    if not m:
+        if names:
+            raise Refusal("%s: file.path(dfd, ...) writer calls but no dfd <- file.path(P31R_FIGS, ...) line names the frame folder" % gen_rel)
+        return None, []
     if not names:
-        raise Refusal("P31R_Fig2.R: no file.path(dfd, ...) writer call found")
+        raise Refusal("%s: a dfd <- file.path(P31R_FIGS, ...) folder line but no file.path(dfd, ...) writer call" % gen_rel)
+    parts = re.findall(r'"([^"]+)"', m.group(1))
     return "R2_rewrite/figures/" + "/".join(parts), names
 
 
@@ -855,28 +885,30 @@ def pending_expected(ctx, unit):
 def derive_frames(ctx):
     """([ {unit, name, source_path, derivation, release_path} ], [ {unit, expected, why} ], notes)"""
     reg_dir = ctx.r2 / "figures" / "registry"
+    gen_of = {f["id"]: f["generator"] for f in json.loads((ctx.r2 / "figures" / "af3" / "P31R_ACTIVE_FIGURES.json").read_text(encoding="utf-8"))["figures"]}
     frames, pending, notes = [], [], []
     for unit, _ in active_units(ctx):
         rj = reg_dir / (unit + ".json")
         if not rj.is_file():
             raise Refusal("registry %s is missing for unit %s" % (rj, unit))
         reg = json.loads(rj.read_text(encoding="utf-8"))
+        n0 = len(frames)
         if unit == "Figure_1":
-            frames.append(dict(unit=unit, name=rj.name, source_path=ctx.rel(rj), derivation="registry JSON (Figure 1 prints ledger counts only)"))
-        elif unit == "Figure_2":
-            folder, names = fig2_writer_files(ctx)
+            frames.append(dict(unit=unit, name=rj.name, source_path=ctx.rel(rj), derivation="registry JSON (Figure 1 panel a prints ledger counts only)"))
+        for fr in reg.get("frames") or []:
+            frames.append(dict(unit=unit, name="%s__%s.csv" % (unit, fr), source_path="R2_rewrite/figures/af3/source_data/%s__%s.csv" % (unit, fr),
+                               derivation="registry %s.json frames list" % unit))
+        if unit in gen_of:                    # page 1 of a figure: the plotted-data files its active generator writes
+            folder, names = generator_writer_files(ctx, gen_of[unit])
             for n in names:
-                frames.append(dict(unit=unit, name=n, source_path=folder + "/" + n, derivation="writer calls in P31R_Fig2.R"))
-        elif reg.get("frames"):
-            for fr in reg["frames"]:
-                frames.append(dict(unit=unit, name="%s__%s.csv" % (unit, fr), source_path="R2_rewrite/figures/af3/source_data/%s__%s.csv" % (unit, fr),
-                                   derivation="registry %s.json frames list" % unit))
-        else:
+                frames.append(dict(unit=unit, name=n, source_path=folder + "/" + n, derivation="writer calls in %s" % gen_of[unit].rsplit("/", 1)[1]))
+        if len(frames) == n0:
             ex, how = pending_expected(ctx, unit)
             pending.append(dict(unit=unit, expected=(";".join("%s__%s.csv" % (unit, n) for n in ex) + " [from " + how + "]") if ex else "unknown (registry has no frames list)",
                                 why="the step 1c render writes the plotted frame; registry %s.json carries no frames list yet" % unit))
+    pf = print_folders(ctx)
     for f in frames:
-        f["release_path"] = "source_data/figures/%s/%s" % (f["unit"], f["name"])
+        f["release_path"] = "source_data/figures/%s/%s" % (pf[f["unit"]], f["name"])      # R2b: folder = printed figure number
     return frames, pending, notes
 
 
@@ -1400,6 +1432,9 @@ def manifest_rows(ctx):
     hdr, rows = read_dicts(p)
     for i, r in enumerate(rows, 2):
         r["_line"] = i
+        m = re.fullmatch(r"Figure_?S(\d+)", r["figure"])      # an AF3 unit in the figure gate's other spellings (figgate manifest_names) -> AF3_S<n>
+        if m:
+            r["figure"] = "AF3_S" + m.group(1)
     return rows
 
 
@@ -1775,7 +1810,7 @@ def regenerability(ctx, ri, built, rules, chk):
         res = set()
         for b in built:
             if b["store"] == "out" and "mask(" in b["producer"]:
-                if unit_of_frame(b["release_path"]) == unit_or_group or unit_or_group in deliv_of.get(b["release_path"], ()):
+                if unit_of_frame(ctx, b["release_path"]) == unit_or_group or unit_or_group in deliv_of.get(b["release_path"], ()):
                     res.add(b["release_path"])
         return res
 
@@ -1945,6 +1980,11 @@ def classify_built(ctx, built, chk):
         if {"TWB", "TWB2-BBJ"} <= set(re.split(r"[:+|]", new)):       # V06: TWB is the cohort of the TWB2-BBJ meta-analysis, never a provider of its own
             chk.fail("L4", "%s: class holds both TWB and TWB2-BBJ" % b["release_path"])
         b["licence_class"], b["licence_evidence"] = new, ev
+    # L5 (R3c, USER 2026-12-04): a sheet-source producer script is code, not data; it may not take its class from a folder declaration that names providers
+    prod = {r["path"] for r in read_dicts(ctx.inputs / "CODE_INCLUDE.tsv")[1] if r["ship"] == "1" and r["role"] == "sheet_source_producer"}
+    for b in built:
+        if b.get("source_path", "") in prod and b["licence_class"] != "own_derived":
+            chk.fail("L5", "%s: a sheet-source producer script is code, but its class is %r (%s); declare its folder's scripts as code, as D02, D25 and D_I10S do" % (b["release_path"], b["licence_class"], b.get("licence_evidence", "")[:120]))
     check_module_classes(ctx, built, chk)
 
 PROV_LABELS = ("full run-time hash match", "partial launch-record match", "timestamp evidence only")      # S2-D37 D4: exactly these three
@@ -2737,6 +2777,12 @@ def cmd_selftest(ctx, stage2):
             hit[0]["provenance_label"] = PROV_LABELS[2]
             c = Checks(); check_code_labels(c2, rws, c); return c
         _expect("pending row carries a label", m_pending_labelled, "K4", results)
+        # R3c (USER 2026-12-04): the item-10 rule; the mutation must trip the check it NAMES (target asserted unique first). The other R3c rule (the
+        # sheet-source producer kind of a shipped deposit_v4_script row) lives in rel_docs, which reads CODE_INCLUDE from the project tree, so its
+        # mutation test is in rel_docs --selftest (a rebuild here mutates only the temp copy of the inputs and could not reach it)
+        def m_i10s(rows):           # the item-10 script declaration removed: i10_04_summarise.py falls back to the folder's data declaration D_I10
+            rows.remove(one(rows, lambda r: r[0] == "D_I10S", "item-10 script declaration"))
+        _expect("item-10 script declaration removed", lambda: rebuild("i10s", mut_decl={"PROVIDER_DECLARATIONS.tsv": m_i10s}), "L5", results)
         # K-id exactness: S1 must not satisfy an S19 expectation
         assert re.fullmatch("S1", "S1") and not re.fullmatch("S1", "S19")
     finally:

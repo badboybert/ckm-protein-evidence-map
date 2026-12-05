@@ -46,7 +46,8 @@ CODE_REL = "R2_rewrite/release/inputs/CODE_INCLUDE.tsv"
 PROV_REL = "R2_rewrite/release/inputs/PROVIDERS.tsv"
 TERMS_REL = "R2_rewrite/release/inputs/PROVIDER_TERMS.tsv"
 T3MAP_REL = "R2_rewrite/sections_R2/P31R_Table3_repository_rows.tsv"   # Stage 7 A2.4c (S2-D51, review R18): Table 3's repository column
-INPUTS = [LEDGER_REL, CODE_REL, PROV_REL, TERMS_REL, T3MAP_REL]
+TITLE_REL = "R2_rewrite/review_R2/reposition_2026-11-22/pathA_step6r_2026-11-29/P6_Title.md"   # R5c (USER 2026-12-05): the Path A title the submitted package prints
+INPUTS = [LEDGER_REL, CODE_REL, PROV_REL, TERMS_REL, T3MAP_REL, TITLE_REL]
 REL_DIR = "R2_rewrite/release"
 ACTIVE_REL = "R2_rewrite/figures/af3/P31R_ACTIVE_FIGURES.json"
 
@@ -58,7 +59,7 @@ PROV_TABLE = [      # S2-D37 D4: the three labels and what each does not establi
     ("timestamp evidence only", "the file's modification time precedes the outputs of the run, and no run recorded a hash of it (a candidate historical version)", "a demonstrated match to the executed version"),
 ]
 SELF_FILES = ("RELEASE_MANIFEST.tsv", "README.md", "REPRODUCE.md", "LICENSE", "CITATION.cff", ".gitattributes")
-VERSION = "v2.0.9-R2"   # the release version; it changes whenever the shipped content changes
+VERSION = "v2.1.0"   # the release version; it changes whenever the shipped content changes. R4 (USER D-R1, 2026-12-03): v2.1.0 describes the Path A manuscript; v2.0.9-R2 keeps the earlier submission's layout
 # LICENSE and CITATION.cff text lives in release/templates/, outside the shipped code: release gate R15 reads shipped scripts for licence and
 # copyright notices, and the authors' own licence text must not sit in a script. {VERSION} is filled in here and asserted.
 # G5 (2026-11-01): the deposit's identifiers. Written by review_R2/s10h23_make_pairs.py from the Zenodo API record (review_R2/zenodo_record_v2.0.4-R2/), never
@@ -89,24 +90,27 @@ FOLDERS = {
     "release_records": "the authors' own release records: the tier rules, the provider terms, the code-bundle list, and the declared leak-scan coincidences without their values",
     "colocalization": "stored colocalization results and the tiered pair-evidence table",
     "decoy": "the decoy-rate script, its log and its result table",
+    "druggability": "the druggability shortlist, the source of Excel Data Set Table S6; its Open Targets / ChEMBL development-stage, agent, mode-of-action and tractability columns ship masked (the ChEMBL licence question is open)",
     "east_asian": "East Asian ancestry-matched results (workstream W7 and the stored East Asian scans)",
     "external_outcomes": "external outcome checks, overlap and LDSC noise correlations; extchecks/ holds the pre-stated external-check workstream",
-    "finemapping": "stored SuSiE grid results and the candidate edge audit",
+    "finemapping": "stored SuSiE grid results and the candidate edge audit; the second-signal test and the Ensembl VEP annotation of its signal variants, the sources of Excel Data Set Table S18",
+    "intermediate_traits": "each map pair's instrument against the intermediate traits, the source of Excel Data Set Table S3",
     "ledger": "the public extract of the claims ledger (every number the shipped figure code prints; a row is masked, with its reason, when it holds a raw per-variant TPMI value or a ChEMBL-derived field or cites a source file withheld for another reason; a row that cites a file withheld only because it prints a TPMI line is not masked, because the derived TPMI values ship; evidence_status is defined below)",
-    "kidney": "renal classification and the UMOD quantity table",
-    "literature": "prior-art search results and the search log; the per-pair table (pairs81_priorart.tsv) compares each colocalization-supported pair with the three studies named in the pre-specification (Yuan S et al., Yi M et al. and Wang H et al.); rows marked NOT RUN needed a supplementary file or figure image that was not read; later work, such as Zan T et al., is discussed in the manuscript",
+    "kidney": "renal classification and the UMOD quantity table; the kidney proteins against further kidney markers, the source of Excel Data Set Table S9",
+    "literature": "prior-art search results and the search log; the per-pair table (pairs81_priorart.tsv) compares each colocalization-supported pair with the three studies named in the pre-specification (Yuan S et al., Yi M et al. and Wang H et al.); rows marked NOT RUN needed a supplementary file or figure image that was not read; later work, such as Zan T et al., is discussed in the manuscript; PAIR_SUMMARY.tsv, the source of Excel Data Set Table S4, and TABLE_S4_SOURCE_KEY.tsv, the key to that table's sources (study, identifiers and whether the source could be read); queries_manifest.tsv and screen_decisions.tsv, the recorded PubMed queries of that table's search and the screening decision for each record screened",
     "metabolite": "metabolite-locus outputs",
     "prep_stamps": "figure input preparation stamps",
     "proxy": "the partial proxy record (the full cache is on the analysis machine)",
     "replication": "deCODE and ARIC replication results",
     "screen": "the MR screen: one row per protein x outcome pair, non-primary estimates, reason codes and the instrument list",
     "sensitivity_uncited": "a sensitivity table the manuscript does not cite",
-    "source_data": "per-figure plotted frames (source_data/figures/<figure>/), the metabolite bridge screen and figure preparation stamps",
+    "source_data": "per-figure plotted frames, one folder per printed figure (source_data/figures/<figure>/; the figure list above gives the unit and generator of each folder), the metabolite bridge screen and figure preparation stamps",
     "tables": "Table 1 and Table 2 as data, the column definitions and the Table 2 literature search log",
     "workstream_A": "the instrument verification workstream (reconciliation, verdict and the second-reader outputs)",
     "workstreams": "Stage 1 workstream result and branch tables, one folder per source id (see the map below)",
 }
-# Table 3 source id -> release folder (record F27). Every folder named is asserted to exist in out/.
+ROOT_FILES = {".zenodo.json": "the metadata Zenodo reads for this release (title, creators, licence, keywords and version); its title, creators, licence and version are those of `CITATION.cff`, checked when this document is built"}   # R4: a file at the root with a manifest row
+# Table 3 (Path A: Table S12) source id -> release folder (record F27). Every folder named is asserted to exist in out/.
 SOURCE_FOLDER = [("W1", "workstreams/W1/"), ("W2", "workstreams/W2/"), ("W3", "workstreams/W3/"), ("W4a", "workstreams/W4a/"), ("W4b", "workstreams/W4b/"),
                  ("W5", "workstreams/W5/"), ("W6a", "workstreams/W6a/"), ("W6b", "workstreams/W6b/"), ("W7", "east_asian/"),
                  ("INT", "workstreams/INT/"), ("BI", "workstreams/BI/"), ("extchecks", "external_outcomes/extchecks/")]
@@ -124,9 +128,9 @@ AUTHOR_TAG = "author file not in this release"
 
 PER_VARIANT_NOTE = ("The release does not redistribute any provider's summary-statistics file or any individual-level data. "
                     "Individual per-variant provider values do appear, in four ways: (a) where the provider's licence permits; "
-                    "(b) where a single variant defines a per-pair estimate or the manuscript itself prints the provider's value at the analysed variant (for the FGFR4-T2D pair, TPMI's effect and standard error at the instrument follow exactly from the shipped Wald ratio and the shipped CKB exposure effect, and TPMI's own p at the instrument ships, as printed in Table 2 and Figure 2b; the CLSA arginine marginal p at the two ARG1 variants ships, as printed in the Results); "
+                    "(b) where a single variant defines a per-pair estimate or the manuscript itself prints the provider's value at the analysed variant (for the FGFR4-T2D pair, TPMI's effect and standard error at the instrument follow exactly from the shipped Wald ratio and the shipped CKB exposure effect, and TPMI's own p at the instrument ships, as printed in Table 2 and Figure S1; the CLSA arginine marginal p at the two ARG1 variants is not printed by the manuscript and is withheld); "
                     "(c) as values plotted in a figure (some binned or rounded); and (d) quoted in shipped code or audit notes (listed in `release_records/LEAKSCAN_COINCIDENCES.tsv`, by file, line and provider, with the reason `quoted_value`; the values are not repeated there). "
-                    "Separately, Additional file 1 of the article (Table S3) prints, as instrument reporting, the UKB-PPP lead-variant effect, standard error, -log10(p), F statistic and allele frequency of each colocalization-supported pair; "
+                    "Separately, Table S7 of the Excel Data Set of the article prints, as instrument reporting, the UKB-PPP lead-variant effect, standard error, -log10(p), F statistic and allele frequency of each colocalization-supported pair; "
                     "this release withholds the same columns in `screen/cis_pqtl_instruments.csv`, which covers every instrument and not only those pairs.")
 
 
@@ -516,7 +520,7 @@ def _reproduce(v3, out, led, code, tables):
     a("## 2. Inputs per unit\n")
     # Stage 10 step 3 fix round (R6): four regenerations of FigureS1 compared byte by byte with the render (review record review_R2/s10e_opus_check_wf_ae157b0b.json, lens H-r5-r6-scripts, 2026-10-29):
     # all four differed in the creation date and the trailer file identifier; two of them also in the value of an unreferenced integer object (object 31: 278 or 279). The sentence states what that comparison showed.
-    a("A regenerated PDF is compared with the render it reproduces (the figure files of the article and the pages of Additional file 3; this release ships no render) by its text and raster, not by md5: "
+    a("A regenerated PDF is compared with the render it reproduces (the figure files of the article, main and supplementary; this release ships no render) by its text and raster, not by md5: "
       "in four regenerations compared byte by byte (`P31R_FigS1.R`; the comparison is recorded in the project's review record, which is not shipped), the files had the same size as the render, and "
       "the bytes that differed were the creation date in the document information, the file identifier in the trailer and, in two of the four, the value of one integer object that nothing references.\n")
     a("Each source is shown with where it stands: `out:<path>` if the release holds it (or a file derived from it), else the reason it is not released.\n")
@@ -591,7 +595,7 @@ def _reproduce(v3, out, led, code, tables):
         for ln in lines:
             a(ln)
         a("")
-    a("Aggregators (shipped for inspection, not classified by the regenerability table and not claimed as regenerable; they read the claims ledger, of which the release holds the public extract only, and the manuscript sections, which this release does not contain; the Additional file 1 builder also imports the manuscript builder `P31R_build.py`, which is not shipped):\n")
+    a("Aggregators (shipped for inspection, not classified by the regenerability table and not claimed as regenerable; they read the claims ledger, of which the release holds the public extract only, and the manuscript sections, which this release does not contain; the Additional file 1 builder also imports the manuscript builder `P31R_build.py`, which is not shipped). Additional file 1 and Additional file 3 are the earlier submission's names, in the layout of `v2.0.9-R2`, for its workbook and its file of supplementary figures; the files of the present manuscript, including its Supplemental Material and its Excel Data Set, were assembled by text-assembly tools that are not shipped:\n")
     for r in code:
         if r["ship"] == "1" and r["role"] in ("render_driver", "af1_builder", "assembler", "legend_builder"):
             cmd = "python -I -X utf8 %s" % r["ship_path"]
@@ -614,14 +618,15 @@ def _reproduce(v3, out, led, code, tables):
     renal = [r for r in code if r["path"].endswith("paper3_ckd_rerun_v3/scripts_sent/01_renal_triad_mr.R")]
     _req(len(renal) == 1 and renal[0]["ship"] == "1" and renal[0]["role"] == "reference_script" and renal[0]["provenance_label"], "CODE_INCLUDE: 01_renal_triad_mr.R is not a single shipped, labelled reference_script row")
     _req(len(v4_ship) + len(v4_not) == len(v4) and len(v4) + len(renal) == led.value("L664")[0], "the v4 rows of CODE_INCLUDE plus 01_renal_triad_mr.R differ from the files of L664")
-    v4_reconf = [r for r in v4_ship if r["note"].startswith("deposit v4 copy; v5 REPORT A2 ")]      # the shipped rows are of two kinds
+    v4_reconf = [r for r in v4_ship if r["note"].startswith("deposit v4 copy; v5 REPORT A2 ")]      # the shipped rows are of three kinds
     v4_coloc = [r for r in v4_ship if r["note"].startswith("deposit v4 copy; colocalization ")]
-    _req(len(v4_reconf) + len(v4_coloc) == len(v4_ship) and len(v4_coloc) > 0, "CODE_INCLUDE: a shipped deposit_v4_script row is neither one the v5 delivery re-confirmed nor one of the primary colocalization scripts")
+    v4_sheet = [r for r in v4_ship if r["note"].startswith("deposit v4 copy; sheet-source producer ")]      # R3c (USER 2026-12-04): the Table S3 script, shipped like the other sheet-source producers
+    _req(len(v4_reconf) + len(v4_coloc) + len(v4_sheet) == len(v4_ship) and len(v4_coloc) > 0, "CODE_INCLUDE: a shipped deposit_v4_script row is neither one the v5 delivery re-confirmed, nor one of the primary colocalization scripts, nor a declared sheet-source producer")
     a("- Deposit v4 delivered %s. `release_records/CODE_INCLUDE.tsv` accounts for those files as follows (the counts are computed from that file when this document is built): `%d` rows of role `deposit_v4_script`, "
-      "of which `%d` ship (`%d` that the v5 delivery re-confirmed against the analysis machine, and `%d` R scripts of the primary colocalization run that it did not re-confirm, each with the provenance label of its evidence) and `%d` do not (ship = 0, each with a reason, pending a decision); and `%s`, which ships as reference code under its "
-      "`paper3_ckd_rerun_v3` path without a v5 re-confirmation, with the label `%s`." % (P("L664"), len(v4), len(v4_ship), len(v4_reconf), len(v4_coloc), len(v4_not), renal[0]["path"].split("/")[-1], renal[0]["provenance_label"]))
+      "of which `%d` ship (`%d` that the v5 delivery re-confirmed against the analysis machine, `%d` R scripts of the primary colocalization run that it did not re-confirm, and `%d` that wrote the source file of an Excel Data Set table, also not re-confirmed, each with the provenance label of its evidence) and `%d` do not (ship = 0, each with a reason, pending a decision); and `%s`, which ships as reference code under its "
+      "`paper3_ckd_rerun_v3` path without a v5 re-confirmation, with the label `%s`." % (P("L664"), len(v4), len(v4_ship), len(v4_reconf), len(v4_coloc), len(v4_sheet), len(v4_not), renal[0]["path"].split("/")[-1], renal[0]["provenance_label"]))
     a("- The v5 delivery (Part A of the request that asked for these scripts, `REQUEST_PROMPT_v5.md`, which is not shipped) supplied the SuSiE, cascade, candidate-chain and East Asian axis scripts. They are in the code bundle with the provenance labels of the README; the labels say how strongly each file is tied to the run that wrote the results, and what they do not establish.")
-    a("- `l3fm__conditional.py`, the conditioning engine named in Supplementary Sections S-M6 and S-M7, is not in deposit v4. The copy in the project (`V4_local/builders/`) is in the code bundle with its helpers; that it is the version that produced the results is unverified.")
+    a("- `l3fm__conditional.py`, the conditioning engine of the signal-level analyses, is not in deposit v4. The copy in the project (`V4_local/builders/`) is in the code bundle with its helpers; that it is the version that produced the results is unverified.")
     a("- The Stage 1 workstream scripts and the ledger builder with its extension modules are in the code bundle, so that each result can be traced to its script. The ledger builder reads the whole project tree and is not rerunnable from this release.")
     a("- The per-cell screen audit files and the full proxy cache stay on the analysis machine; they are not in this release. Rows of the partial proxy record shipped here: %s." % P("L668"))
     a("- The decoy-rate script (`decoy/S1R1_decoy_rates.R`) is released; its inputs are not. Inputs kept out: %s." % P("L669"))
@@ -645,7 +650,7 @@ def _reproduce(v3, out, led, code, tables):
       "and Python %s on the path as `python` with PyMuPDF (`fitz`) %s. `code/R2_rewrite/figures/scripts/P31R_fig_common.R` calls `python` (without `-I`) to write the author metadata into each PDF "
       "before the PNG is rasterized from it; without it a generator stops after it has written the frame and the PDF." % (
           rv, ", ".join("`%s` %s" % (k, pv_[k]) for k in pk), ", ".join("`%s`" % x for x in basepk), pyv, fitzv))
-    a("The panels of Figure 4 and FigureS5 that read genotype windows also load `Rsamtools`, `GenomicRanges` and `IRanges` and need inputs that are not in this release (section 2).")
+    a("The panels of %s that read genotype windows also load `Rsamtools`, `GenomicRanges` and `IRanges` and need inputs that are not in this release (section 2)." % _genotype_panels(v3, out))
     a("`software_label` in `RELEASE_MANIFEST.tsv`: `run-time` (the version was written by the run itself), `post hoc` (recorded afterwards in an environment record), `%s` (no version of the producing run is recorded in the claims ledger). "
       "A version recorded after the run is not a run-time version.\n" % NO_LABEL)
     txt = "\n".join(L)
@@ -693,14 +698,14 @@ def _masked_statement(out):
 
 def _provenance_columns(out):
     """Non-plotted provenance columns, read from the shipped frames' own headers."""
-    spec = [("source_data/figures/Figure_4/Figure_4__4a_forest.csv",
+    spec = [("source_data/figures/Figure_5/Figure_4__4a_forest.csv",
              [("ledger_p", "ledger row id of the p value"), ("printed_p", "the p text printed on the figure"),
               ("ref_ld_sensitive", "flag: drawn dotted because the estimate depends on the reference LD panel")]),
-            ("source_data/figures/Figure_3/Figure_3__3b_forest.csv",
+            ("source_data/figures/FigureS7/FigureS9__forest.csv",
              [("quantity_ids", "ids of the quantities behind the row"), ("ledger_ids", "ledger row ids behind the row"), ("source_file", "file the row was read from"),
               ("printed_text", "the text printed on the figure")]),
-            ("source_data/figures/Figure_3/Figure_3__3a_stored_results.csv", [("ledger_id", "ledger row id of the stored value"), ("source", "file the value was read from")]),
-            ("source_data/figures/Figure_4/Figure_4__4b_credible_set_rows.csv", [("printed_text", "the text printed on the figure")])]
+            ("source_data/figures/Figure_2/Figure_2__summary_bars.csv", [("ledger", "ledger row id of the drawn count")]),
+            ("source_data/figures/Figure_5/Figure_4__4b_credible_set_rows.csv", [("printed_text", "the text printed on the figure")])]
     res = []
     for f, cols in spec:
         p = Path(out) / f
@@ -783,15 +788,263 @@ def _superseded_note(out, pv):
                 pairs_txt, "L967", um.group(1), ", ".join("`%s`" % f for f in unconf), ident[0], pairs["L329"], pairs["L967"]))
 
 
-def _ms_title(v3):
-    """The manuscript title, read the way scripts/P31R_build.py reads it: the source map's title_page component, and the same pattern on that file (Stage 10 step 3a, R1)."""
-    mp = Path(v3) / "R2_rewrite" / "build" / "P31R_SOURCE_MAP.tsv"
-    rows = [r for r in csv.DictReader(io.open(mp, encoding="utf-8", newline=""), delimiter="\t") if r["component"].strip() == "title_page"]
-    _req(len(rows) == 1, "P31R_SOURCE_MAP.tsv has no single title_page row")
-    tp = io.open(Path(v3) / "R2_rewrite" / rows[0]["canonical_file"].strip(), encoding="utf-8").read()
-    m = re.search(r"\*\*Title[^*]*\*\*\s*(.+)", tp)
-    _req(m is not None, "the title page has no **Title line")
-    return m.group(1).strip()
+def _print_map(v3, out):
+    """R4: (printed label, unit, shipped generator, frame folders) of every active unit, in printed order, from inputs/FIGURE_PRINT_MAP.tsv (the builder's own
+    map), the active figure list and out/. Every frame folder of out/source_data/figures belongs to exactly one unit."""
+    rows = read_tsv(Path(v3) / REL_DIR / "inputs" / "FIGURE_PRINT_MAP.tsv")
+    gen = {f["id"]: f["generator"] for f in json.loads((Path(v3) / ACTIVE_REL).read_text(encoding="utf-8"))["figures"]}
+    _req(sorted(r["unit"] for r in rows) == sorted(gen), "FIGURE_PRINT_MAP.tsv units differ from the active figure list")
+    ship = {r["path"]: r["ship_path"] for r in _code_rows(v3) if r["ship"] == "1"}
+    dirs = sorted(p.name for p in (Path(out) / "source_data" / "figures").iterdir() if p.is_dir())
+    res, used = [], set()
+    for r in sorted(rows, key=lambda r: (r["print_label"].startswith("Figure S"), int(re.sub(r"\D", "", r["print_label"])))):
+        _req(r["print_label"] == r["print_folder"].replace("_", " ").replace("FigureS", "Figure S"), "FIGURE_PRINT_MAP.tsv: label %r does not match folder %r" % (r["print_label"], r["print_folder"]))
+        mine = [d for d in dirs if d == r["print_folder"] or re.fullmatch(re.escape(r["print_folder"]) + r"_p\d+", d)]
+        _req(mine and gen[r["unit"]] in ship, "%s: no frame folder in out/, or its generator is not a shipped code row" % r["print_label"])
+        _req(not (used & set(mine)), "frame folder(s) %s claimed twice" % sorted(used & set(mine)))
+        used |= set(mine)
+        res.append((r["print_label"], r["unit"], ship[gen[r["unit"]]], mine))
+    _req(used == set(dirs), "frame folders in out/ that no unit maps to: %s" % sorted(set(dirs) - used))
+    return res
+
+
+def _and(xs):
+    return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1]
+
+
+LEDGER_FIG_RX = re.compile(r"(?<![\w/])(?<!submitted )Figure (S?\d+)[a-z]?(?!\d)")      # R5e (h): 'the submitted Figure 3a' is no unit label (_ledger_prefix_note)
+LEDGER_FRAME_RX = re.compile(r"source_data/figures/(Figure_?S?\d+)(?:_p\d+)?/")
+
+
+def _ledger_unit_labels(v3, out):
+    """R5d (USER 2026-12-05 'fix all four a to d', (d)): the public ledger names a figure by its UNIT ('Figure S3' = unit FigureS3, printed as Figure S8).
+    Asserted, not assumed: every 'Figure <n>' the ledger prints is the label of a unit of inputs/FIGURE_PRINT_MAP.tsv, and a row that names a frame folder
+    never prints that folder's printed label where it differs from the unit's. Returns one example (label, unit, printed label), the first in ledger order
+    whose printed label differs from the unit's."""
+    pm = read_tsv(Path(v3) / REL_DIR / "inputs" / "FIGURE_PRINT_MAP.tsv")
+    lab = lambda u: u.replace("Figure_", "").replace("Figure", "")       # unit or folder id -> the label the ledger prints ('Figure_5' -> '5', 'FigureS3' -> 'S3')
+    by_unit = {lab(r["unit"]): r for r in pm}
+    by_folder = {r["print_folder"]: r for r in pm}
+    ex, n = None, 0
+    for r in read_tsv(Path(out) / LEDGER_PUBLIC_REL):
+        labs = [m.group(1) for c in ("section", "claim", "display", "source") for m in LEDGER_FIG_RX.finditer(r[c])]
+        n += len(labs)
+        _req(all(x in by_unit for x in labs), "%s prints a figure label that is no unit's: %s" % (r["id"], [x for x in labs if x not in by_unit]))
+        for f in LEDGER_FRAME_RX.findall(r["source"]):
+            u = by_folder[f]["unit"] if f in by_folder else None
+            _req(u is None or lab(f) == lab(u) or lab(f) not in labs, "%s names frame folder %s and prints its printed label %s, not its unit's" % (r["id"], f, lab(f)))
+        for x in labs:
+            if ex is None and by_unit[x]["print_label"] != "Figure " + x:
+                ex = (x, by_unit[x]["unit"], by_unit[x]["print_label"])
+    _req(n >= 5 and ex is not None, "the public ledger prints %d figure label(s) and none whose printed number differs: the README sentence is stale" % n)
+    return ex
+
+
+WITHHELD_MARKS = ("withheld_pending_terms", "withheld_hold_H9")
+
+
+def _withheld_markers_note(v3, out):
+    """R5d (USER 2026-12-05 'fix all four a to d', (d)): what the two cell markers of shipped tables mean, and the files that carry each, found by scanning
+    the shipped tree (code/ and the self-written files excluded: they describe the markers). The H9 wording is asserted against the hold's own records."""
+    terms = {t["provider_id"].strip(): t for t in read_tsv(Path(v3) / TERMS_REL)}
+    h9 = [h for h in json.loads((Path(v3) / ACTIVE_REL).read_text(encoding="utf-8")).get("holds", []) if h.get("id") == "H9"]
+    _req(len(h9) == 1 and h9[0].get("source_value") == "EGFR_EAS_2P2M", "P31R_ACTIVE_FIGURES.json has no single hold H9 on EGFR_EAS_2P2M")
+    oq = terms.get("EGFR_EAS_2P2M_LiuH2025", {}).get("open_question", "")
+    _req("Hold H9 (magnitudes masked)" in oq and "source-confirmed" in oq, "PROVIDER_TERMS.tsv no longer says that hold H9 masks magnitudes until the unit is source-confirmed")
+    _req((Path(out) / "release_records" / "TIER_RULES.tsv").is_file() and (Path(out) / "release_records" / "PROVIDER_TERMS.tsv").is_file(), "release_records/TIER_RULES.tsv or PROVIDER_TERMS.tsv is not shipped")
+    files = {}
+    for mk in WITHHELD_MARKS:
+        fs = [f for f in _files_with(out, re.compile(r"(?<![\w])%s(?![\w])" % re.escape(mk))) if not f.startswith("code/")]
+        _req(fs, "no shipped file outside code/ carries %s: the README note is stale" % mk)
+        files[mk] = fs
+    return ("Inside a shipped file, a value the release withholds reads `withheld_pending_terms` (a provider value withheld by a rule of `release_records/TIER_RULES.tsv`, which gives the reason) "
+            "or `withheld_hold_H9` (a magnitude computed from the East Asian eGFR file `%s`, masked under source hold H9 until that file is source-confirmed; `release_records/PROVIDER_TERMS.tsv`, row `EGFR_EAS_2P2M_LiuH2025`). "
+            "Files that carry `withheld_pending_terms`, found by scanning the shipped tree: %s. Files that carry `withheld_hold_H9`: %s.\n" % (
+                h9[0]["source_value"], ", ".join("`%s`" % f for f in files[WITHHELD_MARKS[0]]), ", ".join("`%s`" % f for f in files[WITHHELD_MARKS[1]])))
+
+
+NUM_WORDS = ("zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine")
+
+
+def _rows_and(ids):
+    return _and(["`%s`" % i for i in sorted(ids, key=lambda x: (len(x), x))])
+
+
+def _ledger_prefix_note(out):
+    """R5e (USER 2026-12-05 'Yes, apply all', (h)): the two figure-label prefixes the ledger prints, found by scanning it: 'AF3 Figure <unit label>' names a
+    unit of the figure registry; 'the submitted Figure <n>' names a figure of the earlier submitted manuscript (excluded from the unit-label assertion)."""
+    rows = read_tsv(Path(out) / LEDGER_PUBLIC_REL)
+    _req((Path(out) / "code" / "R2_rewrite" / "figures" / "af3" / "P31R_ACTIVE_FIGURES.json").is_file(), "the figure registry P31R_ACTIVE_FIGURES.json is not shipped")
+    found = {}
+    for k, rx in (("af3", r"\bAF3 Figure S?\d+[a-z]?"), ("sub", r"\bsubmitted Figure S?\d+[a-z]?")):
+        hits = [(r["id"], m.group(0)) for r in rows for c in ("section", "claim", "display", "source") for m in re.finditer(rx, r[c])]
+        found[k] = (sorted({i for i, _ in hits}), hits[0][1] if hits else None)
+    _req(found["af3"][0] or found["sub"][0], "the ledger prints neither prefix: the README sentence is stale")
+    parts = []
+    if found["af3"][0]:
+        parts.append("`%s` names a unit of the figure registry `code/R2_rewrite/figures/af3/P31R_ACTIVE_FIGURES.json` by its unit id (%s)" % (found["af3"][1], _rows_and(found["af3"][0])))
+    if found["sub"][0]:
+        parts.append("`the %s` names a figure of the earlier submitted version of the manuscript, not of this one (%s)" % (found["sub"][1], _rows_and(found["sub"][0])))
+    return "In the ledger, " + "; ".join(parts) + "."
+
+
+LIFT_MD5_RX = re.compile(r"\bmd5 ([0-9a-f]{32}|[0-9a-f]{8})(?![0-9A-Za-z])")
+
+
+def _lift_inputs_note(v3, out):
+    """R5e (USER 2026-12-05, (e) 'Document, don't rewrite'): the code/lift_inputs/ files are EXTRACTS (inputs/LEVEL2_INPUTS.tsv, kind extract), not
+    copies. R5f (USER 'Yes, minimal round', (j)): the R5e sentence claimed more than the build showed (not every citing row gives an md5; one extract
+    keeps columns the figure code does not read). Every clause is now asserted on the build: each extract keeps every record of its project file, in
+    order, with the same values, and a strict subset of its columns; no public ledger cell names an extract, by path or by its md5; an md5 token in
+    `source` that is a project file's md5 is repeated in that row's before column."""
+    rows = [r for r in read_tsv(Path(v3) / REL_DIR / "inputs" / "LEVEL2_INPUTS.tsv") if norm(r["release_path"]).startswith("code/lift_inputs/")]
+    _req(rows and all(r["kind"] == "extract" and (Path(out) / norm(r["release_path"])).is_file() for r in rows),
+         "a code/lift_inputs/ file of LEVEL2_INPUTS.tsv is not an extract, or is not shipped")
+    shipped = {p.relative_to(out).as_posix() for p in (Path(out) / "code" / "lift_inputs").rglob("*") if p.is_file()}
+    _req(shipped == {norm(r["release_path"]) for r in rows}, "code/lift_inputs/ holds files LEVEL2_INPUTS.tsv does not declare (or the reverse)")
+    _req(len(rows) <= 9, "more than nine lift inputs: reword the README sentence")
+    ext_md5, orig_md5 = [], []
+    for r in rows:
+        src, dst = Path(v3) / norm(r["source_path"]), Path(out) / norm(r["release_path"])
+        d = "," if dst.suffix.lower() == ".csv" else "\t"
+        with open(src, encoding="utf-8", newline="") as fh:
+            a = list(csv.reader(fh, delimiter=d))
+        with open(dst, encoding="utf-8", newline="") as fh:
+            b = list(csv.reader(fh, delimiter=d))
+        _req(len(a) == len(b) > 1 and set(b[0]) < set(a[0]) and len(set(b[0])) == len(b[0]),
+             "%s is not every record and a strict subset of the columns of %s" % (r["release_path"], r["source_path"]))
+        for c in b[0]:
+            ia, ib = a[0].index(c), b[0].index(c)
+            _req([x[ia] for x in a[1:]] == [x[ib] for x in b[1:]], "%s: column %s differs from %s" % (r["release_path"], c, r["source_path"]))
+        ext_md5.append(md5_file(dst))
+        orig_md5.append(md5_file(src))
+    for x in read_tsv(Path(out) / LEDGER_PUBLIC_REL):
+        cells = x["source"] + " " + x["claim"]
+        _req("code/lift_inputs/" not in cells, "%s: a ledger cell names a lift-input extract" % x["id"])
+        _req(not any(m.startswith(t) for t in LIFT_MD5_RX.findall(cells) for m in ext_md5), "%s: a ledger cell cites a lift-input extract's md5" % x["id"])
+        before = [y for y in x["source_md5_before_release_transform"].split(";") if y]
+        _req(all(t in before for t in LIFT_MD5_RX.findall(x["source"]) if any(m.startswith(t) for m in orig_md5)),
+             "%s: the md5 of a lift-input project file is not repeated in the before column" % x["id"])
+    w = NUM_WORDS[len(rows)]
+    return ("The files under `code/lift_inputs/` are extracts of %s project files (`source_path` of `RELEASE_MANIFEST.tsv` names the file each was cut from): "
+            "each keeps every row of its project file and some of its columns. They do not stand in for those files: the ledger cites the project files, never the extracts, "
+            "and where it gives the md5 of one of the %s project files, `source_md5_before_release_transform` gives that md5 again. " % (w, w))
+
+
+CLAIM_LINE_SPAN_RX = re.compile(r"(?<![\w.])(?:lines?|ll?\.) ?\d+(?:\s*[-–]\s*\d+)?(?:\s*(?:,|and)\s*\d+(?:\s*[-–]\s*\d+)?)*")
+
+
+def _claim_edits_note(v3, out, priv=None):
+    """R5f (USER 2026-12-05 'Yes, minimal round', (k)): the claims the public ledger prints differently from the project ledger, classified by comparing the
+    two files: a claim that ended in a ChEMBL-derived agent's name (rel_ledger._claim_public), a drive path written <external>/, a cited line of a shipped
+    file renumbered (every changed number inside a 'lines N-M' / 'l.N' span). Any other difference stops the build, so the sentence's 'except' is asserted."""
+    import rel_ledger
+    if priv is None:
+        with open(Path(v3) / LEDGER_REL, encoding="utf-8-sig", newline="") as fh:
+            priv = {r["id"]: r["claim"] for r in csv.DictReader(fh)}
+    pub = {r["id"]: r["claim"] for r in read_tsv(Path(out) / LEDGER_PUBLIC_REL)}
+    _req(set(priv) == set(pub) and len(pub) > 700, "the public and the project ledger do not hold the same rows")
+    tag = " (agent name masked: CHEMBL)"
+    kinds = {"agent": [], "drive": [], "line": []}
+    for i in sorted(priv):
+        a = re.sub(r"[\t\r\n]+", " ", priv[i] or "")
+        b = pub[i]
+        if a == b:
+            continue
+        a2 = rel_ledger._DRIVE_RX.sub("<external>/", a)
+        if b.endswith(tag) and rel_ledger._AGENT_PAREN_RX.search(a2) and rel_ledger._AGENT_PAREN_RX.sub(tag, a2) == b:
+            kinds["agent"].append(i)
+        elif a2 == b:
+            kinds["drive"].append(i)
+        else:
+            na, nb = list(re.finditer(r"\d+", a2)), list(re.finditer(r"\d+", b))
+            spans = [m.span() for m in CLAIM_LINE_SPAN_RX.finditer(b)]
+            _req(re.sub(r"\d+", "#", a2) == re.sub(r"\d+", "#", b) and len(na) == len(nb)
+                 and all(any(s <= y.start() < e for s, e in spans) for x, y in zip(na, nb) if x.group() != y.group()),
+                 "%s: the public claim differs from the project's by an edit the README does not describe" % i)
+            kinds["line"].append(i)
+    parts = []
+    if kinds["agent"]:
+        parts.append("a claim that ended in the name of a ChEMBL-derived agent reads `(agent name masked: CHEMBL)` in its place (%s)" % _rows_and(kinds["agent"]))
+    if kinds["drive"]:
+        parts.append("a drive path outside the project reads `<external>/` (%s)" % _rows_and(kinds["drive"]))
+    if kinds["line"]:
+        parts.append("a cited line of a shipped file is the shipped line (%s)" % _rows_and(kinds["line"]))
+    _req(parts, "no claim differs from the project ledger: the README sentence is stale")
+    return "Each claim is the project ledger's claim except for these edits, found by comparing the two ledgers: " + "; ".join(parts) + ". "
+
+
+def _mask_forms_note(out):
+    """R5e (USER 2026-12-05 'Yes, apply all', (g)): the two partial mask forms of the public ledger as built, read from the shipped ledger and the shipped
+    ledgerleaf rules of TIER_RULES.tsv: a ledgerleaf number masked inside a list (S2-D42) or the row masked whole (R5b); a stage held as a JSON element (R1)."""
+    rows = read_tsv(Path(out) / LEDGER_PUBLIC_REL)
+    by = {r["id"]: r for r in rows}
+    rules = [r for r in read_tsv(Path(out) / "release_records" / "TIER_RULES.tsv") if r["kind"] == "ledgerleaf"]
+    _req(rules, "TIER_RULES.tsv has no ledgerleaf rule, but the README describes the leaf masks")
+    inlist, whole = {}, {}
+    for ru in rules:
+        x = by[ru["target"]]
+        code = ru["handling"].split(":")[3]
+        tok = "[masked: %s]" % code
+        if x["value"].startswith("[") and tok in x["value"]:
+            _req(tok in x["display"], "%s: the leaf token is in the value but not in the display" % x["id"])
+            inlist.setdefault(code, []).append(x["id"])
+        else:
+            _req(json.loads(x["value"]) == {"masked": True, "reason": code}, "%s: a ledgerleaf row is neither masked in its list nor masked whole with code %s" % (x["id"], code))
+            whole.setdefault(code, []).append(x["id"])
+    struct = [r["id"] for r in rows if r["value"].startswith("{") and not r["value"].startswith('{"masked":') and "[masked: CHEMBL]" in r["value"]]
+    _req(struct and all("[masked" not in by[i]["display"] for i in struct), "no structured ChEMBL mask, or one whose display carries a mask token: the README sentence is stale")
+    fmt = lambda d: "; ".join("%s, code `%s`" % (_rows_and(v), k) for k, v in sorted(d.items()))
+    txt = "A row named by a `ledgerleaf` rule of `release_records/TIER_RULES.tsv` keeps its row"
+    txt += (" when its value is a list: the withheld number reads `[masked: <code>]` in the value and in the display (%s)" % fmt(inlist)) if inlist else ""
+    txt += ("%s a row whose value is that one number is masked whole, with the rule's code as its reason (%s)" % (";" if inlist else ", but", fmt(whole))) if whole else ""
+    txt += ". A row whose value is a JSON object that holds a development stage as an element of its own keeps its row (%s): the stage and the agent elements after it read `[masked: CHEMBL]`, and the display is kept; it names none of the masked agents. " % _rows_and(struct)
+    return txt
+
+
+def _genotype_panels(v3, out):
+    """R4: the printed figures whose shipped generator loads Rsamtools (the genotype-window panels), read from the shipped scripts."""
+    hit = ["%s (unit `%s`)" % (lab, u) for lab, u, g, _ in _print_map(v3, out) if "Rsamtools" in (Path(out) / g).read_text(encoding="utf-8", errors="replace")]
+    _req(hit, "no shipped figure generator loads Rsamtools, but REPRODUCE describes genotype-window panels")
+    return _and(hit)
+
+
+def _cff_authors(t):
+    """R4: the authors of the CITATION.cff template, read from its own simple layout."""
+    auth = []
+    for ln in t.splitlines():
+        m = re.match(r'^  - family-names: "(.*)"$', ln)
+        if m:
+            auth.append({"family": m.group(1)})
+            continue
+        m = re.match(r'^    (given-names|orcid|affiliation): "(.*)"$', ln)
+        if m and auth:
+            auth[-1][m.group(1)] = m.group(2)
+    return auth
+
+
+def _check_zenodo(out, cff, title):
+    """R4: .zenodo.json (shipped through inputs/RELEASE_INPUTS.tsv) must give Zenodo the title, version, licence, type and creators of CITATION.cff,
+    and a description that names the manuscript and no version."""
+    p = Path(out) / ".zenodo.json"
+    _req(p.is_file(), ".zenodo.json is not in out/ (inputs/RELEASE_INPUTS.tsv ships it)")
+    z = json.loads(p.read_text(encoding="utf-8"))
+    top = {k: v.strip('"') for k, v in re.findall(r"^(title|version|license|type): (.*)$", cff, re.M)}
+    _req(z.get("title") == top.get("title") and z.get("version") == top.get("version") == VERSION, ".zenodo.json title or version differs from CITATION.cff / VERSION")
+    _req(z.get("license") == top.get("license", "").lower() and z.get("upload_type") == top.get("type"), ".zenodo.json licence or upload type differs from CITATION.cff")
+    want = [dict({"name": "%s, %s" % (a["family"], a["given-names"]), "affiliation": a["affiliation"]}, **({"orcid": a["orcid"].rsplit("/", 1)[1]} if "orcid" in a else {})) for a in _cff_authors(cff)]
+    _req(want and z.get("creators") == want, ".zenodo.json creators differ from the CITATION.cff authors")
+    d = z.get("description", "")
+    _req(title in d and not re.search(r"\bv\d+\.\d+", d), ".zenodo.json description does not name the manuscript, or names a version")
+
+
+def _ms_title(v3, path=None):
+    """The manuscript title, read the way the Path A package builder reads it (R5c, USER 2026-12-05; was the R2 source map's title page): the first
+    non-empty line of TITLE_REL, whose second non-empty line must be the 'Short title: ' line, and no markdown."""
+    ls = [l.strip() for l in io.open(path or Path(v3) / TITLE_REL, encoding="utf-8").read().strip().split("\n") if l.strip()]
+    _req(len(ls) >= 2 and ls[1].startswith("Short title: "), "%s: the second non-empty line is not the 'Short title: ' line" % TITLE_REL)
+    _req(not re.search(r"[*_#`\[\]]", ls[0]), "%s: the title line carries markdown" % TITLE_REL)
+    return ls[0]
 
 
 def _readme(v3, out, led, code, prov):
@@ -799,9 +1052,12 @@ def _readme(v3, out, led, code, prov):
     out = Path(out)
     P = led.P
     files = sorted(p.relative_to(out).as_posix() for p in out.rglob("*") if p.is_file() and p.relative_to(out).as_posix() not in SELF_FILES)
-    tops = sorted({f.split("/")[0] for f in files})
+    tops = sorted({f.split("/")[0] for f in files if "/" in f})      # R4: a file at the root with a manifest row is described in ROOT_FILES
+    roots = sorted(f for f in files if "/" not in f)
     for t in tops:
         _req(t in FOLDERS, "folder %s has no description in rel_docs.FOLDERS" % t)
+    for t in roots:
+        _req(t in ROOT_FILES, "root file %s has no description in rel_docs.ROOT_FILES" % t)
     for _, d in SOURCE_FOLDER:
         _req(any(f.startswith(d) for f in files), "Table 3 folder %s is not in out/" % d)
     pv = read_tsv(Path(v3) / PROV_REL)
@@ -816,10 +1072,12 @@ def _readme(v3, out, led, code, prov):
     a("Result tables, per-figure plotted frames, tables as data and analysis-tail code for the manuscript. `REPRODUCE.md` says what regenerates and what does not. "
       "`RELEASE_MANIFEST.tsv` lists every released file with its size, md5, row and column counts, source file and md5, producing script and md5, software label, citing document and licence class. "
       "The manifest cannot hold its own md5, so it and the files `README.md`, `REPRODUCE.md`, `LICENSE`, `CITATION.cff` and `.gitattributes` have no manifest row. `.gitattributes` holds the one line `* -text`, so that git never rewrites line endings and a clone equals the zip byte for byte.\n")
+    a("This version follows the numbering of the present manuscript: the figures are numbered as in the figure list below, Table 1 and Table 2 are the main tables, Table S12 is printed in the Supplemental Material, "
+      "and the other supplementary tables (Tables S1–S11 and S13–S18) are sheets of the Excel Data Set. Version `v2.0.9-R2` of this repository follows the earlier submission's layout, with its Additional files and its Table 3.\n")
     a("## Version, licence and citation\n")
     a("This is release `%s`. `LICENSE` gives the terms: the MIT License for code the authors wrote, and `CC BY 4.0` for tables the authors derived "
       "(`own_derived` in `RELEASE_MANIFEST.tsv`); files derived from third-party data keep their providers' terms (below). "
-      "`CITATION.cff` says how to cite the release. The repository is `%s`; its archived versions are on Zenodo under the concept DOI `https://doi.org/%s`, which resolves to the latest version.\n" % (VERSION, REPO_URL, CONCEPT_DOI))
+      "`CITATION.cff` says how to cite the release, and `.zenodo.json` gives Zenodo the same title, creators, licence and version. The repository is `%s`; its archived versions are on Zenodo under the concept DOI `https://doi.org/%s`, which resolves to the latest version.\n" % (VERSION, REPO_URL, CONCEPT_DOI))
     _zroot = "P31R_R2_release_%s/" % VERSION
     _paths = [str(f).replace("\\", "/") for f in files]      # derived from the built tree, never typed; printed as code spans (R7 blanks code spans)
     _longest = sorted(f for f in _paths if len(f) == max(len(x) for x in _paths))      # Stage 10 step 3 fix round: every path of the maximal length, so a tie is reported, not hidden by max()
@@ -827,6 +1085,12 @@ def _readme(v3, out, led, code, prov):
     a("On Windows, extracting the zip or cloning the repository into a deep folder can fail once a full path exceeds the default Windows path limit (`MAX_PATH`). "
       "The longest path%s inside this release %s %s (for a clone, the repository folder name replaces the zip root `%s`), so extract or clone close to the drive root, or run `git config core.longpaths true`.\n"
       % ("s" if len(_longest) > 1 else "", "are" if len(_longest) > 1 else "is", " and ".join("`%s%s`" % (_zroot, f) for f in _longest), _zroot))
+    a("## Figures: printed number, unit, generator and frame folder\n")
+    _ex = _ledger_unit_labels(v3, out)      # R5d (d): the ledger names figures by unit too (asserted over every label it prints); one example, read from the ledger
+    a("The figure code, `REPRODUCE.md` and `ledger/claims_ledger_public.tsv` name each figure by its unit id (the ledger's Figure %s is unit `%s`, printed as %s); the frame folders and this list use the number printed in the manuscript. A frame file keeps its unit id in its name. %s\n" % (_ex + (_ledger_prefix_note(out),)))
+    for lab_, u_, g_, d_ in _print_map(v3, out):
+        a("- %s: unit `%s`, generator `%s`, frames in %s." % (lab_, u_, g_, _and(["`source_data/figures/%s/`" % x for x in d_])))
+    a("")
     a("## Licence tiers, third-party data and the TPMI switch\n")
     a("The release ships the authors' derived results and code. Third-party data are pointed to (provider, accession or URL, citation), not redistributed. Each file has a tier, decided by its content:\n")
     a("- First tier, derived per-pair results (MR estimates, colocalization posteriors, counts, classes): ship, with a citation.")
@@ -868,15 +1132,17 @@ def _readme(v3, out, led, code, prov):
         a("- `%s/`: %s." % (t, FOLDERS[t]))
         if t != "code":
             a("  Files: %s." % ", ".join("`%s`" % f[len(t) + 1:] for f in fl))
+    for t in roots:
+        a("- `%s` (at the root, with a manifest row): %s." % (t, ROOT_FILES[t]))
     a("\nWorkstream folders, files released: %s. Branch table: %s.\n" % (P("L670"), P("L672")))
-    a("## Table 3 source ids and release folders\n")
-    a("The repository-row map of Table 3 (below) and `branches_integrated.tsv` name rows by source id. The ids are not all folder names:\n")
+    a("## Table S12 source ids and release folders\n")
+    a("The repository-row map of Table S12 (below) and `branches_integrated.tsv` name rows by source id. The ids are not all folder names:\n")
     a("| source id | release folder |")
     a("|---|---|")
     for s, d in SOURCE_FOLDER:
         a("| %s | `%s` |" % (s, d))
-    a("\n## Repository rows behind the claims of Table 3\n")
-    a("Table 3 of the manuscript prints the values; this list names the result rows that hold them, as code, by folder and row-identifier prefix "
+    a("\n## Repository rows behind the claims of Table S12\n")
+    a("Table S12 of the Supplemental Material prints the values; this list names, row by row, the result rows that hold them, as code, by folder and row-identifier prefix "
       "(rows of workstreams/BI by workstream and row number).\n")
     a("| claim | repository rows |")
     a("|---|---|")
@@ -888,12 +1154,17 @@ def _readme(v3, out, led, code, prov):
     a("Rows of Table 1: %s. Rows of Table 2: %s. Table 2 ships whole except the ChEMBL-derived drug and development-stage cells (a stage set by a drug record, the agent list, and statements or verdicts that name a drug), which read `withheld_pending_terms`; the Open Targets tractability class and the derived TPMI values of the external check ship. `tables/Table2_evidence_cards.columns.tsv` defines every column. The ChEMBL facts behind the masked cells are quoted, under the licence of ChEMBL, in shipped scripts, as declared under Code licence.\n" % (P("L673"), P("L671")))
     a("## The public claims ledger\n")
     a("`ledger/claims_ledger_public.tsv` carries the id, section, claim, value, display, source, evidence_status and source_md5_before_release_transform of every ledger row. Internal notes and the verification history are dropped. "
-      "A masked value is the JSON object `{\"masked\":true,\"reason\":...}`, never zero or blank, and its display reads `[masked: <reason>]`. "
+      + _claim_edits_note(v3, out) +
+      "A row masked whole has the JSON object `{\"masked\":true,\"reason\":...}` as its value, never zero or blank, and its display reads `[masked: ...]` with the reason in words. "
       "A row whose value is a list of word statements (the Table 2 cards) stays unmasked except for the development-stage clauses that carry ChEMBL vocabulary (a stage word, such as approved or in clinical development, with the agents it names): "
       "each such clause is replaced inside its list element by `[masked: CHEMBL]`, the clauses before it (Open Targets-native, for example tractability) stay, and the display is the same list with the same replacement. "
-      "`source` names the file, line and column a value was read from and the md5 of that file AS SHIPPED in this release, with the line numbers of the shipped file. "
-      "Where the release rewrote the file (masking, reduction, portability rewrite or line-break replacement), `source_md5_before_release_transform` holds the md5 of the file before the rewrite, separated by `;` when a row cites several files; "
-      "for a cited file that is not in the release both are the original md5, and the column is empty for a row that cites no md5. `evidence_status` is one of:\n")
+      + _mask_forms_note(out) +
+      "`source` names the file, line and column a value was read from and the md5 of that file AS SHIPPED in this release, with the line numbers of the shipped file; a claim that cites a line of a shipped file gives the shipped line too. "
+      "Where the project ledger cited, at another project path, a byte-identical copy of the file a shipped file was taken from, `source` names the shipped file. "
+      "`source_md5_before_release_transform` has one entry for each md5 that `source` cites, in the order cited and separated by `;`: the md5 of that file before the release, which differs from the md5 in `source` where the release rewrote the file (masking, reduction, portability rewrite or line-break replacement). "
+      "For a cited file that is not in the release both are the original md5, as `source` cites it (in full or by its first eight characters), and the column is empty for a row that cites no md5. "
+      + _lift_inputs_note(v3, out) +
+      "`evidence_status` is one of:\n")
     import rel_ledger
     for k_, v_ in rel_ledger.EVIDENCE_STATUS.items():
         a("- `%s`: %s." % (k_, v_))
@@ -904,8 +1175,8 @@ def _readme(v3, out, led, code, prov):
     a("## Column notes: the p values of the renal files\n")
     a("- `kidney/egfr_mirage_classification.csv`, columns `crea_p`, `cys_p` and `bun_p`: the two-sided normal p of a single-instrument Wald ratio, `2 * pnorm(-abs(b / se))`, recomputed from the effect and standard error that the GWAS prints to four decimal places (script `code/paper3_ckd_rerun_v3/scripts_sent/01_renal_triad_mr.R`). "
       "`class` is concordant, mirage or other, from the cystatin-C result and the sign (the script's header defines the three).")
-    a("- `source_data/figures/FigureS3/FigureS3__renal_proteins.csv`, columns `cys_p` and `bun_p`: the CKDGen GWAS's own P value for the instrument SNP; for a single SNP it is the first-order Wald p. They set the filled and hollow markers of FigureS3 panels b and c (filled: nominally significant). "
-      "`egfrcrea_p` is the shipped single-instrument eGFR Wald p. The two definitions agree on every call of nominal significance and differ in magnitude (the recomputation from four-decimal values is coarser); Supplementary Section S-R12 documents both.\n")
+    a("- `source_data/figures/FigureS8/FigureS3__renal_proteins.csv`, columns `cys_p` and `bun_p`: the CKDGen GWAS's own P value for the instrument SNP; for a single SNP it is the first-order Wald p. They set the filled and open markers of Figure S8, panels b and c (filled: nominally significant). "
+      "`egfrcrea_p` is the shipped single-instrument eGFR Wald p. The two definitions agree on every call of nominal significance and differ in magnitude (the recomputation from four-decimal values is coarser); the legend of Figure S8 in the Supplemental Material documents both.\n")
     a("## Provenance columns in the plotted frames\n")
     a("Some frame columns are not plotted. They tie each plotted value to its ledger row or printed text:\n")
     for f, cols in prov:
@@ -914,6 +1185,7 @@ def _readme(v3, out, led, code, prov):
     a("")
     a("## Withheld and not shipped\n")
     a("Files whose provider terms are unread, and files under source hold, are kept out of this repository. Individual-level dosage files and third-party summary-statistic windows are not released; `REPRODUCE.md` names them per unit.\n")
+    a(_withheld_markers_note(v3, out))
     a("## Code bundle\n")
     a("`code/` holds the shipped files of `release_records/CODE_INCLUDE.tsv` at their project-relative paths, and the records the release builder wrote into it (the input map, the portability log and the reduced inputs of the level-two figures). Declared but not shipped (pending a decision): rows of that file with ship = 0, of role %s.%s The bundle files:\n" % (", ".join("`%s`" % x for x in sorted({r["role"] for r in code if r["ship"] == "0" and norm(r["path"]) not in shipped_src})),
                                                  "".join(" Declared ship = 0 but not pending, because the file ships elsewhere in the release: role `%s` (%s)." % (r["role"], r["note"].strip().rstrip(".")) for r in code if r["ship"] == "0" and norm(r["path"]) in shipped_src)))
@@ -973,6 +1245,7 @@ def _build(v3, out, withheld, ledger):
     _req("{" not in _lic.splitlines()[0] and _ms_title(v3) in _lic, "LICENSE title line not filled")
     _write_text(out / "LICENSE", _lic)
     _write_text(out / "CITATION.cff", CITATION_TEXT)
+    _check_zenodo(out, CITATION_TEXT, _ms_title(v3))      # R4
     _write_text(out / ".gitattributes", GITATTRIBUTES_TEXT)
     for r in code:         # a row declared as not shipped must not be in the release (README says so; RC1 fix K03)
         if r["ship"] == "0":
@@ -1054,11 +1327,12 @@ def selftest():
     rp = (out / "REPRODUCE.md").read_text(encoding="utf-8")
     rep("ledger tokens are followed by their row id", all(LEDGER_PRINT_RX.search(x) for x in (rd, rp)))
 
-    def trips(name, fn):
+    def trips(name, fn, needle=None):      # R3c: with needle, the error must be the one the mutation names
         try:
             fn()
         except DocsError as e:
-            rep("mutation: %s" % name, True, "(%s)" % str(e)[:70])
+            ok_ = needle is None or needle in str(e)
+            rep("mutation: %s" % name, ok_, "(%s)" % str(e)[:70] if ok_ else "(a different error: %s)" % str(e)[:70])
             return
         rep("mutation: %s" % name, False, "(no error)")
 
@@ -1081,6 +1355,69 @@ def selftest():
     _req(len(i) == 1, "selftest target L664 not unique")
     led2.loc[i, "display"] = ""
     trips("ledger row without display", lambda: build(v3, out, root / "wh", led2))
+    # R3c (USER 2026-12-04): a shipped deposit_v4_script row whose note declares none of the three kinds (here the Table S3 script, its
+    # 'sheet-source producer' prefix changed) must stop the build with the kind check itself; the target is asserted unique first
+    _code_rows_real = globals()["_code_rows"]
+    _pfx = "deposit v4 copy; sheet-source producer "
+
+    def _code_rows_s3kind(v3_):
+        rows_ = _code_rows_real(v3_)
+        hit_ = [r_ for r_ in rows_ if r_["role"] == "deposit_v4_script" and r_["ship"] == "1" and r_["note"].startswith(_pfx)]
+        _req(len(hit_) == 1 and hit_[0]["path"].endswith("/phase6/05_integrate_strong_hits.R"), "selftest target: the Table S3 script is not the one sheet-source producer row")
+        hit_[0]["note"] = "deposit v4 copy; producer " + hit_[0]["note"][len(_pfx):]
+        return rows_
+    globals()["_code_rows"] = _code_rows_s3kind
+    try:
+        trips("v4 script of no declared kind", lambda: build(v3, out, root / "wh", led), "a shipped deposit_v4_script row is neither")
+    finally:
+        globals()["_code_rows"] = _code_rows_real
+    # R5c (USER 2026-12-05): README, LICENSE and the .zenodo.json description name the Path A title; the record keeps the repository name
+    tt_ = _ms_title(v3)
+    zd_ = json.loads((out / ".zenodo.json").read_text(encoding="utf-8"))
+    rep("README, LICENSE, .zenodo.json name the Path A title; record keeps repo name",
+        rd.split("\n")[0].count('"%s"' % tt_) == 1 and (out / "LICENSE").read_text(encoding="utf-8").split("\n")[0].count('"%s"' % tt_) == 1
+        and zd_["description"].count(tt_) == 1 and zd_["title"].endswith(": release repository") and tt_ not in zd_["title"], tt_[:50])
+    tf_ = root / "title_noshort.md"
+    tf_.write_text(tt_ + "\n\nRunning title: x\n", encoding="utf-8")
+    trips("title file without its Short title line", lambda: _ms_title(v3, tf_), "is not the 'Short title: ' line")
+    tf2_ = root / "title_md.md"
+    tf2_.write_text("**" + tt_ + "**\n\nShort title: x\n", encoding="utf-8")
+    trips("title line that carries markdown", lambda: _ms_title(v3, tf2_), "carries markdown")
+    # R5f (USER 2026-12-05 'Yes, minimal round', (j), (k)): each clause of the two derived sentences trips on a mutation of the thing it asserts
+    ln_ = _lift_inputs_note(v3, out)
+    rep("lift-input note on the built tree", "every row of its project file and some of its columns" in ln_ and "never the extracts" in ln_, ln_[:60])
+    d5 = root / "m5"
+    shutil.copytree(out, d5)
+    lp_ = d5 / LEDGER_PUBLIC_REL
+    ll_ = lp_.read_text(encoding="utf-8").split("\n")
+    _req(ll_[0].split("\t")[5] == "source", "selftest target: column 6 of the public ledger is not source")
+    c_ = ll_[1].split("\t")
+    c_[5] += " code/lift_inputs/FigureS2/x.tsv"
+    ll_[1] = "\t".join(c_)
+    lp_.write_text("\n".join(ll_), encoding="utf-8")
+    trips("a ledger cell that names a lift-input extract", lambda: _lift_inputs_note(v3, d5), "names a lift-input extract")
+    d6 = root / "m6"
+    shutil.copytree(out, d6)
+    lf_ = sorted((d6 / "code" / "lift_inputs").rglob("*.*"))
+    _req(lf_, "selftest target: no lift-input file")
+    t6_ = lf_[0].read_text(encoding="utf-8").rstrip("\n").split("\n")
+    lf_[0].write_text("\n".join(t6_[:-1]) + "\n", encoding="utf-8")
+    trips("a lift-input extract that drops a record", lambda: _lift_inputs_note(v3, d6), "is not every record")
+    with open(Path(v3) / LEDGER_REL, encoding="utf-8-sig", newline="") as fh_:
+        pv_ = {r["id"]: r["claim"] for r in csv.DictReader(fh_)}
+    ce_ = _claim_edits_note(v3, out, dict(pv_))
+    rep("claim-edit note on the built tree names the three kinds", all(k in ce_ for k in ("`(agent name masked: CHEMBL)`", "`<external>/`", "the shipped line")), ce_[:60])
+    pubc_ = {r["id"]: r["claim"] for r in read_tsv(out / LEDGER_PUBLIC_REL)}
+    same_ = [i for i in sorted(pv_) if pv_[i] == pubc_[i] and re.search(r"\b[a-z]{6,}\b", pv_[i]) and not re.search(r"\d", pv_[i])]
+    _req(same_, "selftest target: no unedited claim with a long word and no digit")
+    pw_ = dict(pv_)
+    pw_[same_[0]] = re.sub(r"\b([a-z]{6,})\b", r"\1x", pw_[same_[0]], count=1)
+    trips("a claim edited by a word", lambda: _claim_edits_note(v3, out, pw_), "an edit the README does not describe")
+    nd_ = [i for i in sorted(pv_) if pv_[i] == pubc_[i] and re.search(r"\d", pv_[i]) and not CLAIM_LINE_SPAN_RX.search(pv_[i])]
+    _req(nd_, "selftest target: no unedited claim with a number outside a line span")
+    pn_ = dict(pv_)
+    pn_[nd_[0]] = re.sub(r"\d", lambda m: str((int(m.group()) + 1) % 10), pn_[nd_[0]], count=1)
+    trips("a claim whose number outside a line span changed", lambda: _claim_edits_note(v3, out, pn_), "an edit the README does not describe")
     rep("selftest scratch kept at", True, str(root))
     print("rel_docs selftest: %s" % ("FAIL " + str(bad) if bad else "all ok"))
     return 1 if bad else 0

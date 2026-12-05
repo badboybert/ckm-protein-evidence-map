@@ -1,0 +1,68 @@
+# F11c 2026-11-30, post hoc descriptive. Ensembl REST VEP, GRCh38, canonical=1; every alternate allele of the rsID is listed; the analysed allele is not checked. Source rows: Excel Table S18 (bb3b8b64), status 'analysis set'.
+pair	cls	signal	rsid	most_severe_all_transcripts_alleles	alleles	in_own_gene_canonical	protein_altering_canonical	splice_site_canonical	canonical
+PCSK9-CAD	inconclusive	A	rs11591147	missense_variant	A,T	missense_variant	A PCSK9 missense_variant p.Arg46His; T PCSK9 missense_variant p.Arg46Leu	no	A PCSK9 missense_variant p.Arg46His; T PCSK9 missense_variant p.Arg46Leu
+PCSK9-CAD	inconclusive	B	rs472495	intron_variant	C,T	intron_variant	no	no	C PCSK9 intron_variant; T PCSK9 intron_variant
+PAM-T2D	differ	A	rs149802978	intron_variant	G,T	intron_variant	no	no	G PAM intron_variant; T PAM intron_variant
+PAM-T2D	differ	B	rs11742506	intergenic_variant		no	no	no	none (intergenic or no canonical transcript)
+DTX3-AF	differ	A	rs2277323	synonymous_variant	A	no	no	no	A ARHGEF25 synonymous_variant p.Leu372=; A ARHGEF25-AS1 non_coding_transcript_exon_variant; A None upstream_gene_variant; A SLC26A10P upstream_gene_variant
+DTX3-AF	differ	B	rs10437954	5_prime_UTR_variant	A,C,T	downstream_gene_variant	no	no	A ARHGEF25 upstream_gene_variant; A ARHGEF25-AS1 downstream_gene_variant; A DTX3 downstream_gene_variant; C ARHGEF25 upstream_gene_variant; C ARHGEF25-AS1 downstream_gene_variant; C DTX3 downstream_gene_variant; T ARHGEF25 upstream_gene_variant; T ARHGEF25-AS1 downstream_gene_variant; T DTX3 downstream_gene_variant
+DPEP1-AF	inconclusive	A	rs409170	intron_variant	G	intron_variant	no	no	G DPEP1 intron_variant; G None downstream_gene_variant
+DPEP1-AF	inconclusive	B	rs1126464	missense_variant	A,C	missense_variant	A DPEP1 missense_variant p.Glu351Lys; C DPEP1 missense_variant p.Glu351Gln	no	A DPEP1 missense_variant p.Glu351Lys; C DPEP1 missense_variant p.Glu351Gln
+FGF5-AF	inconclusive	A	rs12509595	downstream_gene_variant	C,G	no	no	no	C None downstream_gene_variant; G None downstream_gene_variant
+FGF5-AF	inconclusive	B	rs10213506	intron_variant	A,T	intron_variant	no	no	A FGF5 intron_variant; T FGF5 intron_variant
+COL15A1-AF	inconclusive	A	rs10988485	intron_variant	G,T	intron_variant	no	no	G COL15A1 intron_variant; T COL15A1 intron_variant
+COL15A1-AF	inconclusive	B	rs7874948	intron_variant	C,G,T	no	no	no	C None intron_variant&non_coding_transcript_variant; G None intron_variant&non_coding_transcript_variant; T None intron_variant&non_coding_transcript_variant
+ADM-AF	inconclusive	A	rs2957688	intron_variant	A	no	no	no	A None downstream_gene_variant
+ADM-AF	inconclusive	B	rs2218793	intron_variant	A,G,T	no	no	no	none (intergenic or no canonical transcript)
+FN1-CAD	inconclusive	A	rs1250259	missense_variant	A	missense_variant	A FN1 missense_variant p.Gln15Leu	no	A FN1 missense_variant p.Gln15Leu; A FN1-DT non_coding_transcript_exon_variant
+FN1-CAD	inconclusive	B	rs7596482	upstream_gene_variant	G	upstream_gene_variant	no	no	G FN1 upstream_gene_variant; G FN1-DT downstream_gene_variant
+SDCCAG8-CKD	differ	A	rs953492	splice_region_variant	G	intron_variant	no	no	G SDCCAG8 intron_variant
+SDCCAG8-CKD	differ	B	rs2490392	intron_variant	A,C	intron_variant	no	no	A SDCCAG8 intron_variant; C SDCCAG8 intron_variant
+FGF5-CKD	inconclusive	A	rs12509595	downstream_gene_variant	C,G	no	no	no	C None downstream_gene_variant; G None downstream_gene_variant
+FGF5-CKD	inconclusive	B	rs10213506	intron_variant	A,T	intron_variant	no	no	A FGF5 intron_variant; T FGF5 intron_variant
+RTBDN-T2D	inconclusive	A	rs7255045	intron_variant	A	downstream_gene_variant	no	no	A RTBDN downstream_gene_variant; A RTBDN-AS1 upstream_gene_variant
+RTBDN-T2D	inconclusive	B	rs10423639	splice_polypyrimidine_tract_variant	C	intron_variant	no	no	C RTBDN intron_variant; C RTBDN-AS1 intron_variant&non_coding_transcript_variant
+PRSS27-T2D	inconclusive	A	rs71386687	non_coding_transcript_exon_variant	T	intron_variant	no	no	T PRSS27 intron_variant
+PRSS27-T2D	inconclusive	B	rs141111264	non_coding_transcript_exon_variant	C,G	intron_variant	no	no	C PRSS27 intron_variant; G PRSS27 intron_variant
+GRP-T2D	inconclusive	A	rs17835713	intergenic_variant		no	no	no	none (intergenic or no canonical transcript)
+GRP-T2D	inconclusive	B	rs12954070	intergenic_variant		no	no	no	none (intergenic or no canonical transcript)
+IL17RB-T2D	inconclusive	A	rs6445607	intron_variant	A,C,T	upstream_gene_variant	no	no	A CHDH intron_variant; A IL17RB upstream_gene_variant; C CHDH intron_variant; C IL17RB upstream_gene_variant; T CHDH intron_variant; T IL17RB upstream_gene_variant
+IL17RB-T2D	inconclusive	B	rs2232346	missense_variant	C	missense_variant	C IL17RB missense_variant p.Phe278Leu	no	C IL17RB missense_variant p.Phe278Leu; C None downstream_gene_variant
+MINDY1-T2D	differ	A	rs140386498	missense_variant	T	missense_variant	T MINDY1 missense_variant p.Tyr237Asn	no	T ANXA9 downstream_gene_variant; T MINDY1 missense_variant p.Tyr237Asn
+MINDY1-T2D	differ	B	rs112822759	intron_variant	C	upstream_gene_variant	no	no	C MINDY1 upstream_gene_variant; C PRUNE1 intron_variant
+NUMB-T2D	inconclusive	A	rs8006679	intron_variant	C,G,T	intron_variant	no	no	C NUMB intron_variant; G NUMB intron_variant; T NUMB intron_variant
+NUMB-T2D	inconclusive	B	rs17781919	missense_variant	T	missense_variant	T NUMB missense_variant p.Gly595Asp	no	T NUMB missense_variant p.Gly595Asp; T PAPLN downstream_gene_variant; T PAPLN-AS2 upstream_gene_variant
+SDCCAG8-eGFR	differ	A	rs953492	splice_region_variant	G	intron_variant	no	no	G SDCCAG8 intron_variant
+SDCCAG8-eGFR	differ	B	rs2490392	intron_variant	A,C	intron_variant	no	no	A SDCCAG8 intron_variant; C SDCCAG8 intron_variant
+DNER-eGFR	differ	A	rs34661502	intergenic_variant		no	no	no	none (intergenic or no canonical transcript)
+DNER-eGFR	differ	B	rs35565740	intron_variant	C	intron_variant	no	no	C DNER intron_variant
+PCSK9-AF	inconclusive	A	rs11591147	missense_variant	A,T	missense_variant	A PCSK9 missense_variant p.Arg46His; T PCSK9 missense_variant p.Arg46Leu	no	A PCSK9 missense_variant p.Arg46His; T PCSK9 missense_variant p.Arg46Leu
+PCSK9-AF	inconclusive	B	rs472495	intron_variant	C,T	intron_variant	no	no	C PCSK9 intron_variant; T PCSK9 intron_variant
+SLC16A1-CAD	differ	A	rs6670866	intron_variant	C,G,T	no	no	no	C None downstream_gene_variant; C SLC16A1-AS1 intron_variant&non_coding_transcript_variant; G None downstream_gene_variant; G SLC16A1-AS1 intron_variant&non_coding_transcript_variant; T None downstream_gene_variant; T SLC16A1-AS1 intron_variant&non_coding_transcript_variant
+SLC16A1-CAD	differ	B	rs113697527	non_coding_transcript_exon_variant	C,G	no	no	no	C SLC16A1-AS1 intron_variant&non_coding_transcript_variant; G SLC16A1-AS1 intron_variant&non_coding_transcript_variant
+PLAU-CKD	inconclusive	A	rs58048583	intron_variant	G	upstream_gene_variant	no	no	G C10orf55 intron_variant&non_coding_transcript_variant; G PLAU upstream_gene_variant
+PLAU-CKD	inconclusive	B	rs144927068	intron_variant	A,C	downstream_gene_variant	no	no	A C10orf55 intron_variant&non_coding_transcript_variant; A PLAU downstream_gene_variant; C C10orf55 intron_variant&non_coding_transcript_variant; C PLAU downstream_gene_variant
+FGR-HF	inconclusive	A	rs3737803	intron_variant	A	intron_variant	no	no	A FGR intron_variant; A None downstream_gene_variant
+FGR-HF	inconclusive	B	rs34806307	intron_variant	G,T	intron_variant	no	no	G FGR intron_variant; T FGR intron_variant
+APOE-HF	inconclusive	A	rs429358	missense_variant	C	missense_variant	C APOE missense_variant p.Cys130Arg	no	C APOE missense_variant p.Cys130Arg; C TOMM40 downstream_gene_variant
+APOE-HF	inconclusive	B	rs1065853	upstream_gene_variant	A,C,T	downstream_gene_variant	no	no	A APOC1 upstream_gene_variant; A APOE downstream_gene_variant; C APOC1 upstream_gene_variant; C APOE downstream_gene_variant; T APOC1 upstream_gene_variant; T APOE downstream_gene_variant
+VASN-HF	inconclusive	A	rs35713275	missense_variant	A	missense_variant	A VASN missense_variant p.Arg161Gln	no	A CORO7 intron_variant; A VASN missense_variant p.Arg161Gln
+VASN-HF	inconclusive	B	rs3810818	missense_variant	C,G,T	missense_variant	C VASN missense_variant p.Glu384Ala; G VASN missense_variant p.Glu384Gly; T VASN missense_variant p.Glu384Val	no	C CORO7 intron_variant; C VASN missense_variant p.Glu384Ala; G CORO7 intron_variant; G VASN missense_variant p.Glu384Gly; T CORO7 intron_variant; T VASN missense_variant p.Glu384Val
+CCL27-HF	inconclusive	A	rs2070074	missense_variant	G	no	G GALT missense_variant p.Asn314Asp	no	G GALT missense_variant p.Asn314Asp; G IL11RA upstream_gene_variant; G None intron_variant&non_coding_transcript_variant
+CCL27-HF	inconclusive	B	rs2812349	intron_variant	A,C,G	no	no	no	none (intergenic or no canonical transcript)
+APOE-NAFLD	inconclusive	A	rs429358	missense_variant	C	missense_variant	C APOE missense_variant p.Cys130Arg	no	C APOE missense_variant p.Cys130Arg; C TOMM40 downstream_gene_variant
+APOE-NAFLD	inconclusive	B	rs1065853	upstream_gene_variant	A,C,T	downstream_gene_variant	no	no	A APOC1 upstream_gene_variant; A APOE downstream_gene_variant; C APOC1 upstream_gene_variant; C APOE downstream_gene_variant; T APOC1 upstream_gene_variant; T APOE downstream_gene_variant
+CD40-Stroke	inconclusive	A	rs4810485	intron_variant	A,G	intron_variant	no	no	A CD40 intron_variant; G CD40 intron_variant
+CD40-Stroke	inconclusive	B	rs182282247	intron_variant	A	no	no	no	A None intron_variant&non_coding_transcript_variant; A RPL13P2 downstream_gene_variant
+TMPRSS5-Stroke	inconclusive	A	rs7114195	intron_variant	C,G	intron_variant	no	no	C TMPRSS5 intron_variant; G TMPRSS5 intron_variant
+TMPRSS5-Stroke	inconclusive	B	rs11214704	intron_variant	T	intron_variant	no	no	T TMPRSS5 intron_variant
+MSRA-T2D	differ	A	rs12546887	non_coding_transcript_exon_variant	T	no	no	no	T None intron_variant&non_coding_transcript_variant; T None non_coding_transcript_exon_variant
+MSRA-T2D	differ	B	rs10216979	intron_variant	A,C	intron_variant	no	no	A MSRA intron_variant; C MSRA intron_variant
+LY96-T2D	differ	A	rs6472812	stop_gained	G,T	missense_variant; stop_gained	G LY96 missense_variant p.Arg56Gly; T LY96 stop_gained p.Arg56Ter	no	G LY96 missense_variant p.Arg56Gly; T LY96 stop_gained p.Arg56Ter
+LY96-T2D	differ	B	rs72661859	intron_variant	A,C,T	no	no	no	A ELOC upstream_gene_variant; A TMEM70 upstream_gene_variant; C ELOC upstream_gene_variant; C TMEM70 upstream_gene_variant; T ELOC upstream_gene_variant; T TMEM70 upstream_gene_variant
+ACP1-eGFR	differ	A	rs11553746	missense_variant	T	intron_variant	no	no	T ACP1 intron_variant
+ACP1-eGFR	differ	B	rs11553742	missense_variant	T	synonymous_variant	no	no	T ACP1 synonymous_variant p.Ser44=
+ADAM15-eGFR	differ	A	rs11589479	splice_region_variant	A	splice_region_variant&synonymous_variant	no	no	A ADAM15 splice_region_variant&synonymous_variant p.Lys759=; A EFNA4 upstream_gene_variant; A None intron_variant&non_coding_transcript_variant
+ADAM15-eGFR	differ	B	rs45444697	intron_variant	G	intron_variant	no	no	G ADAM15 intron_variant; G EFNA4 upstream_gene_variant; G None intron_variant&non_coding_transcript_variant
+GSTA3-eGFR	inconclusive	A	rs2749005	intron_variant	C,G	no	no	no	C GSTA2 intron_variant; C None intron_variant&non_coding_transcript_variant; G GSTA2 intron_variant; G None intron_variant&non_coding_transcript_variant
+GSTA3-eGFR	inconclusive	B	rs62412873	intron_variant	G	no	no	no	none (intergenic or no canonical transcript)

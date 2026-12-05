@@ -1,0 +1,82 @@
+protein,outcome,block,row,external_outcome,kidney_marker,eas_outcome,eas_matched,platform,eas_protein,second_signal
+BRAP,CAD,1,1,agree,not applicable,not testable,not testable,not testable,not testable,not testable
+CELSR2,CAD,1,2,agree,not applicable,agree,agree,not testable,agree,not testable
+FLT1,CAD,1,3,agree,not applicable,agree,not testable,not testable,not testable,not testable
+FN1,CAD,1,4,agree,not applicable,inconclusive,inconclusive,agree,not testable,inconclusive
+FURIN,CAD,1,5,agree,not applicable,agree,inconclusive,not testable,agree,not testable
+IL6R,CAD,1,6,agree,not applicable,agree,agree,agree,agree,not testable
+NCAN,CAD,1,7,inconclusive,not applicable,inconclusive,inconclusive,agree,agree,not testable
+PCSK9,CAD,1,8,agree,not applicable,not testable,inconclusive,agree,not testable,inconclusive
+PECAM1,CAD,1,9,agree,not applicable,agree,not testable,not testable,not testable,not testable
+SLC16A1,CAD,1,10,inconclusive,not applicable,inconclusive,inconclusive,not testable,agree,differ
+TGFB1,CAD,1,11,agree,not applicable,not testable,differ,not testable,not testable,seen
+TINAGL1,CAD,1,12,inconclusive,not applicable,not testable,not testable,agree,agree,not testable
+AGER,HF,1,13,not applicable,not applicable,inconclusive,inconclusive,agree,agree,not testable
+APOE,HF,1,14,not applicable,not applicable,inconclusive,inconclusive,inconclusive,agree,inconclusive
+CCL27,HF,1,15,not applicable,not applicable,inconclusive,not testable,agree,not testable,inconclusive
+CCND2,HF,1,16,not applicable,not applicable,not testable,not testable,not testable,not testable,not testable
+CD27,HF,1,17,not applicable,not applicable,inconclusive,inconclusive,not testable,agree,not testable
+FGR,HF,1,18,not applicable,not applicable,inconclusive,not testable,agree,agree,inconclusive
+SLC4A1,HF,1,19,not applicable,not applicable,inconclusive,not testable,not testable,not testable,not testable
+VASN,HF,1,20,not applicable,not applicable,not testable,inconclusive,agree,not testable,inconclusive
+ADM,AF,1,21,not applicable,not applicable,not testable,not testable,not testable,not testable,inconclusive
+ANXA4,AF,1,22,not applicable,not applicable,not testable,inconclusive,differ,not testable,not testable
+BRAP,AF,1,23,not applicable,not applicable,not testable,not testable,not testable,not testable,not testable
+CCND2,AF,1,24,not applicable,not applicable,not testable,not testable,not testable,not testable,not testable
+COL15A1,AF,1,25,not applicable,not applicable,not testable,inconclusive,agree,agree,inconclusive
+DPEP1,AF,1,26,not applicable,not applicable,not testable,inconclusive,agree,not testable,inconclusive
+DTX3,AF,1,27,not applicable,not applicable,not testable,inconclusive,not testable,agree,differ
+FES,AF,1,28,not applicable,not applicable,not testable,not testable,not testable,agree,not testable
+FGF5,AF,1,29,not applicable,not applicable,not testable,inconclusive,not testable,agree,inconclusive
+FURIN,AF,1,30,not applicable,not applicable,not testable,inconclusive,not testable,agree,not testable
+PCSK9,AF,1,31,not applicable,not applicable,not testable,inconclusive,agree,not testable,inconclusive
+PFKFB2,AF,1,32,not applicable,not applicable,not testable,inconclusive,not testable,agree,not testable
+SPON1,AF,1,33,not applicable,not applicable,not testable,agree,agree,agree,seen
+TGFB2,AF,1,34,not applicable,not applicable,not testable,not testable,not testable,agree,not testable
+ABO,Stroke,1,35,not applicable,not applicable,inconclusive,inconclusive,not testable,agree,not testable
+BRAP,Stroke,1,36,not applicable,not applicable,not testable,not testable,not testable,not testable,not testable
+CD40,Stroke,1,37,not applicable,not applicable,inconclusive,inconclusive,not testable,agree,inconclusive
+FURIN,Stroke,1,38,not applicable,not applicable,inconclusive,inconclusive,not testable,agree,not testable
+GRK5,Stroke,1,39,not applicable,not applicable,not testable,not testable,not testable,not testable,not testable
+TJAP1,Stroke,1,40,not applicable,not applicable,agree,not testable,not testable,not testable,not testable
+TMPRSS5,Stroke,1,41,not applicable,not applicable,inconclusive,inconclusive,agree,agree,inconclusive
+ABO,T2D,2,1,agree,not applicable,agree,agree,not testable,agree,not testable
+APOE,T2D,2,2,agree,not applicable,agree,inconclusive,inconclusive,agree,not testable
+ARG1,T2D,2,3,agree,not applicable,agree,inconclusive,agree,agree,seen
+CCND2,T2D,2,4,agree,not applicable,inconclusive,not testable,not testable,not testable,not testable
+GALNT3,T2D,2,5,agree,not applicable,inconclusive,agree,agree,agree,seen
+GRP,T2D,2,6,agree,not applicable,inconclusive,inconclusive,not testable,agree,inconclusive
+IL17RB,T2D,2,7,inconclusive,not applicable,inconclusive,inconclusive,not testable,agree,inconclusive
+KCTD5,T2D,2,8,inconclusive,not applicable,inconclusive,not testable,not testable,not testable,not testable
+LY96,T2D,2,9,inconclusive,not applicable,inconclusive,not testable,not testable,not testable,differ
+MINDY1,T2D,2,10,agree,not applicable,not testable,not testable,not testable,not testable,differ
+MSRA,T2D,2,11,agree,not applicable,inconclusive,inconclusive,not testable,differ,differ
+NUMB,T2D,2,12,inconclusive,not applicable,inconclusive,not testable,not testable,not testable,inconclusive
+PAM,T2D,2,13,agree,not applicable,not testable,inconclusive,agree,not testable,differ
+PRSS27,T2D,2,14,inconclusive,not applicable,inconclusive,not testable,agree,not testable,inconclusive
+RAD23B,T2D,2,15,agree,not applicable,not testable,not testable,agree,not testable,not testable
+RTBDN,T2D,2,16,agree,not applicable,inconclusive,inconclusive,not testable,agree,inconclusive
+APOE,NAFLD,2,17,not applicable,not applicable,not testable,not testable,inconclusive,agree,inconclusive
+ACP1,eGFR,2,18,not applicable,agree,inconclusive,not testable,differ,agree,differ
+ADAM15,eGFR,2,19,not applicable,agree,inconclusive,inconclusive,not testable,agree,differ
+AK1,eGFR,2,20,not applicable,inconclusive,not testable,not testable,differ,not testable,not testable
+BRAP,eGFR,2,21,not applicable,agree,not testable,not testable,not testable,not testable,not testable
+C2CD2L,eGFR,2,22,not applicable,agree,inconclusive,not testable,not testable,agree,not testable
+CPVL,eGFR,2,23,not applicable,agree,inconclusive,inconclusive,not testable,agree,not testable
+DNER,eGFR,2,24,not applicable,inconclusive,inconclusive,inconclusive,not testable,agree,differ
+FGF5,eGFR,2,25,not applicable,agree,agree,agree,not testable,agree,seen
+GSTA3,eGFR,2,26,not applicable,agree,inconclusive,inconclusive,not testable,agree,inconclusive
+INHBC,eGFR,2,27,not applicable,agree,inconclusive,inconclusive,agree,agree,not testable
+MINK1,eGFR,2,28,not applicable,inconclusive,inconclusive,not testable,not testable,not testable,not testable
+NECTIN2,eGFR,2,29,not applicable,agree,inconclusive,inconclusive,agree,agree,not testable
+PFKFB2,eGFR,2,30,not applicable,agree,inconclusive,inconclusive,not testable,agree,not testable
+SDCCAG8,eGFR,2,31,not applicable,agree,agree,inconclusive,not testable,agree,differ
+SMPD3,eGFR,2,32,not applicable,inconclusive,agree,not testable,not testable,not testable,not testable
+YOD1,eGFR,2,33,not applicable,agree,inconclusive,not testable,not testable,not testable,not testable
+BRAP,CKD,2,34,not applicable,agree,not testable,not testable,not testable,not testable,not testable
+C2CD2L,CKD,2,35,not applicable,agree,inconclusive,not testable,not testable,agree,not testable
+FGF5,CKD,2,36,not applicable,agree,inconclusive,inconclusive,not testable,agree,inconclusive
+PFKFB2,CKD,2,37,not applicable,agree,inconclusive,inconclusive,not testable,agree,not testable
+PLAU,CKD,2,38,not applicable,inconclusive,inconclusive,inconclusive,differ,agree,inconclusive
+SDCCAG8,CKD,2,39,not applicable,agree,inconclusive,inconclusive,not testable,agree,differ
+YOD1,CKD,2,40,not applicable,agree,inconclusive,not testable,not testable,not testable,not testable

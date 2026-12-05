@@ -1,0 +1,22 @@
+check,group,ledger,state,n_pairs,drawn
+Second outcome data set,Association,L600,agree,20,TRUE
+Second outcome data set,Association,L600,inconclusive,8,TRUE
+Second outcome data set,Association,L600,differ,0,FALSE
+Second kidney marker,Association,L601,agree,18,TRUE
+Second kidney marker,Association,L601,inconclusive,5,TRUE
+Second kidney marker,Association,L601,differ,0,FALSE
+East Asian outcome data,Association,L604,agree,12,TRUE
+East Asian outcome data,Association,L604,inconclusive,40,TRUE
+East Asian outcome data,Association,L604,differ,0,FALSE
+East Asian instrument and outcome,Association,L605,agree,6,TRUE
+East Asian instrument and outcome,Association,L605,inconclusive,40,TRUE
+East Asian instrument and outcome,Association,L605,differ,1,TRUE
+Second platform,Instrument,L602,agree,21,TRUE
+Second platform,Instrument,L602,inconclusive,3,TRUE
+Second platform,Instrument,L602,differ,4,TRUE
+East Asian protein data,Instrument,L603,agree,46,TRUE
+East Asian protein data,Instrument,L603,inconclusive,0,FALSE
+East Asian protein data,Instrument,L603,differ,1,TRUE
+Same protein,Second signal,L606,agree,0,FALSE
+Same protein,Second signal,L606,inconclusive,22,TRUE
+Same protein,Second signal,L606,differ,11,TRUE

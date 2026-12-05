@@ -1,0 +1,5 @@
+estimand,row,label,kind,est,lo,hi,p,ref_ld_sensitive,ledger_p,printed_p
+i,1,"Arginine, marginal",primary,1.013505,0.6905376,1.535194,0.9456049,FALSE,L797,p 0.95
+vi,1,"Ornithine, marginal",nocoloc,-0.5564132,-0.83307975609369,-0.279746643906311,8.088989e-05,FALSE,L807,p 8.1 × 10−5
+ii,1,"FinnGen, conditional †",primary,-0.1790984,-0.3469647,-0.01123211,0.03651846,TRUE,L814,p 0.037
+ii,2,"DIAMANTE, marginal",primary,-0.1532843,-0.2880561,-0.01851247,0.02580141,FALSE,L808,p 0.026

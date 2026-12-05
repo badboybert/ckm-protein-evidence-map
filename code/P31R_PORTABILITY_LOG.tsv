@@ -1,15 +1,17 @@
 path	source_md5	shipped_md5	rules
-code/R2_rewrite/figures/scripts/P31R_Fig1.R	536fa97b44508673694f549506be418d	536fa97b44508673694f549506be418d	none (byte-identical)
-code/R2_rewrite/figures/scripts/P31R_Fig2.R	879c0dd17fc787225b3f15e1f2cb27bb	879c0dd17fc787225b3f15e1f2cb27bb	none (byte-identical)
-code/R2_rewrite/figures/scripts/P31R_Fig3.R	e7aa485fc474b25e72a5af8d6a0c7f77	e7aa485fc474b25e72a5af8d6a0c7f77	none (byte-identical)
-code/R2_rewrite/figures/scripts/P31R_Fig4.R	0c3912f145a3040b146ea42422324949	a73c7d917800184822fcd1fb73870967	P1 ext x1; P1 v3 x2; P6 comment x1; P7 prologue x1
-code/R2_rewrite/figures/scripts/P31R_Fig5.R	cf97daad0ba0d9a43bfe641ef14e7263	7dd77ec01666e2ee0f44fa550a1e9cad	P1 v3 x1; P6 comment x1; P7 prologue x1
-code/R2_rewrite/figures/scripts/P31R_FigS1.R	2aa9bff7d72343b3a554c2bfb2d49153	1e6c1ff9c593b9f593c6e783fc14d951	P1 v3 x2; P6 comment x1; P7 prologue x1
 code/R2_rewrite/figures/scripts/P31R_FigS2.R	d6b7c8f5649c9ab73374c38556ac7276	ca5d1883d5927a2388fe2ec9ae2522f2	P1 v3 x3; P6 comment x1; P7 prologue x1
 code/R2_rewrite/figures/scripts/P31R_FigS3.R	495469ddb14ce24c41c348edc0e4fa7d	cdbca47ef63d278a48bb4a19ebf9e74f	P1 v3 x2; P6 comment x1; P7 prologue x1
 code/R2_rewrite/figures/scripts/P31R_FigS4.R	001cdd213066c7d10aaccfff515d034e	daf8326207927476fdab1b4bbb879a9c	P1 v3 x2; P6 comment x1; P7 prologue x1
-code/R2_rewrite/figures/scripts/P31R_FigS5.R	c2e1c0500878313441259d20f6befeb4	001e4d5c876cd87e67b60e2619b2e895	P1 ext x1; P1 v3 x3; P6 comment x1; P7 prologue x1
-code/R2_rewrite/figures/scripts/P31R_FigS6.R	909c642f60be78d7e6bc8bf56da537fe	a2ce17f6343c70f49904db8a3686008f	P1 v3 x2; P6 comment x1; P7 prologue x1; S special edit x1
+code/R2_rewrite/figures/scripts/P31R_PA_Fig1_f12.R	375a4f08ae48007b47c56f80adac67a3	6a335d06b2a168ad63b1bccf2a9b9627	P6 comment x1
+code/R2_rewrite/figures/scripts/P31R_PA_Fig2_f12.R	8cb51fc896aecdd08b4459986f062c69	d84a9b13a46ba173c1a4143af9305361	P6 comment x1
+code/R2_rewrite/figures/scripts/P31R_PA_Fig3_f11.R	06ade057c7c63b5506b13cfa52d32dc4	eb774e698dc2e085de134e7da67ea3f4	P6 comment x1
+code/R2_rewrite/figures/scripts/P31R_PA_Fig4_f12.R	14e9b1c24f0bff8addf89a1aadb97100	6e4f8d96181fe09d70db777a5ef61830	P1 ext x1; P1 v3 x2; P6 comment x1; P7 prologue x1
+code/R2_rewrite/figures/scripts/P31R_Fig5_f12.R	db425f4b6d89b471ba72b856327c7eb4	f07cfbcbe5f424a0d0c219e3532b6cc0	P1 v3 x1; P6 comment x1; P7 prologue x1
+code/R2_rewrite/figures/scripts/P31R_PA_FigS5.R	cafd94de31fff127d2cfbe72d1d8e70d	2225f6cca4edd83702a9d5fe601e1a08	P1 ext x1; P1 v3 x3; P6 comment x1; P7 prologue x1
+code/R2_rewrite/figures/scripts/P31R_PA_FigS6.R	430bc967461f98857a8f0b309c29a7e5	a1e27f7d62a5192d07c6157475ac2037	P1 v3 x2; P6 comment x1; P7 prologue x1; S special edit x1
+code/R2_rewrite/figures/scripts/P31R_PA_FigS7_f8r.R	3fbee9f6da7dfef2234f4a68eae54aa4	e1731f94bc3b81e6974634b3479d8b18	P6 comment x1
+code/R2_rewrite/figures/scripts/P31R_PA_FigS8.R	1098e6bf8eec55aa5f0d1bb5eaaae0ae	0f44bf6a869b08142298fde8d15e33b9	P6 comment x1
+code/R2_rewrite/figures/scripts/P31R_PA_FigS9.R	6689b7f7254e132f2488c655fc7e0298	06fc072cc4d16fed71ae2385d66c0448	P6 comment x1
 code/R2_rewrite/figures/scripts/P31R_fig_common.R	e71ad76bf9a454fa43d705cdb23cfcfd	98f23d3b285da278398ccbbdb9b92491	S special edit x1
 code/R2_rewrite/figures/af3/P31R_af3_common.R	ea82f966b13a140e3d7bff29dae27625	750ca7a4c32631ba1e831c6583d9dc2c	S special edit x1
 code/R2_rewrite/figures/af3/P31R_af3_glyphs.R	09c8e54ed88d24db6a683980edba0fc9	09c8e54ed88d24db6a683980edba0fc9	none (byte-identical)
@@ -23,10 +25,10 @@ code/R2_rewrite/scripts/P31R_tablegate.py	718cac6b298108978ab6bf1c63a16358	718ca
 code/R2_rewrite/scripts/P31R_af1_devstage.py	29f324c517e215ec609c71c9ba88ff9f	29f324c517e215ec609c71c9ba88ff9f	none (byte-identical)
 code/R2_rewrite/scripts/P31R_build_af1.py	75a7e42b850add7b1adda46e5e073637	75a7e42b850add7b1adda46e5e073637	none (byte-identical)
 code/R2_rewrite/figures/render_all_units.py	098e11eea92a841898df01d5484d4fd6	098e11eea92a841898df01d5484d4fd6	none (byte-identical)
-code/R2_rewrite/release/P31R_build_release.py	9d4745767b16720536794e40b8595df0	9d4745767b16720536794e40b8595df0	none (byte-identical)
+code/R2_rewrite/release/P31R_build_release.py	885fb4c92936e4b14a414a51694db328	885fb4c92936e4b14a414a51694db328	none (byte-identical)
 code/R2_rewrite/release/rel_screen.py	38b4d5370c86304ebf101a7386c4d2b6	38b4d5370c86304ebf101a7386c4d2b6	none (byte-identical)
-code/R2_rewrite/release/rel_tables.py	ba4cb6d10bbbd4e5d91b5c5a60c94235	ba4cb6d10bbbd4e5d91b5c5a60c94235	none (byte-identical)
-code/R2_rewrite/release/rel_docs.py	7b60b6e6b5fab1fe2e4123ec555df127	7b60b6e6b5fab1fe2e4123ec555df127	none (byte-identical)
+code/R2_rewrite/release/rel_tables.py	beafcdca40440a297434500eadace268	beafcdca40440a297434500eadace268	none (byte-identical)
+code/R2_rewrite/release/rel_docs.py	b8898d82998c2d78d03bd3f113c78221	b8898d82998c2d78d03bd3f113c78221	none (byte-identical)
 code/R2_rewrite/release/rel_licence.py	4b259a287c69fc9075675b279de0a18d	4b259a287c69fc9075675b279de0a18d	none (byte-identical)
 code/R2_rewrite/release/P31R_releasegate.py	fd99b49fe912d07dbefa12a1b050876e	a370b6523b467232929f771e12e799dd	P6 comment x1
 code/paper3_deposit_request_v4/scripts/R/00_config.R	cc58fcf6be207052f792315589853307	1b0f0e446559ba74de4993614568b0d0	P1 ext x8; P2 rscript x1; P7 prologue x1
@@ -40,6 +42,7 @@ code/paper3_deposit_request_v4/scripts/scripts/paper3.1_ckm/cascade/01_mr_screen
 code/paper3_deposit_request_v4/scripts/scripts/paper3.1_ckm/cascade/04_coloc.R	cc7ed90960a47bdba671748241ded065	cd6ae03a00f69a1bf6e774a9660c5925	P1 ext x5; P7 prologue x1
 code/paper3_deposit_request_v4/scripts/scripts/paper3.1_ckm/cascade/05_coloc_egfr.R	5dcf5c7fbb4829ad20e67c20ac6f97e5	52cffa9e3570a3a53c26aad2fe04d9cf	P1 ext x4; P7 prologue x1
 code/paper3_deposit_request_v4/scripts/scripts/paper3.1_ckm/cascade/06_combine_coloc.R	ba6b44b6c6df25fb30e77610660a7d04	0be29e1e942fa7eaa8d73089779a3c51	P1 ext x1; P7 prologue x1
+code/paper3_deposit_request_v4/scripts/scripts/paper3.1_ckm/phase6/05_integrate_strong_hits.R	4c76ddb15b23c9c46d51f6b839c9b4de	9a0cb8404c1a0a5652ebba70a117b457	P1 ext x2; P7 prologue x1
 code/R1_stage1/S1R1_R2_01_rad23b/w1_common.R	f9b7e8a623bf092fa0164e54e0f0b487	bbf5a6954d2902940291ae8cde142d83	P1 v3 x11; P2 rscript x1; P7 prologue x1
 code/R1_stage1/S1R1_R2_01_rad23b/w1_compare_seen.R	ee96c2fcb12589ef9979281b52b252a6	74fb6202599828ba1425d97f03555082	P1 v3 x4; P7 prologue x1; S special edit x1
 code/R1_stage1/S1R1_R2_01_rad23b/w1_extract.R	2012f1253eff9f585278e5dd5b6a25ae	34e39214a1f1aadf524fbb10a57385dc	P1 v3 x1; P7 prologue x1
@@ -99,13 +102,17 @@ code/R1_stage1/S1R1_R2_10_integration/w9_compare_seen.R	1c68d74ffa7b66dade6b2b0d
 code/R1_stage1/S1R1_R2_10_integration/w9_main.R	7d776f39d20209c795da873598800f3f	9a6b22226fec514a34b653538ab2b44e	P1 v3 x1; P7 prologue x1
 code/R1_stage1/S1R1_R2_10_integration/w9_mutation.R	7fc87c18f8feda5ccae0ddfa2c0f77f1	160a0234961c543b32149890894cda62	P1 v3 x1; P7 prologue x1
 code/R1_stage1/S1R1_R2_10_integration/w9_readme.R	e32298b6bdacc86aff1c7160639b039d	2baf6e2ed8f570d4d171e1df709657fc	P1 v3 x1; P7 prologue x1
-code/R1_stage1/S1R1_06_claims_ledger/S1R1_build_ledger.py	9aa0ad93aac067ced9e4441a16251626	024bc85acb8fa13e9be0473e84cee46f	P1 ext x3; P7 prologue x1
+code/R1_stage1/S1R1_06_claims_ledger/S1R1_build_ledger.py	90bea631e2191df7c8c603a6933ed94b	1dee7ba24c648fb3d03e5ea85df4ef9b	P1 ext x3; P7 prologue x1
 code/R1_stage1/S1R1_06_claims_ledger/S1R1_id_alloc.py	0fc5a826446d13e4911169dd6676f496	0fc5a826446d13e4911169dd6676f496	none (byte-identical)
 code/R1_stage1/S1R1_06_claims_ledger/R2_derived_rows.py	1acda126baeba0816c52174290216a43	1acda126baeba0816c52174290216a43	none (byte-identical)
 code/R1_stage1/S1R1_06_claims_ledger/ext_af1.py	98865f1b701d1f0f9f42b7a0eba99d50	98865f1b701d1f0f9f42b7a0eba99d50	none (byte-identical)
 code/R1_stage1/S1R1_06_claims_ledger/ext_r2_release.py	e2fdc34da3dfc9863ca686d0ea8b4674	e2fdc34da3dfc9863ca686d0ea8b4674	none (byte-identical)
 code/R1_stage1/S1R1_06_claims_ledger/ext_r2_stage1.py	8cb6af8b3d9ac8ad626a3a34dbce2a78	8cb6af8b3d9ac8ad626a3a34dbce2a78	none (byte-identical)
 code/R1_stage1/S1R1_06_claims_ledger/ext_r2_stage5.py	9907def8356defdb4b902e478bf579e6	9907def8356defdb4b902e478bf579e6	none (byte-identical)
+code/R1_stage1/S1R1_06_claims_ledger/ext_r2_stage6.py	3e6e26ca99823745b7c13b3c2c045499	3e6e26ca99823745b7c13b3c2c045499	none (byte-identical)
+code/R1_stage1/S1R1_06_claims_ledger/ext_r2_stage7.py	839766da3eb254bfcd14d581b563d9a2	839766da3eb254bfcd14d581b563d9a2	none (byte-identical)
+code/R1_stage1/S1R1_06_claims_ledger/ext_r2_item10.py	0c6a17adb02868803ce45fc8e7965dd1	0c6a17adb02868803ce45fc8e7965dd1	none (byte-identical)
+code/R1_stage1/S1R1_06_claims_ledger/ext_r2_pathA.py	1cc93686ee06c606253642573561f44a	1cc93686ee06c606253642573561f44a	none (byte-identical)
 code/R1_stage1/S1R1_06_claims_ledger/ext_supp.py	c4d3082f723bb406b4ff00ac461f365d	c4d3082f723bb406b4ff00ac461f365d	none (byte-identical)
 code/R1_stage1/S1R1_06_claims_ledger/ext_supp2.py	d4ce294670477f0a58d6395243ca58ab	730996fdad8eda1cfebc0ddb7aadabf6	P1 ext x2; P2 rscript x1; P7 prologue x1
 code/R1_stage1/S1R1_06_claims_ledger/ext_table1.py	e75ea4e8dfd5f12f6ef3237de8f4fb9c	31760e558bee9f99fd202fc521e5790c	P1 ext x6; P7 prologue x1
@@ -155,10 +162,10 @@ code/R1_stage1/S1R1_R2_12_chen_instrument/scripts/a01_chen_extract.py	c2009930b0
 code/R1_stage1/S1R1_R2_12_chen_instrument/scripts/b01_ld.R	e1b2f31d868d5cd9e3244474420e72cc	eb7da1f35db3d9b47163441ed4292e7a	P1 ckm x1; P7 prologue x1; S special edit x1
 code/R1_stage1/S1R1_R2_12_chen_instrument/scripts/b02_tables.R	d5fdd6be045897a4ca358bcf2510bcd7	0347a406d30b8e927bd3fb6fb8e1cc7a	P1 ckm x1; P7 prologue x1
 code/R1_stage1/S1R1_R2_12_chen_instrument/scripts/b03_snapshot_check.R	d41b291afcf86d5ccfb6e13f2cf31949	c2b75c4f6b1079ca470c4f707a0d2289	P1 v3 x1; P7 prologue x1
-code/R2_rewrite/figures/registry/APPROVED_SOURCE_MANIFEST.tsv	af4c872cb376e772182fc086a8778172	02a080a3b8fcdca2902e49a6790f269a	P10 data cell x1
-code/R2_rewrite/figures/af3/P31R_ACTIVE_FIGURES.json	513007d950ecbc24c395d9bc7f6ab498	513007d950ecbc24c395d9bc7f6ab498	none (byte-identical)
-code/R2_rewrite/release/rel_ledger.py	49dfb35224972dcdb721f4c3e4bc574e	49dfb35224972dcdb721f4c3e4bc574e	none (byte-identical)
-code/R2_rewrite/release/rel_portability.py	58b41f3c955bc581d1b4c6eb894f3211	e7c1f8f70274626501d1a098583264a6	P1 ext x2; P7 prologue x1
+code/R2_rewrite/figures/registry/APPROVED_SOURCE_MANIFEST.tsv	0a0251e8f8c8da2f0a216ed2bce2addb	88d09ca4f493e9c41ff8791e4ee8ff82	P10 data cell x1
+code/R2_rewrite/figures/af3/P31R_ACTIVE_FIGURES.json	2d19c81338c2a0213961573cabb35b8a	2d19c81338c2a0213961573cabb35b8a	none (byte-identical)
+code/R2_rewrite/release/rel_ledger.py	8d3896c32ab4e3d5cbe3f966aa25572c	8d3896c32ab4e3d5cbe3f966aa25572c	none (byte-identical)
+code/R2_rewrite/release/rel_portability.py	b9233e214bfe5db09f26d5a5d089ba28	f18127b255d73635a679ec786aa192b7	P1 ext x2; P7 prologue x1
 code/V4_local/builders/_vendor/l3__mr_coloc.py	fa6db396645e411504c4825864f75dd4	fa6db396645e411504c4825864f75dd4	none (byte-identical)
 code/V4_local/builders/_vendor/l3__tabix_remote.py	391fcc8c5385c72a8a095f50b2f69210	391fcc8c5385c72a8a095f50b2f69210	none (byte-identical)
 code/v3.2/prose/scripts/v4_facts.py	e171171501bba3cf6bbba87fdefc2137	e171171501bba3cf6bbba87fdefc2137	none (byte-identical)
@@ -226,6 +233,13 @@ code/R1_stage1/S1R1_R2_06a_renal/w6a_posthoc_nopurity.R	37f031e4b39407d8faca159c
 code/R1_stage1/S1R1_R2_08_proxy_record/w8_proxy_record.py	0230df617199b69ba991f5d087e618ae	09a46e7ba7743a0963e54050b981a34a	P1 v3 x1; P7 prologue x1
 code/R1_stage1/S1R1_R2_08_proxy_record/w8_raw_scan.py	6423e8b773cfab1a2dd4d49bad17598f	b7f8e17b5917a13159891b0dc2e7f14f	P1 ext x1; P1 v3 x1; P7 prologue x1
 code/R1_stage1/S1R1_R2_08_proxy_record/w8_export_ld.R	c084d737fd019076d37bde1a23f41177	5e9e30e167468b1d3c3a8179ec39f65e	P1 v3 x1; P7 prologue x1
+code/R2_rewrite/review_R2/s10_tools/_from_session_scratchpad_65a36875/rp0/item2b_tally.py	7f3608b91ffcb8945c96e55b4a22aa58	219f2c311d3adccf78d1ca03d395c93b	P1 v3 x1; P7 prologue x1
+code/R2_rewrite/review_R2/s10_tools/_from_session_scratchpad_65a36875/rp0/r3b_s4key_build_2026-12-04.py	66ac629844d40b5ee56ccc49c6d5ebdb	66ac629844d40b5ee56ccc49c6d5ebdb	none (byte-identical)
+code/R2_rewrite/review_R2/s10_tools/_from_session_scratchpad_65a36875/rp0/item4_build_shortlist.py	0bb1aadb961255099de421591adac4f6	f482672d6c6926e6fedc19e2d507eb62	P1 v3 x1; P7 prologue x1
+code/V4/source_data/scripts/build_supptables_from_sources.py	1ba73884c5d371134a30aca627d24dcf	24c74ff4b93c98c395a9b4df7844632b	P1 ext x3; P2 rscript x1; P7 prologue x1
+code/R1_stage1/S1R1_R2_17_item10/i10_04_summarise.py	f5979f846798b09451f08ff12ce48021	2488d94e525932d631448477bf99fa4c	P1 v3 x1; P7 prologue x1
+code/R2_rewrite/review_R2/s10_tools/_from_session_scratchpad_65a36875/rp0/r3_apply2_2026-12-04.py	22b0778714f125943260c01a03ec4386	364f0dc4dc3c936bb46da51c9f402339	P1 ckm x1; P1 v3 x1; P7 prologue x1
+code/R2_rewrite/review_R2/s10_tools/_from_session_scratchpad_65a36875/rp0/f11c_vep_secondsignal_2026-11-30.py	15eceefda09f04b27491397e9d3ab855	c5c531c063bc525a4f003b38c6451e8a	P1 v3 x1; P7 prologue x1
 decoy/S1R1_decoy_rates.R	3109a9fd9882e496a41ee2763b9ce9bc	a3be917c6c7c5388fa67e3389ac56474	X0 outside code/ (source_md5 = the copy before this step; the declared source file has md5 3109a9fd); P1 v3 x1; P7 prologue x1
 sensitivity_uncited/SuppTable_LDaware_IVW_multiinstrument.csv	8839eb8e283ffde62ae63bf4d55aae5f	6f7a18a70de9d047306afb2b23334341	X0 outside code/ (source_md5 = the copy before this step; the declared source file has md5 8839eb8e); P11 data cell / document (public relative form) x1
 workstreams/W2/results.tsv	12549a5afa5f7efc3338878cfaa7cbf8	45f95c189628494452cfd4d6afda76e4	X0 outside code/ (source_md5 = the copy before this step; the declared source file has md5 306bf3a7); P11 data cell / document (public relative form) x1

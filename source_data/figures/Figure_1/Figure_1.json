@@ -1,5 +1,5 @@
 {
-  "panels": [],
+  "panels": ["a", "b"],
   "ledger": [
     {
       "text": "1,948",
@@ -86,11 +86,6 @@
     {
       "text": "81",
       "id": "L010",
-      "anchor": "^Dashed: outside the {} graded pairs$"
-    },
-    {
-      "text": "81",
-      "id": "L010",
       "anchor": "^{} colocalization-supported pairs over"
     },
     {
@@ -135,53 +130,158 @@
       "anchor": "^{} Flagged$"
     },
     {
-      "text": "81",
-      "id": "L010",
-      "anchor": "^Asian analysis; outside the {};$"
+      "text": "1",
+      "id": "L259",
+      "idx": 6,
+      "anchor": "Assays disagree \\({}\\)",
+      "count": 1
+    },
+    {
+      "text": "2",
+      "id": "L259",
+      "idx": 5,
+      "anchor": "No usable variant \\({}\\)",
+      "count": 1
+    },
+    {
+      "text": "19",
+      "id": "L259",
+      "idx": 4,
+      "anchor": "Weak instrument \\({}\\)",
+      "count": 1
+    },
+    {
+      "text": "31",
+      "id": "L259",
+      "idx": 3,
+      "anchor": "Not assayed \\({}\\)",
+      "count": 1
     },
     {
       "text": "3",
-      "id": "L985",
-      "idx": "n",
-      "anchor": "^{} pairs corroborated under"
+      "id": "L034",
+      "idx": 3,
+      "anchor": "Cohorts disagree \\({}\\)",
+      "count": 1
     },
     {
-      "text": "11",
-      "id": "L225",
-      "idx": 1,
-      "anchor": "^{} of the [0-9]+ multi-signal candidates"
+      "text": "4",
+      "id": "L034",
+      "idx": 2,
+      "anchor": "Opposite direction \\({}\\)",
+      "count": 1
     },
     {
-      "text": "16",
-      "id": "L222",
+      "text": "21",
+      "id": "L034",
       "idx": 1,
-      "anchor": "^[0-9]+ of the {} multi-signal candidates are"
+      "anchor": "Same direction \\({}\\)",
+      "count": 1
+    },
+    {
+      "text": "28",
+      "id": "L259",
+      "idx": 1,
+      "count": 1
+    },
+    {
+      "text": "53",
+      "id": "L259",
+      "idx": 2,
+      "count": 1
+    },
+    {
+      "text": "3",
+      "id": "L014",
+      "idx": "Convergent",
+      "anchor": "Convergent \\({}\\)",
+      "count": 1
     },
     {
       "text": "45",
-      "id": "L224",
-      "idx": 1,
-      "anchor": "^{} of [0-9]+ evaluable pairs kept"
+      "id": "L014",
+      "idx": "Supported",
+      "anchor": "Supported \\({}\\)",
+      "count": 1
     },
     {
-      "text": "52",
-      "id": "L224",
-      "idx": 2,
-      "anchor": "^[0-9]+ of {} evaluable pairs kept"
+      "text": "33",
+      "id": "L014",
+      "idx": "Flagged",
+      "anchor": "Flagged \\({}\\)",
+      "count": 1
     },
     {
-      "text": "7",
-      "id": "L082",
-      "idx": 3,
-      "anchor": "^{} of [0-9]+ testable pairs colocalized"
+      "text": "5",
+      "id": "L024",
+      "idx": "BRAP",
+      "anchor": "BRAP: {} pairs",
+      "count": 1
     },
     {
-      "text": "47",
-      "id": "L082",
-      "idx": 2,
-      "anchor": "^[0-9]+ of {} testable pairs colocalized"
+      "text": "3",
+      "id": "L024",
+      "idx": "CCND2",
+      "anchor": "CCND2: {} pairs",
+      "count": 1
     }
   ],
   "derived": [],
-  "literals": []
+  "literals": [
+    {
+      "text": "0",
+      "why": "axis_tick: panel a x, PP.H4",
+      "axis": "2a_x_pph4",
+      "transform": "linear",
+      "anchor": "^(?:[−+-]?[0-9.,]+\\s)*{}(?:\\s[−+-]?[0-9.,]+)*$",
+      "count": 1
+    },
+    {
+      "text": "0.2",
+      "why": "axis_tick: panel a x, PP.H4",
+      "axis": "2a_x_pph4",
+      "transform": "linear",
+      "anchor": "^(?:[−+-]?[0-9.,]+\\s)*{}(?:\\s[−+-]?[0-9.,]+)*$",
+      "count": 1
+    },
+    {
+      "text": "0.4",
+      "why": "axis_tick: panel a x, PP.H4",
+      "axis": "2a_x_pph4",
+      "transform": "linear",
+      "anchor": "^(?:[−+-]?[0-9.,]+\\s)*{}(?:\\s[−+-]?[0-9.,]+)*$",
+      "count": 1
+    },
+    {
+      "text": "0.6",
+      "why": "axis_tick: panel a x, PP.H4",
+      "axis": "2a_x_pph4",
+      "transform": "linear",
+      "anchor": "^(?:[−+-]?[0-9.,]+\\s)*{}(?:\\s[−+-]?[0-9.,]+)*$",
+      "count": 1
+    },
+    {
+      "text": "0.8",
+      "why": "axis_tick: panel a x, PP.H4",
+      "axis": "2a_x_pph4",
+      "transform": "linear",
+      "anchor": "^(?:[−+-]?[0-9.,]+\\s)*{}(?:\\s[−+-]?[0-9.,]+)*$",
+      "count": 1
+    },
+    {
+      "text": "1",
+      "why": "axis_tick: panel a x, PP.H4",
+      "axis": "2a_x_pph4",
+      "transform": "linear",
+      "anchor": "^(?:[−+-]?[0-9.,]+\\s)*{}(?:\\s[−+-]?[0-9.,]+)*$",
+      "count": 1
+    },
+    {
+      "text": "5",
+      "why": "other: the second figure number of the pointer 'Figures 4 and 5'",
+      "not_ledger": "a figure number, not a count",
+      "anchor": "^Figures 4 and {}$",
+      "count": 1
+    }
+  ]
 }

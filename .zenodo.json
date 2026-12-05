@@ -1,0 +1,40 @@
+{
+  "upload_type": "dataset",
+  "title": "A genetic evidence map of circulating proteins across cardiovascular, kidney and metabolic outcomes: release repository",
+  "version": "v2.1.0",
+  "creators": [
+    {
+      "name": "Hsueh, Cheng-Yu",
+      "affiliation": "Department of Biomedical Sciences, College of Medicine, Chang Gung University, Taoyuan, Taiwan"
+    },
+    {
+      "name": "Nguyen, Trang Huyen",
+      "affiliation": "Department of Biomedical Sciences, College of Medicine, Chang Gung University, Taoyuan, Taiwan",
+      "orcid": "0000-0002-4079-7486"
+    },
+    {
+      "name": "Chen, Ko-Ting",
+      "affiliation": "Department of Neurosurgery, Lin-Kou Medical Center, Chang Gung Memorial Hospital, Taoyuan 33305, Taiwan",
+      "orcid": "0000-0002-6795-5974"
+    },
+    {
+      "name": "Tan, Bertrand Chin-Ming",
+      "affiliation": "Department of Biomedical Sciences, College of Medicine, Chang Gung University, Taoyuan, Taiwan",
+      "orcid": "0000-0002-2218-7115"
+    }
+  ],
+  "description": "<p>Result tables, per-figure plotted frames, tables as data and analysis-tail code for the manuscript “Circulating proteins and cardiovascular, kidney and metabolic outcomes: a genetic evidence map tested across data sets, platforms, ancestries and cis signals”. README.md gives the licences and the provider terms. Licensing: code written by the authors is under the MIT License (LICENSE); tables the authors derived are CC BY 4.0; files derived from third-party data keep their providers’ terms, listed in README.md and release_records/PROVIDER_TERMS.tsv. The repository does not redistribute providers’ summary statistics or individual-level data. LICENSE explains which files remain under third-party terms; it grants no rights that the providers hold.</p>",
+  "keywords": [
+    "cardiovascular–kidney–metabolic syndrome",
+    "plasma proteome",
+    "Mendelian randomization",
+    "cis-pQTL",
+    "genetic colocalization",
+    "type 2 diabetes",
+    "kidney function",
+    "arginase-1",
+    "East Asian populations"
+  ],
+  "license": "cc-by-4.0",
+  "access_right": "open"
+}

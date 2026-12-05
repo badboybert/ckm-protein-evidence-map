@@ -1,0 +1,224 @@
+group	rank	pmid	year	level	decision	proteins_stated	reason	selected
+CAD	1	40087642	2025	title	excluded		convention 2	
+CAD	2	37940228	2023	abstract	eligible	1463	CKB and UKB cis-pQTLs	
+CAD	3	39856218	2025	title	excluded		convention 4	
+CAD	4	40442727	2025	title	excluded		convention 4	
+CAD	5	39993089	2025	abstract	ineligible	4907	neither cis instruments nor colocalization stated	
+CAD	6	42880100	2026	abstract	ineligible		neither cis instruments nor colocalization stated	
+CAD	7	31186442	2019	title	excluded		convention 5	
+CAD	8	38049831	2023	title	excluded		convention 4	
+CAD	9	40833086	2026	title	excluded		convention 5	
+CAD	10	35923315	2022	title	excluded		convention 4	
+CAD	11	36974157	2023	title	excluded		convention 4	
+CAD	12	41999825	2026	abstract	eligible		MR and colocalization; CHD and IS	
+CAD	13	40649979	2025	title	excluded		convention 5	
+CAD	14	39985383	2025	title	excluded		convention 5	
+CAD	15	41520077	2026	title	excluded		convention 2	
+CAD	16	36204584	2022	title	excluded		convention 5	
+CAD	17	41775939	2024	title	excluded		convention 4	
+CAD	18	38310303	2024	title	excluded		convention 2	
+CAD	19	40214710	2026	abstract	ineligible		exposures are druggable-gene eQTLs; pQTL only to validate five genes	
+CAD	20	38689297	2024	abstract	eligible	1600	'more than 1600'	
+CAD	21	34203181	2021	title	excluded		convention 5	
+CAD	22	41509664	2026	title	excluded		convention 5	
+CAD	23	39239555	2024	title	excluded		convention 5	
+CAD	24	42773283	2026	title	excluded		convention 4	
+CAD	25	39386869	2024	abstract	eligible	4408	count from the Bonferroni denominator 0.05/4408	SELECTED
+CAD	26	38989470	2024	abstract	eligible	1746		SELECTED
+CAD	27	35571188	2022	title	excluded		convention 3	
+CAD	28	39526184	2024	title	excluded		convention 3	
+CAD	29	43074785	2026	abstract	ineligible		exposures are protein-to-protein ratios	
+CAD	30	40236413	2025	abstract	ineligible		PWAS by S-PrediXcan, not MR; colocalization only for 10 genes	
+T2D	1	40087642	2025	title	excluded		convention 2	
+T2D	2	37652020	2023	abstract	ineligible	1886	is v2 source 2 (Yuan 2023, Cell Rep Med): convention 6	
+T2D	3	40274105	2025	title	excluded		convention 2	
+T2D	4	39592890	2025	title	excluded		convention 3	
+T2D	5	38623619	2024	abstract	ineligible	2923	MR only for proteins selected observationally	
+T2D	6	37400433	2023	title	excluded		convention 4	
+T2D	7	40789849	2025	abstract	eligible		INTACT with colocalization; proteins tested not stated (2,848 EUR pQTLs mapped)	SELECTED
+T2D	8	41146943	2025	abstract	ineligible	4907	neither cis instruments nor colocalization stated	
+T2D	9	41206518	2025	title	excluded		convention 4	
+T2D	10	40961947	2025	title	excluded		exposures are not circulating proteins (title)	
+T2D	11	41358287	2025	abstract	ineligible		observational variance decomposition; MR not at scale	
+T2D	12	40878475	2025	title	excluded		convention 5	
+T2D	13	42396322	2026	title	excluded		convention 4	
+T2D	14	32385057	2020	abstract	ineligible	4137	MR only for proteins selected observationally; neither cis instruments nor colocalization stated	
+T2D	15	39314935	2024	title	excluded		convention 2	
+T2D	16	40796333	2026	abstract	eligible		PWAS with MR and colocalization	SELECTED
+T2D	17	42584388	2026	title	excluded		convention 3	
+T2D	18	37308750	2023	title	excluded		convention 2	
+T2D	19	42638160	2026	title	excluded		convention 3	
+T2D	20	42569931	2026	title	excluded		convention 3	
+T2D	21	39842943	2025	title	excluded		convention 2	
+T2D	22	40873177	2026	title	excluded		convention 4	
+T2D	23	39870808	2025	title	excluded		convention 5	
+T2D	24	39021342	2024	abstract	ineligible		exposures are protein-to-protein ratios	
+T2D	25	42613030	2026	title	excluded		convention 4	
+T2D	26	38310303	2024	title	excluded		convention 2	
+T2D	27	35611355	2022	title	excluded		convention 5	
+T2D	28	38626182	2025	title	excluded		convention 3	
+T2D	29	36194249	2023	title	excluded		convention 2	
+T2D	30	37935012	2024	title	excluded		convention 4	
+AF	1	39434187	2024	abstract	eligible	1567	cis MR; AF and HF	
+AF	2	40645996	2025	abstract	ineligible		AF GWAS; protein MR count and neither cis instruments nor colocalization stated	
+AF	3	41299274	2025	abstract	eligible		UKB-PPP and deCODE; MR and colocalization	
+AF	4	40765025	2025	title	excluded		convention 1	
+AF	5	37581400	2023	abstract	ineligible		neither cis instruments nor colocalization stated	
+AF	6	42333675	2026	title	excluded		convention 5	
+AF	7	41683918	2026	title	excluded		convention 5	
+AF	8	37212950	2024	abstract	eligible	1949		SELECTED
+AF	9	37967346	2023	title	excluded		convention 2	
+AF	10	40027362	2024	abstract	eligible	4719	cis-pQTLs; MI and AF	SELECTED
+AF	11	41169663	2025	title	excluded		convention 5	
+AF	12	40639752	2025	abstract	ineligible		exposures are brain function and eQTLs	
+AF	13	39355913	2024	abstract	ineligible	2923	MR only for proteins selected observationally	
+AF	14	40469443	2025	title	excluded		convention 4	
+AF	15	39059473	2024	title	excluded		convention 5	
+AF	16	36873417	2023	title	excluded		convention 4	
+AF	17	40451550	2025	abstract	ineligible		exposures are cis-eQTLs; pQTL for one gene	
+AF	18	39359474	2024	title	excluded		convention 5	
+AF	19	40187594	2025	title	excluded		convention 5	
+AF	20	40629581	2025	abstract	ineligible	4907	neither cis instruments nor colocalization stated	
+AF	21	42410793	2026	title	excluded		convention 4	
+AF	22	41560081	2026	title	excluded		convention 5	
+AF	23	41094627	2025	abstract	eligible		155 = proteins significant, not tested	
+AF	24	42065929	2026	abstract	ineligible	4590	observational screen in CKD patients; MR scale not stated	
+AF	25	42218280	2026	title	excluded		convention 5	
+AF	26	42449444	2026	title	excluded		convention 5	
+AF	27	42489810	2026	title	excluded		convention 2	
+AF	28	42902265	2026	title	excluded		convention 5	
+AF	29	42185861	2026	title	excluded		convention 5	
+AF	30	41264079	2026	title	excluded		convention 4	
+HF	1	35300523	2022	abstract	ineligible	90	90 proteins, below 100	
+HF	2	37429843	2023	abstract	eligible		MR and cis-only colocalization	
+HF	3	39434187	2024	abstract	eligible	1567	cis MR; AF and HF	
+HF	4	38809565	2024	title	excluded		convention 2	
+HF	5	38757788	2024	title	excluded		convention 2	
+HF	6	38225249	2024	title	excluded		convention 2	
+HF	7	39145416	2024	title	excluded		convention 5	
+HF	8	38538601	2024	title	excluded		convention 3	
+HF	9	35964012	2022	abstract	eligible	2965	multiple cis instruments	SELECTED
+HF	10	38420755	2024	title	excluded		convention 2	
+HF	11	38725835	2024	title	excluded		convention 4	
+HF	12	38383373	2024	abstract	eligible	4657	ARIC; MR and colocalization	SELECTED
+HF	13	36376295	2022	abstract	ineligible		proteome-wide MR without cis or colocalization stated for proteins	
+HF	14	40891821	2025	title	excluded		convention 2	
+HF	15	41086986	2026	title	excluded		convention 4	
+HF	16	36860279	2023	abstract	ineligible		neither cis instruments nor colocalization stated	
+HF	17	37126556	2023	title	excluded		convention 3	
+HF	18	41263756	2026	title	excluded		convention 3	
+HF	19	41553874	2026	title	excluded		convention 5	
+HF	20	42902265	2026	title	excluded		convention 5	
+HF	21	42396294	2026	abstract	eligible		cis-pQTL MR and colocalization; BMI-subtracted HF components	
+HF	22	40383946	2024	title	excluded		convention 5	
+HF	23	40789551	2025	title	excluded		convention 5	
+HF	24	39512814	2024	title	excluded		convention 5	
+HF	25	40629581	2025	abstract	ineligible	4907	neither cis instruments nor colocalization stated	
+HF	26	40578264	2025	title	excluded		convention 4	
+HF	27	41636061	2026	title	excluded		convention 2	
+HF	28	41366697	2025	title	excluded		convention 3	
+HF	29	42833572	2026	title	excluded		convention 1	
+HF	30	39915329	2025	abstract	ineligible		outcomes are HF subtypes (HFrEF, HFpEF): convention 3	
+Stroke	1	40596960	2025	abstract	eligible	4907	2,940 discovery and 4,907 validation; largest single stated	SELECTED
+Stroke	2	31208196	2019	abstract	ineligible	653	outcomes are ischaemic stroke subtypes; neither cis instruments nor colocalization stated	
+Stroke	3	38016292	2024	abstract	eligible	734	734 plasma and 151 CSF proteins; plasma count used	
+Stroke	4	42911303	2026	abstract	eligible		589 cis-pQTLs; protein count not stated as such	
+Stroke	5	40923186	2025	abstract	ineligible		exposures are druggable genes via eQTL and pQTL; no protein screen stated	
+Stroke	6	39115672	2025	abstract	ineligible		neither cis instruments nor colocalization stated; outcomes are subtypes	
+Stroke	7	36253349	2022	abstract	eligible	308		
+Stroke	8	40624693	2025	title	excluded		convention 5	
+Stroke	9	42399650	2026	abstract	eligible	3500	'over 3,500'	SELECTED
+Stroke	10	41999825	2026	abstract	eligible		MR and colocalization; CHD and IS	
+Stroke	11	38352469	2024	title	excluded		convention 3	
+Stroke	12	38908058	2024	title	excluded		convention 4	
+Stroke	13	39119976	2024	abstract	eligible	2922	South Asian ancestry	
+Stroke	14	40212190	2025	title	excluded		convention 1	
+Stroke	15	40679760	2025	title	excluded		convention 5	
+Stroke	16	35449099	2022	abstract	eligible		PWAS and MR with colocalization; brain and blood	
+Stroke	17	42780090	2026	title	excluded		convention 3	
+Stroke	18	42175399	2026	title	excluded		convention 3	
+Stroke	19	35733147	2022	title	excluded		convention 3	
+Stroke	20	42333666	2026	abstract	ineligible		exposures are druggable-gene eQTLs	
+Stroke	21	42417419	2026	abstract	ineligible		neither cis instruments nor colocalization stated	
+Stroke	22	40304040	2025	abstract	eligible	2923	CKB and UKB; East Asian and European IS	
+Stroke	23	39214372	2024	abstract	ineligible	3000	MR only for proteins selected observationally	
+Stroke	24	42894385	2026	title	excluded		convention 4	
+Stroke	25	39542148	2025	title	excluded		convention 4	
+Stroke	26	42812740	2026	title	excluded		convention 4	
+Stroke	27	43017770	2026	title	excluded		convention 2	
+Stroke	28	42700318	2026	title	excluded		convention 5	
+Stroke	29	42260810	2026	title	excluded		convention 4	
+Stroke	30	35328582	2022	title	excluded		convention 3	
+CKD	1	37816758	2023	title	excluded		convention 2	
+CKD	2	38898508	2024	abstract	eligible	3032	CKD and kidney function	SELECTED
+CKD	3	38757788	2024	title	excluded		convention 2	
+CKD	4	37076045	2023	title	excluded		convention 1	
+CKD	5	39333727	2024	abstract	eligible	4657	ARIC; CKD and eGFR	SELECTED
+CKD	6	38211557	2024	title	excluded		convention 3	
+CKD	7	42456803	2026	title	excluded		convention 3	
+CKD	8	40299563	2025	title	excluded		convention 3	
+CKD	9	41559658	2026	title	excluded		convention 2	
+CKD	10	38626182	2025	title	excluded		convention 3	
+CKD	11	38892221	2024	abstract	ineligible		protein MR restricted to inflammatory proteins	
+CKD	12	41840960	2026	title	excluded		convention 3	
+CKD	13	35385482	2022	title	excluded		convention 5	
+CKD	14	42017261	2026	title	excluded		convention 2	
+CKD	15	37014015	2023	title	excluded		convention 2	
+CKD	16	39284843	2024	title	excluded		convention 5	
+CKD	17	38828357	2024	abstract	eligible		PWAS with MR and colocalization	
+CKD	18	40578264	2025	title	excluded		convention 4	
+CKD	19	38110950	2023	title	excluded		convention 5	
+CKD	20	42792991	2026	title	excluded		convention 4	
+CKD	21	39010723	2024	title	excluded		convention 4	
+CKD	22	42922802	2026	title	excluded		convention 3	
+CKD	23	42106700	2026	title	excluded		convention 4	
+CKD	24	43011529	2026	title	excluded		convention 3	
+CKD	25	40778120	2025	title	excluded		convention 2	
+CKD	26	40934961	2025	abstract	ineligible		MR only for proteins selected observationally; population with abnormal glucose metabolism	
+CKD	27	42421394	2026	title	excluded		convention 5	
+CKD	28	42862516	2026	abstract	ineligible	4853	neither cis instruments nor colocalization stated; outcome kidney function decline	
+CKD	29	39871959	2025	title	excluded		convention 3	
+CKD	30	42726788	2026	title	excluded		convention 4	
+eGFR	1	37774922	2023	abstract	eligible	1161	variants near the coding genes (cis)	
+eGFR	2	38898508	2024	abstract	eligible	3032	CKD and kidney function	SELECTED
+eGFR	3	37365616	2023	abstract	eligible	1342	PWAS with colocalization	SELECTED
+eGFR	4	34135082	2021	abstract	ineligible	993	MR only for proteins selected observationally	
+eGFR	5	37407978	2023	title	excluded		convention 2	
+eGFR	6	38892221	2024	abstract	ineligible		protein MR restricted to inflammatory proteins	
+eGFR	7	38818080	2024	title	excluded		convention 3	
+eGFR	8	39329105	2024	title	excluded		convention 4	
+eGFR	9	41263756	2026	abstract	ineligible		no abstract in PubMed; population with HFpEF	
+eGFR	10	39506937	2024	title	excluded		convention 5	
+eGFR	11	35544531	2022	title	excluded		convention 2	
+eGFR	12	40014632	2025	title	excluded		exposures are not circulating proteins (title)	
+eGFR	13	43071321	2026	abstract	eligible	259	259 candidates (228 with an estimate)	
+eGFR	14	42862516	2026	abstract	ineligible	4853	neither cis instruments nor colocalization stated; outcome kidney function decline	
+eGFR	15	42046060	2026	title	excluded		convention 3	
+NAFLD	1	41392280	2025	title	excluded		convention 2	
+NAFLD	2	38782984	2024	abstract	eligible		1,834 cis-pQTLs; protein count not stated as such	
+NAFLD	3	38762210	2024	title	excluded		convention 5	
+NAFLD	4	40287056	2025	abstract	ineligible	4907	neither cis instruments nor colocalization stated	
+NAFLD	5	41686896	2026	abstract	ineligible		MASLD as exposure; proteins as mediators	
+NAFLD	6	38076879	2023	abstract	ineligible	2941	MR only for proteins selected observationally; neither cis instruments nor colocalization stated	
+NAFLD	7	41621513	2026	title	excluded		convention 5	
+NAFLD	8	42211234	2026	title	excluded		convention 2	
+NAFLD	9	42860186	2026	title	excluded		convention 4	
+NAFLD	10	39463412	2024	title	excluded		convention 5	
+NAFLD	11	38374155	2024	title	excluded		convention 4	
+NAFLD	12	40873177	2026	title	excluded		convention 4	
+NAFLD	13	43035253	2026	abstract	eligible	1256	East Asian and European MASLD GWAS	SELECTED
+NAFLD	14	40635764	2025	title	excluded		convention 5	
+NAFLD	15	37778897	2024	title	excluded		convention 5	
+NAFLD	16	42784210	2026	title	excluded		convention 1	
+NAFLD	17	40455174	2025	title	excluded		convention 5	
+NAFLD	18	41180196	2025	abstract	eligible		PWAS with MR and colocalization	SELECTED
+NAFLD	19	42977848	2026	title	excluded		convention 5	
+NAFLD	20	40951528	2025	abstract	ineligible	2925	neither cis instruments nor colocalization stated	
+NAFLD	21	42962886	2026	abstract	ineligible		transcriptome-anchored; PWAS for prioritization only	
+NAFLD	22	41804813	2026	abstract	ineligible		MR only for proteins selected observationally	
+NAFLD	23	42587048	2026	title	excluded		convention 4	
+NAFLD	24	42443974	2026	title	excluded		convention 5	
+NAFLD	25	41635218	2026	title	excluded		convention 5	
+NAFLD	26	42346358	2026	title	excluded		convention 5	
+NAFLD	27	42572097	2026	title	excluded		convention 3	
+NAFLD	28	42580475	2026	abstract	ineligible		MASLD subtypes as exposure; proteins as mediators	

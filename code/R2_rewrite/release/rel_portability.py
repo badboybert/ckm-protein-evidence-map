@@ -633,7 +633,7 @@ SPECIAL = {"R2_rewrite/figures/scripts/P31R_fig_common.R": special_fig_common,
            "R1_stage1/S1R1_R2_01_rad23b/w1_compare_seen.R": special_w1_compare_seen,
            "R1_stage1/S1R1_R2_12_chen_instrument/scripts/b01_ld.R": special_b01_ld,
            "R2_rewrite/figures/af3/P31R_af3_common.R": special_af3_common,
-           "R2_rewrite/figures/scripts/P31R_FigS6.R": special_figs6,
+           "R2_rewrite/figures/scripts/P31R_PA_FigS6.R": special_figs6,      # R2b: the active FigS6 generator (Path A); same anchor line
            "paper3_deposit_request_v5/scripts/scripts/_shared/decode/01_decode_replication_mr.R": special_decode_v5_script}
 
 

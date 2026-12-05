@@ -182,7 +182,7 @@ add("L048", "Results: external outcome checks", "Pre-declared pairs concordant i
     [int((oc["class"].iloc[:6] == "concordant").sum()), int(oc.bonferroni_6.iloc[:6].sum())], "6 of 6 / 4 of 6", OCS, "first six rows", "[R]", "Y")
 for j, r in ov.iterrows():
     add("L049%s" % "ab"[j], "Methods/SM: external outcome checks", "Measured overlap with FinnGen: %s, null-z correlation (LDSC intercept)" % r.pair,
-        [round(r.null_z_corr, 4), round(r.null_z_corr_se, 4)], "%.3f (SE %.3f)" % (r.null_z_corr, r.null_z_corr_se),
+        [float(r.null_z_corr), float(r.null_z_corr_se)], "%.3f (SE %.3f)" % (r.null_z_corr, r.null_z_corr_se),   # F12c 2026-11-30 (USER): full precision; round(., 4) had stored SE 0.0155 on the 3-dp boundary (N2b)
         "V3/R1_stage1/S1R1_05b_outcome_checks/S1R1_overlap_ldsc.tsv", r.pair, "[R]", "Y")
 
 # ======================================================================================================== ARG1 case
@@ -784,6 +784,14 @@ EXT_RANGES.update({"ext_r2_stage6.py": (521, 542)})
 # Wang JH 2025 overlap, CLSA per-file N). It is registered AFTER stage6 on purpose: the registry runs the modules in this order, and ext_r2_stage7.py reads rows built earlier
 # (L010, L011, L252, L326 base; L668 ext_r2_release.py; L970 ext_r2_stage1.py).
 EXT_RANGES.update({"ext_r2_stage7.py": (543, 599)})
+# Item 10 ledger entry (2026-11-26, USER "make the ledger entry"): ext_r2_stage7.py is narrowed to its used span L543-L548; L549-L599 go to ext_r2_item10.py (the map-wide
+# second-signal test under the frozen review_R2/P31R_R2_ITEM10_SECOND_SIGNAL_PRESPEC.md + AMEND1). Registered AFTER stage7: it reads L010 and L011 (base).
+EXT_RANGES.update({"ext_r2_stage7.py": (543, 548), "ext_r2_item10.py": (549, 599)})
+# Path A step 4a (2026-11-28, USER "Yes, start 4a"): the Stage 0 freeze registered ext_r2_renal.py (L610-L639) and ext_r2_numbers.py (L640-L659) for Stage 1 topics
+# 1f and 1h; neither module was created (those rows went to ext_r2_stage1.py), so both are deregistered, as S2-D27 deregistered the never-created topic modules.
+# L600-L659 go to ext_r2_pathA.py (the Path A text's counts and values). Registered LAST: it reads base rows, ext_r2_stage1.py rows and ext_r2_item10.py rows.
+del EXT_RANGES["ext_r2_renal.py"], EXT_RANGES["ext_r2_numbers.py"]
+EXT_RANGES.update({"ext_r2_pathA.py": (600, 659)})
 sys.path.insert(0, HERE)   # python -I does not put the script's folder on sys.path
 import S1R1_id_alloc as IDA  # noqa: E402
 _unreg = sorted(f for f in os.listdir(HERE) if _re.fullmatch(r"ext_\w+\.py", f) and f not in EXT_RANGES)

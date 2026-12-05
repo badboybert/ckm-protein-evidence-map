@@ -1,0 +1,82 @@
+gene	outcome	tier	our_beta	n_sources_reported	reported_in	verdict	inaccessible_sources_for_group	open_targets_genetic_link	ot_score
+PCSK9	CAD	Convergent	+0.1817	6	S6(same) S10(same) S12(not stated) S13(same) S14(same) S19(same)	reported in >=1 source	S8,S9	yes	0.94869
+RAD23B	T2D	Convergent	-0.4804	0		not found in the sources searched	S9,S15,S30(abstract)	no	0
+PAM	T2D	Convergent	-0.08995	4	S5(same) S7(not stated) S12(not stated) S16(same)	reported in >=1 source	S9,S15,S30(abstract)	yes	0.777614
+DTX3	AF	Supported	-0.4943	0		not found in the sources searched	S9,S18,S30(abstract)	no	0
+DPEP1	AF	Supported	-0.02965	0		not found in the sources searched	S9,S18,S30(abstract)	no	0
+FGF5	AF	Supported	+0.1185	4	S4(same) S5(same) S10(same) S29(same)	reported in >=1 source	S9,S18,S30(abstract)	yes	0.940939
+COL15A1	AF	Supported	+0.2188	2	S4(same) S5(same)	reported in >=1 source	S9,S18,S30(abstract)	yes	0.77669
+ADM	AF	Supported	+0.2841	0		not found in the sources searched	S9,S18,S30(abstract)	yes	0.433036
+FURIN	AF	Supported	+0.2979	0		not found in the sources searched	S9,S18,S30(abstract)	yes	0.604967
+CCND2	AF	Supported	+0.7708	0		not found in the sources searched	S9,S18,S30(abstract)	yes	0.40366
+BRAP	AF	Supported	+1.2	0		not found in the sources searched	S9,S18,S30(abstract)	no	0
+CELSR2	CAD	Supported	-0.1736	3	S5(same) S6(same) S12(not stated)	reported in >=1 source	S8,S9	yes	0.957358
+FN1	CAD	Supported	-0.1015	5	S4(same) S6(same) S10(same) S12(not stated) S13(same)	reported in >=1 source	S8,S9	yes	0.937773
+IL6R	CAD	Supported	-0.03501	7	S1(same) S4(same) S5(same) S6(same) S10(same) S12(not stated) S14(same)	reported in >=1 source	S8,S9	yes	0.945721
+TGFB1	CAD	Supported	+0.1643	3	S5(mixed) S6(same) S12(not stated)	reported in >=1 source	S8,S9	yes	0.916032
+FURIN	CAD	Supported	+0.2389	1	S5(same)	reported in >=1 source	S8,S9,S30(abstract)	yes	0.913664
+NCAN	CAD	Supported	+0.2809	1	S19(same)	reported in >=1 source	S8,S9	no	0
+TINAGL1	CAD	Supported	+0.3721	0		not found in the sources searched	S8,S9	no	0
+PECAM1	CAD	Supported	+0.8276	1	S12(not stated)	reported in >=1 source	S8,S9	yes	0.840722
+BRAP	CAD	Supported	+1.542	1	S12(not stated)	reported in >=1 source	S8,S9	yes	0.254792
+C2CD2L	CKD	Supported	-0.7908	1	S24(same)	reported in >=1 source	S9	no	0
+SDCCAG8	CKD	Supported	-0.3684	1	S24(same)	reported in >=1 source	S9	yes	0.716228
+FGF5	CKD	Supported	-0.08621	2	S12(not stated) S24(same)	reported in >=1 source	S9,S30(abstract)	yes	0.805252
+BRAP	CKD	Supported	+1.002	1	S12(not stated)	reported in >=1 source	S9	no	0
+CD27	HF	Supported	+0.1653	0		not found in the sources searched	S9	no	0
+ABO	Stroke	Supported	+0.03715	1	S30(same)	reported in >=1 source	S9,S28(abstract)	yes	0.821347
+FURIN	Stroke	Supported	+0.2146	4	S10(same) S21(same) S22(same) S30(same)	reported in >=1 source	S9	yes	0.696514
+BRAP	Stroke	Supported	+1.606	0		not found in the sources searched	S9,S30(abstract)	yes	0.216841
+KCTD5	T2D	Supported	-0.6538	0		not found in the sources searched	S9,S15,S30(abstract)	no	0
+RTBDN	T2D	Supported	-0.1979	2	S2(same) S5(same)	reported in >=1 source	S9,S15,S30(abstract)	yes	0.216564
+ARG1	T2D	Supported	-0.191	3	S2(same) S5(same) S12(not stated)	reported in >=1 source	S9,S15,S30(abstract)	yes	0.667068
+PRSS27	T2D	Supported	-0.1212	0		not found in the sources searched	S9,S15,S30(abstract)	yes	0.439683
+GALNT3	T2D	Supported	-0.1033	2	S2(same) S12(not stated)	reported in >=1 source	S9,S15,S30(abstract)	yes	0.723604
+GRP	T2D	Supported	-0.09455	1	S5(same)	reported in >=1 source	S9,S15,S30(abstract)	yes	0.887375
+IL17RB	T2D	Supported	-0.04122	0		not found in the sources searched	S9,S15,S30(abstract)	yes	0.198249
+ABO	T2D	Supported	+0.04916	4	S2(same) S5(same) S12(not stated) S16(same)	reported in >=1 source	S9,S15,S28(abstract),S30(abstract)	yes	0.915805
+MINDY1	T2D	Supported	+0.1888	0		not found in the sources searched	S9,S15,S30(abstract)	yes	0.772793
+NUMB	T2D	Supported	+0.3343	0		not found in the sources searched	S9,S15,S30(abstract)	yes	0.258771
+SMPD3	eGFR	Supported	-0.0442	0		not found in the sources searched	S9	not evaluable	0
+C2CD2L	eGFR	Supported	-0.03765	2	S10(same) S24(same)	reported in >=1 source	S9	not evaluable	0
+SDCCAG8	eGFR	Supported	-0.01216	1	S24(same)	reported in >=1 source	S9	not evaluable	0
+FGF5	eGFR	Supported	-0.004639	3	S10(same) S12(same) S24(same)	reported in >=1 source	S9,S30(abstract)	not evaluable	0
+CPVL	eGFR	Supported	-0.002417	0		not found in the sources searched	S9	not evaluable	0
+INHBC	eGFR	Supported	+0.004742	4	S10(same) S23(same) S24(same) S25(same)	reported in >=1 source	S9	not evaluable	0
+DNER	eGFR	Supported	+0.007261	2	S10(same) S25(same)	reported in >=1 source	S9	not evaluable	0
+PFKFB2	eGFR	Supported	+0.009551	2	S10(same) S24(same)	reported in >=1 source	S9	not evaluable	0
+YOD1	eGFR	Supported	+0.01666	1	S24(same)	reported in >=1 source	S9	not evaluable	0
+BRAP	eGFR	Supported	+0.04299	0		not found in the sources searched	S9	not evaluable	0
+ANXA4	AF	Flagged	-0.7875	2	S10(same) S17(opposite)	reported in >=1 source	S9,S18,S30(abstract)	yes	0.703406
+FES	AF	Flagged	-0.2716	0		not found in the sources searched	S9,S18,S30(abstract)	yes	0.550921
+PFKFB2	AF	Flagged	-0.1919	2	S5(same) S10(same)	reported in >=1 source	S9,S18,S30(abstract)	yes	0.791657
+PCSK9	AF	Flagged	+0.08306	1	S10(same)	reported in >=1 source	S9,S18,S30(abstract)	no	0
+SPON1	AF	Flagged	+0.1422	4	S5(same) S10(same) S17(same) S29(same)	reported in >=1 source	S9,S18,S30(abstract)	yes	0.882217
+TGFB2	AF	Flagged	+0.2997	0		not found in the sources searched	S9,S18,S30(abstract)	yes	0.863497
+SLC16A1	CAD	Flagged	-0.5479	0		not found in the sources searched	S8,S9	no	0
+FLT1	CAD	Flagged	+0.9457	0		not found in the sources searched	S8,S9	yes	0.946079
+PFKFB2	CKD	Flagged	+0.1943	1	S24(same)	reported in >=1 source	S9	no	0
+YOD1	CKD	Flagged	+0.3354	1	S24(same)	reported in >=1 source	S9	no	0
+PLAU	CKD	Flagged	+0.4983	0		not found in the sources searched	S9	no	0
+SLC4A1	HF	Flagged	-0.9882	0		not found in the sources searched	S9	no	0
+FGR	HF	Flagged	-0.4258	0		not found in the sources searched	S9	no	0
+AGER	HF	Flagged	-0.2718	0		not found in the sources searched	S9	no	0
+APOE	HF	Flagged	+0.05312	0		not found in the sources searched	S9	yes	0.71469
+VASN	HF	Flagged	+0.08666	0		not found in the sources searched	S9	no	0
+CCL27	HF	Flagged	+0.1665	0		not found in the sources searched	S9	no	0
+CCND2	HF	Flagged	+0.6662	0		not found in the sources searched	S9	no	0
+APOE	NAFLD	Flagged	+0.1434	1	S27(opposite)	reported in >=1 source	S9,S26	yes	0.800966
+TJAP1	Stroke	Flagged	-0.85	0		not found in the sources searched	S9,S30(abstract)	no	0
+GRK5	Stroke	Flagged	-0.1311	5	S4(same) S10(same) S12(not stated) S22(same) S30(same)	reported in >=1 source	S9	yes	0.589094
+CD40	Stroke	Flagged	-0.09357	2	S5(same) S29(same)	reported in >=1 source	S9,S28(abstract),S30(abstract)	no	0
+TMPRSS5	Stroke	Flagged	+0.046	4	S4(same) S10(same) S29(same) S30(same)	reported in >=1 source	S9	no	0
+CCND2	T2D	Flagged	-3.408	1	S12(not stated)	reported in >=1 source	S9,S15,S30(abstract)	yes	0.788242
+MSRA	T2D	Flagged	-0.6065	1	S2(same)	reported in >=1 source	S9,S15,S30(abstract)	yes	0.766759
+APOE	T2D	Flagged	+0.08224	2	S12(not stated) S16(same)	reported in >=1 source	S9,S15,S30(abstract)	yes	0.945335
+LY96	T2D	Flagged	+0.3789	0		not found in the sources searched	S9,S15,S30(abstract)	no	0
+MINK1	eGFR	Flagged	-0.02607	1	S10(same)	reported in >=1 source	S9	not evaluable	0
+NECTIN2	eGFR	Flagged	-0.008692	0		not found in the sources searched	S9	not evaluable	0
+ACP1	eGFR	Flagged	-0.005299	2	S10(mixed) S25(opposite)	reported in >=1 source	S9	not evaluable	0
+ADAM15	eGFR	Flagged	+0.002197	0		not found in the sources searched	S9	not evaluable	0
+GSTA3	eGFR	Flagged	+0.006465	1	S10(same)	reported in >=1 source	S9	not evaluable	0
+AK1	eGFR	Flagged	+0.03654	2	S10(opposite) S23(opposite)	reported in >=1 source	S9	not evaluable	0

@@ -59,7 +59,7 @@ PROV_TABLE = [      # S2-D37 D4: the three labels and what each does not establi
     ("timestamp evidence only", "the file's modification time precedes the outputs of the run, and no run recorded a hash of it (a candidate historical version)", "a demonstrated match to the executed version"),
 ]
 SELF_FILES = ("RELEASE_MANIFEST.tsv", "README.md", "REPRODUCE.md", "LICENSE", "CITATION.cff", ".gitattributes")
-VERSION = "v2.1.0"   # the release version; it changes whenever the shipped content changes. R4 (USER D-R1, 2026-12-03): v2.1.0 describes the Path A manuscript; v2.0.9-R2 keeps the earlier submission's layout
+VERSION = "v2.1.1"   # the release version; it changes whenever the shipped content changes. v2.1.1 (USER 2026-12-08, amendment 1 A.1): the second-signal scripts, the derived Stage 1 statement, the Table S12 names. R4 (USER D-R1, 2026-12-03): v2.1.0 describes the Path A manuscript; v2.0.9-R2 keeps the earlier submission's layout
 # LICENSE and CITATION.cff text lives in release/templates/, outside the shipped code: release gate R15 reads shipped scripts for licence and
 # copyright notices, and the authors' own licence text must not sit in a script. {VERSION} is filled in here and asserted.
 # G5 (2026-11-01): the deposit's identifiers. Written by review_R2/s10h23_make_pairs.py from the Zenodo API record (review_R2/zenodo_record_v2.0.4-R2/), never
@@ -627,7 +627,11 @@ def _reproduce(v3, out, led, code, tables):
       "`paper3_ckd_rerun_v3` path without a v5 re-confirmation, with the label `%s`." % (P("L664"), len(v4), len(v4_ship), len(v4_reconf), len(v4_coloc), len(v4_sheet), len(v4_not), renal[0]["path"].split("/")[-1], renal[0]["provenance_label"]))
     a("- The v5 delivery (Part A of the request that asked for these scripts, `REQUEST_PROMPT_v5.md`, which is not shipped) supplied the SuSiE, cascade, candidate-chain and East Asian axis scripts. They are in the code bundle with the provenance labels of the README; the labels say how strongly each file is tied to the run that wrote the results, and what they do not establish.")
     a("- `l3fm__conditional.py`, the conditioning engine of the signal-level analyses, is not in deposit v4. The copy in the project (`V4_local/builders/`) is in the code bundle with its helpers; that it is the version that produced the results is unverified.")
-    a("- The Stage 1 workstream scripts and the ledger builder with its extension modules are in the code bundle, so that each result can be traced to its script. The ledger builder reads the whole project tree and is not rerunnable from this release.")
+    # v2.1.1 (USER 2026-12-08, amendment 1 A.1 item 2): v2.1.0 said the Stage 1 workstream scripts were in the code bundle, which was not true of every
+    # folder. The statement is now derived from the project tree and CODE_INCLUDE when this document is built (_stage1_statement).
+    a(_stage1_statement(v3, code, ship_rows))
+    a(_second_signal_statement(v3, code))
+    a("- The ledger builder and its extension modules are in the code bundle, so that each ledger value can be traced to its script. The ledger builder reads the whole project tree and is not rerunnable from this release.")
     a("- The per-cell screen audit files and the full proxy cache stay on the analysis machine; they are not in this release. Rows of the partial proxy record shipped here: %s." % P("L668"))
     a("- The decoy-rate script (`decoy/S1R1_decoy_rates.R`) is released; its inputs are not. Inputs kept out: %s." % P("L669"))
     a("- Individual-level dosage matrices (`.i8`) found: %s; none is released." % P("L665"))
@@ -684,6 +688,74 @@ def _reproduce(v3, out, led, code, tables):
             _req(tab.get(u["unit"]), "%s keeps class %s but, with the ledger extract released, its list of inputs not in the release is empty" % (u["unit"], u["class"]))
     _doc_assertions("REPRODUCE.md", txt, out)
     return txt
+
+# v2.1.1 (USER 2026-12-08, amendment 1 A.1 item 2): which Stage 1 scripts are deposited, derived from the project tree and CODE_INCLUDE (never typed)
+S1_DIR = "R1_stage1"
+SCRIPT_EXT = (".py", ".r", ".sh")
+I10_DIR = "R1_stage1/S1R1_R2_17_item10"
+I10_STEPS = ("i10_01_prepare.py", "i10_02_analyse.R", "i10_03_bootstrap.R", "i10_04_summarise.py")          # the run order (the folder's RUN_NOTES.md)
+I10_HELPERS = ("R1_stage1/S1R1_R2_00_resources/gls_q.R", "R1_stage1/S1R1_R2_05_dpep1/S5_common.R")       # read by steps 2 and 3 (asserted below)
+I10_OTHER = (("i10_partition.py", "a splitter of the pairs into worker lists"), ("i10_diag_rsid.py", "an rsID diagnostic"),
+             ("i10_06_compare_interval_fix.py", "a before-and-after comparison of the profile-interval fix"),
+             ("i10_05_discussion_brief.py", "a writer of a discussion brief for the authors"))
+
+
+def _stage1_statement(v3, code, ship_rows):
+    v3 = Path(v3)
+    shipped = {norm(r["path"]) for r in code if r["ship"] == "1"}
+    elsewhere = {s for r in ship_rows for s in _srcs(r) if s.lower().endswith(SCRIPT_EXT) and not norm(r["release_path"]).startswith("code/")}
+    rows, none = [], []
+    for d in sorted(p for p in (v3 / S1_DIR).iterdir() if p.is_dir() and not p.name.startswith("_")):
+        sc = sorted(p.relative_to(v3).as_posix() for p in d.rglob("*") if p.is_file() and p.suffix.lower() in SCRIPT_EXT)
+        if not sc:
+            continue
+        k = sum(1 for s in sc if s in shipped or s in elsewhere)
+        rows.append((d.name, k, len(sc)))
+        if k == 0:
+            none.append(d.name)
+    _req(rows and none and all(k <= n for _, k, n in rows), "the Stage 1 script count found no folder, or none without a deposited script")
+    _req(all(any(s.startswith("%s/%s/" % (S1_DIR, f)) for f, k, _ in rows if k) for s in shipped if s.startswith(S1_DIR + "/")),
+         "a shipped Stage 1 script lies outside the folders counted")
+    copied = {}
+    for r in ship_rows:
+        for s in _srcs(r):
+            for f in none:
+                if s.startswith("%s/%s/" % (S1_DIR, f)):
+                    copied.setdefault(f, set()).add(norm(r["release_path"]))
+    # 'Stage 1 workstream scripts', not 'Stage 1 scripts': gate R7 exempts a label number only when no count noun follows it (v2.1.1 build 1 failed R7 x2)
+    t = ("- Stage 1 workstream scripts. The code bundle holds the Stage 1 workstream scripts that `release_records/CODE_INCLUDE.tsv` lists with ship = 1, not every script of the "
+         "project's Stage 1 folders. By folder, the scripts deposited of the scripts present (every file ending .py, .R or .sh in the folder and its "
+         "subfolders, which also hold run drivers, earlier copies, diagnostics and the scripts of independent verification; counted from the project tree "
+         "when this document is built): %s. No script of %s is deposited." % (
+             "; ".join("`%s` `%d of %d`" % (f, k, n) for f, k, n in rows), _and(["`%s`" % f for f in none])))
+    if copied:
+        t += " Files of this release copied from those folders: %s." % "; ".join(
+            "%s (from `%s`)" % (_and(["`%s`" % x for x in sorted(copied[f])]), f) for f in sorted(copied))
+    return t
+
+
+def _second_signal_statement(v3, code):
+    v3 = Path(v3)
+    d = v3 / I10_DIR
+    shipped = {norm(r["path"]): r for r in code if r["ship"] == "1"}
+    top = sorted(p.name for p in d.iterdir() if p.is_file() and p.suffix.lower() in SCRIPT_EXT)
+    other = [f for f, _ in I10_OTHER]
+    _req(sorted(top) == sorted(list(I10_STEPS) + other), "the second-signal folder's scripts changed: %s" % top)
+    _req(all("%s/%s" % (I10_DIR, f) in shipped for f in I10_STEPS) and not any("%s/%s" % (I10_DIR, f) in shipped for f in other),
+         "CODE_INCLUDE does not ship exactly the four steps of the second-signal analysis")
+    for h in I10_HELPERS:
+        _req(h in shipped, "a helper of the second-signal steps is not shipped: %s" % h)
+        for s in I10_STEPS[1:3]:
+            _req(Path(h).name in (d / s).read_text(encoding="utf-8"), "%s does not read %s" % (s, h))
+    subs = sorted(p.name for p in d.iterdir() if p.is_dir() and any(q.suffix.lower() in SCRIPT_EXT for q in p.rglob("*") if q.is_file()))
+    _req(subs == ["_pre_interval_fix", "_verify"], "the second-signal folder's subfolders with scripts changed (the text names them, in this order, as a backup copy and its independent verification): %s" % subs)
+    return ("- The second-signal analysis (`%s`) is deposited as the four scripts its run executed in order, %s, with the helpers they read, %s. "
+            "The folder's other scripts are not deposited: %s, and the scripts in its subfolders %s (a backup copy and its independent verification). "
+            "The shipped `%s` differs from the project's copy by a declared edit (`code/P31R_PORTABILITY_LOG.tsv`): the run also checked a local session "
+            "record for the authors' go-ahead and checked its outcome definitions against a feasibility script; neither file is in this release, so the "
+            "shipped copy describes both checks in comments and does not run them." % (
+                I10_DIR, _and(["`%s`" % f for f in I10_STEPS]), _and(["`%s`" % Path(h).name for h in I10_HELPERS]),
+                _and(["%s (`%s`)" % (w, f) for f, w in I10_OTHER]), _and(["`%s`" % s for s in subs]), I10_STEPS[0]))
 
 
 def _masked_statement(out):

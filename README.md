@@ -1,4 +1,4 @@
-# Release repository for "Circulating proteins and cardiovascular, kidney and metabolic outcomes: a genetic evidence map tested across data sets, platforms, ancestries and cis signals", version `v2.1.0`
+# Release repository for "Circulating proteins and cardiovascular, kidney and metabolic outcomes: a genetic evidence map tested across data sets, platforms, ancestries and cis signals", version `v2.1.1`
 
 Result tables, per-figure plotted frames, tables as data and analysis-tail code for the manuscript. `REPRODUCE.md` says what regenerates and what does not. `RELEASE_MANIFEST.tsv` lists every released file with its size, md5, row and column counts, source file and md5, producing script and md5, software label, citing document and licence class. The manifest cannot hold its own md5, so it and the files `README.md`, `REPRODUCE.md`, `LICENSE`, `CITATION.cff` and `.gitattributes` have no manifest row. `.gitattributes` holds the one line `* -text`, so that git never rewrites line endings and a clone equals the zip byte for byte.
 
@@ -6,9 +6,9 @@ This version follows the numbering of the present manuscript: the figures are nu
 
 ## Version, licence and citation
 
-This is release `v2.1.0`. `LICENSE` gives the terms: the MIT License for code the authors wrote, and `CC BY 4.0` for tables the authors derived (`own_derived` in `RELEASE_MANIFEST.tsv`); files derived from third-party data keep their providers' terms (below). `CITATION.cff` says how to cite the release, and `.zenodo.json` gives Zenodo the same title, creators, licence and version. The repository is `https://github.com/badboybert/ckm-protein-evidence-map`; its archived versions are on Zenodo under the concept DOI `https://doi.org/10.5281/zenodo.23855497`, which resolves to the latest version.
+This is release `v2.1.1`. `LICENSE` gives the terms: the MIT License for code the authors wrote, and `CC BY 4.0` for tables the authors derived (`own_derived` in `RELEASE_MANIFEST.tsv`); files derived from third-party data keep their providers' terms (below). `CITATION.cff` says how to cite the release, and `.zenodo.json` gives Zenodo the same title, creators, licence and version. The repository is `https://github.com/badboybert/ckm-protein-evidence-map`; its archived versions are on Zenodo under the concept DOI `https://doi.org/10.5281/zenodo.23855497`, which resolves to the latest version.
 
-On Windows, extracting the zip or cloning the repository into a deep folder can fail once a full path exceeds the default Windows path limit (`MAX_PATH`). The longest path inside this release is `P31R_R2_release_v2.1.0/code/R2_rewrite/review_R2/s10_tools/_from_session_scratchpad_65a36875/rp0/f11c_vep_secondsignal_2026-11-30.py` (for a clone, the repository folder name replaces the zip root `P31R_R2_release_v2.1.0/`), so extract or clone close to the drive root, or run `git config core.longpaths true`.
+On Windows, extracting the zip or cloning the repository into a deep folder can fail once a full path exceeds the default Windows path limit (`MAX_PATH`). The longest path inside this release is `P31R_R2_release_v2.1.1/code/R2_rewrite/review_R2/s10_tools/_from_session_scratchpad_65a36875/rp0/f11c_vep_secondsignal_2026-11-30.py` (for a clone, the repository folder name replaces the zip root `P31R_R2_release_v2.1.1/`), so extract or clone close to the drive root, or run `git config core.longpaths true`.
 
 ## Figures: printed number, unit, generator and frame folder
 
@@ -153,9 +153,9 @@ Table S12 of the Supplemental Material prints the values; this list names, row b
 | claim | repository rows |
 |---|---|
 | `**81 [[L010]] colocalization-supported pairs**` | `--` |
-| `*TGFB1*–CAD and *ARG1*–T2D rest on inadmissible reference-LD fits (flagged at first mention under the LD-admissibility rule)` | `workstreams/W2: S2.susie; workstreams/W4b: S4.s` |
+| `*TGFB1*–CAD and *ARG1*–T2D rest on poor fits to the reference LD panel (s ≥ 0.10 [[L923]])` | `workstreams/W2: S2.susie; workstreams/W4b: S4.s` |
 | `*RAD23B*–T2D significance depends on the SE convention` | `workstreams/W1: S1.se` |
-| `**Pre-declared external outcome checks**` | `--` |
+| `**External outcome checks of the six selected pairs**` | `--` |
 | `Six checks, each classified on the resource's own p` | `external_outcomes/extchecks: C1.<pair>.p_wald1` |
 | `*RAD23B*–T2D in DIAMANTE: rounding of the published estimates could move the Wald p across 0.05 [[L961]]` | `workstreams/W1: S1.rad23b.ext` |
 | `DIAMANTE regional colocalizations (*PAM*–T2D supported at the default prior; *RAD23B*–T2D shared variant not resolved)` | `workstreams/W3: S3.RAD23B_T2D.pmafdrop, S3.PAM_T2D.pmafdrop; workstreams/BI: W3 rows 1, 3, 4, 6` |
@@ -163,7 +163,7 @@ Table S12 of the Supplemental Material prints the values; this list names, row b
 | `*TGFB1*–CAD conditional estimates differed by instrument` | `workstreams/W2: S2.het, S2.p489.het` |
 | `*TGFB1*–CAD conditional colocalization at rs12983775 is sensitive to the reference LD` | `workstreams/W2: S2.coloc_clause; workstreams/BI: W2 row 1` |
 | `**Kidney pairs among multi-signal candidates**` | `--` |
-| `Multi-signal candidates on inadmissible fits` | `workstreams/W6b: S6.d; workstreams/INT: s6d_fitset_readings.tsv` |
+| `Multi-signal candidates on poor fits to the reference LD panel` | `workstreams/W6b: S6.d; workstreams/INT: s6d_fitset_readings.tsv` |
 | `Kidney share among the 16 [[L222]] candidates against the other 144 [[L264]] pool pairs (exploratory; sensitive to grouping, the acceptance rule and the LD guard)` | `workstreams/W6a: S6.primary, S6.b.a_pair` |
 | `as above` | `workstreams/W6a: S6.b.locus_outcome` |
 | `as above` | `workstreams/W6a: S6.c` |
@@ -469,6 +469,9 @@ Inside a shipped file, a value the release withholds reads `withheld_pending_ter
 - `code/R2_rewrite/review_R2/s10_tools/_from_session_scratchpad_65a36875/rp0/r3b_s4key_build_2026-12-04.py`
 - `code/R2_rewrite/review_R2/s10_tools/_from_session_scratchpad_65a36875/rp0/item4_build_shortlist.py`
 - `code/V4/source_data/scripts/build_supptables_from_sources.py`
+- `code/R1_stage1/S1R1_R2_17_item10/i10_01_prepare.py`
+- `code/R1_stage1/S1R1_R2_17_item10/i10_02_analyse.R`
+- `code/R1_stage1/S1R1_R2_17_item10/i10_03_bootstrap.R`
 - `code/R1_stage1/S1R1_R2_17_item10/i10_04_summarise.py`
 - `code/R2_rewrite/review_R2/s10_tools/_from_session_scratchpad_65a36875/rp0/r3_apply2_2026-12-04.py`
 - `code/R2_rewrite/review_R2/s10_tools/_from_session_scratchpad_65a36875/rp0/f11c_vep_secondsignal_2026-11-30.py`
@@ -513,6 +516,9 @@ Files labelled `full run-time hash match`:
 - `code/paper3_deposit_request_v5/scripts/scripts/paper3.1_ckm/phase3/32_dashed_finalize.R`
 - `code/paper3_deposit_request_v5/scripts/scripts/paper3.1_ckm/phase3/33_sensitivity_provenance.R`
 - `code/paper3_deposit_request_v5/scripts/scripts/paper3.1_ckm/phase3/_candidate_null_classify.R`
+- `code/R1_stage1/S1R1_R2_17_item10/i10_01_prepare.py`
+- `code/R1_stage1/S1R1_R2_17_item10/i10_02_analyse.R`
+- `code/R1_stage1/S1R1_R2_17_item10/i10_03_bootstrap.R`
 
 Files labelled `partial launch-record match`:
 

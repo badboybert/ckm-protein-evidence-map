@@ -628,13 +628,67 @@ def special_w1_compare_seen(text):
         'add("S1.rad23b.decode_F", "[value withheld, release rule F15]", L,',
         "S10 deCODE F literal in a comparison script")
 
+def special_i10_01_prepare(text):
+    """v2.1.1 (USER 2026-12-08, amendment 1 A.1): step 1 of the second-signal run. Its gate also required the USER's go-ahead once in a local session
+    record (a file of the authors' tooling, outside the project), and it asserted that its outcome and panel definitions are written as in the feasibility
+    script item10_outcome_s.py. Neither file is in the release. The shipped copy keeps every line (line numbers hold): the session-record path, the
+    go-ahead check, the pin of the feasibility script and the comparison with it become comments that say what the run did, and the log line says the
+    go-ahead check was not run. Nothing that computes a value changes."""
+    lines = text.split("\n")
+    n0 = len(lines)
+    tr = [i for i, ln in enumerate(lines) if re.fullmatch(r'TR = r"[A-Za-z]:\\[^"]*\.jsonl"', ln)]
+    _req(len(tr) == 1, "special edit S11: the session-record path line occurs %d times (want exactly 1); the source changed" % len(tr))
+    lines[tr[0]] = "# release copy: TR named the local session record that the go-ahead check below read; it is not in the release"
+    text = "\n".join(lines)
+    text = _replace_once(text, "\n".join([
+        'ngo = 0',
+        'for l in io.open(TR, encoding="utf-8"):',
+        '    r = json.loads(l)',
+        '    if r.get("type") == "user" and not r.get("isCompactSummary"):',
+        '        c = r.get("message", {}).get("content")',
+        '        ngo += (c if isinstance(c, str) else " ".join(x.get("text", "") for x in c if isinstance(x, dict))).strip() == "Yes, start the run"',
+        'assert ngo == 1, ngo',
+        'log("gate: frozen md5 %s matches; AMEND1 md5 8ae0b21e matches; USER go \\"Yes, start the run\\" found once; this script md5 %s" % (FROZEN_MD5, md5f(os.path.abspath(__file__), True)))']),
+        "\n".join([
+        '# release copy: here the run read the local session record TR and required the USER\'s go-ahead, the message',
+        '# "Yes, start the run", exactly once among its user messages; it stopped otherwise. run.log records the result',
+        '# of that check for every run of this step ("USER go ... found once"). The session record is not in the release,',
+        '# so this copy does not run the check, and the log line below says so. The frozen pre-declaration and',
+        '# Amendment 1 are still checked above by their md5s. No value this step computes depends on the check.',
+        '# The comparison with the feasibility script below is treated the same way.',
+        '# (end of the release-copy note on the go-ahead check)',
+        'log("gate: frozen md5 %s matches; AMEND1 md5 8ae0b21e matches; USER go-ahead check not run (release copy); this script md5 %s" % (FROZEN_MD5, md5f(os.path.abspath(__file__), True)))']),
+        "S11 go-ahead check")
+    text = _replace_once(text, '          "item10_outcome_s.py": (os.path.join(RP0, "item10_outcome_s.py"), "a9bdb38a")}',
+                         '          }  # release copy: the run also pinned item10_outcome_s.py (md5 prefix a9bdb38a), the feasibility script whose outcome and panel definitions this step repeats; it is not in the release',
+                         "S11 feasibility-script pin")
+    lines = text.split("\n")
+    a = [i for i, ln in enumerate(lines) if ln == "# the outcome files and panels are those of item10_outcome_s.py (section 2): assert its literal definitions"]
+    b = [i for i, ln in enumerate(lines) if ln == "    assert lit in osrc, lit"]
+    _req(len(a) == 1 and len(b) == 1 and b[0] - a[0] == 8 and lines[a[0] + 1].startswith('osrc = io.open(INPUTS["item10_outcome_s.py"][0]')
+         and lines[a[0] + 2].startswith("for lit in ("), "special edit S11: the comparison block with the feasibility script is not the expected nine lines; the source changed")
+    lines[a[0]:b[0] + 1] = [
+        "# release copy: here the run asserted that the outcome files and panels of this step are those of the feasibility",
+        "# script item10_outcome_s.py (pre-declaration section 2), by finding these definitions word for word in its text:",
+        "# the 503 and 489 panel paths (B503, B489), the FinnGen folder (FG), the five FinnGen outcomes (CAD I9_CHD, T2D,",
+        "# AF I9_AF, HF I9_HEARTFAIL, NAFLD) and the resources of MEGASTROKE EUR GCST006906, CKDGen 2019 CKD EA and",
+        "# CKDGen 2019 eGFR EA. The feasibility script is not in the release. The same definitions are written in this",
+        "# file (B503, B489 and FG above, SRC below), so this copy does not run the comparison.",
+        "# No value this step computes depends on it.",
+        "# The run's pins of the three input tables above are kept.",
+        "# (end of the release-copy note on the feasibility script)"]
+    text = "\n".join(lines)
+    _req(len(text.split("\n")) == n0, "special edit S11: the line count changed")
+    return text
+
 
 SPECIAL = {"R2_rewrite/figures/scripts/P31R_fig_common.R": special_fig_common,
            "R1_stage1/S1R1_R2_01_rad23b/w1_compare_seen.R": special_w1_compare_seen,
            "R1_stage1/S1R1_R2_12_chen_instrument/scripts/b01_ld.R": special_b01_ld,
            "R2_rewrite/figures/af3/P31R_af3_common.R": special_af3_common,
            "R2_rewrite/figures/scripts/P31R_PA_FigS6.R": special_figs6,      # R2b: the active FigS6 generator (Path A); same anchor line
-           "paper3_deposit_request_v5/scripts/scripts/_shared/decode/01_decode_replication_mr.R": special_decode_v5_script}
+           "paper3_deposit_request_v5/scripts/scripts/_shared/decode/01_decode_replication_mr.R": special_decode_v5_script,
+           "R1_stage1/S1R1_R2_17_item10/i10_01_prepare.py": special_i10_01_prepare}      # v2.1.1 (USER 2026-12-08, amendment 1 A.1)
 
 
 # ---------------------------------------------------------------------------------------------------------- one file

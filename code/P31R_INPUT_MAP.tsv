@@ -87,7 +87,7 @@ R2_rewrite/figures/data/Figure_3_pathA/fig3a_plotted.tsv	source_data/figures/Fig
 R2_rewrite/figures/data/Figure_3_pathA/fig3b_plotted.tsv	source_data/figures/Figure_4/fig3b_plotted.tsv	88b97210989c24690b941715b15aff96	88b97210989c24690b941715b15aff96	1	0	
 R2_rewrite/figures/registry/Figure_1.json	source_data/figures/Figure_1/Figure_1.json	d3a807f13b6eafd8f94a0b55aa022a18	d3a807f13b6eafd8f94a0b55aa022a18	1	0	
 R2_rewrite/posthoc/P31R_posthoc_results.tsv	code/lift_inputs/Figure_2/P31R_posthoc_results.tsv	fa2f203c014c5f5f4cec247934c16fc3	f0b702a8c0cc00d51a1a198266db815e	0	1	Figure_2;FigureS8
-R2_rewrite/release/templates/zenodo.json	.zenodo.json	fa9119e59f53f6558a862344ef47921c	fa9119e59f53f6558a862344ef47921c	1	0	
+R2_rewrite/release/templates/zenodo.json	.zenodo.json	17613c697eb909af2d315d1dc28d635c	17613c697eb909af2d315d1dc28d635c	1	0	
 R2_rewrite/review_R2/item2_completeness_2026-11-25/queries_manifest.tsv	literature/queries_manifest.tsv	7ac76f61583f1423ed99b7fbf9f911fb	7ac76f61583f1423ed99b7fbf9f911fb	1	0	
 R2_rewrite/review_R2/item2_completeness_2026-11-25/screen_decisions.tsv	literature/screen_decisions.tsv	bead4fbc28ad372d67f373d8f2096f8d	bead4fbc28ad372d67f373d8f2096f8d	1	0	
 R2_rewrite/review_R2/item2_sourcekey_2026-12-04/TABLE_S4_SOURCE_KEY.tsv	literature/TABLE_S4_SOURCE_KEY.tsv	cb5f070ff382fff591ebdc0218f73f7a	cb5f070ff382fff591ebdc0218f73f7a	1	0	

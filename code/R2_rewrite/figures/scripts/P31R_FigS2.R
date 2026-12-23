@@ -1,3 +1,4 @@
+# P7 decision 7 (2026-12-06, USER): copy of figures/scripts/P31R_FigS2.R (md5 4dcd301cd47a2382acd8283c45d1d6a5) made by rp0/p7_fig_stage_2026-12-06.py; drawn strings and their ledger anchors in the plan's vocabulary; 11 replacement(s), 3 source() line(s) re-pointed at figures_p10t.
 # Paper 3.1 rewrite (R2) -- Additional file 3, Figure S2: the 16 multi-signal candidates, coloc.abf and multi-signal PP.H4, with the Rule 3(i)
 # LD-admissibility status of each pair's fit (moved here from the old Figure 3b; S2-D24). Illustrates SM sections S-R1 and S-R2. ONE panel.
 #   tick  = coloc.abf PP.H4; dot = multi-signal (SuSiE-based, purity 0.5) PP.H4; dashed line = the colocalization rule.
@@ -69,12 +70,12 @@ cand[, pair := paste0(gene, EN, outcome)]
 setorder(cand, grp, abf_h4)
 cand[, pair := factor(pair, levels = unique(pair))]
 stopifnot(uniqueN(cand$pair) == nrow(cand))
-cand[, state := factor(fifelse(inadm, "inadmissible", "admissible"), levels = c("admissible", "inadmissible"))]
+cand[, state := factor(fifelse(inadm, "poor fit", "fit accepted"), levels = c("fit accepted", "poor fit"))]
 # the word column right of the axis (visual-status rule 3: the word label travels with the mark)
 S_TXT <- led("L866", NULL, function(v) formatC(v, format = "f", digits = 3), where = "S2 NOTCH2-T2D label: Rule 3(i) proxy s",
-             anchor = "^inadmissible \\(s {}\\)$")
-cand[, wlab := fifelse(key == "NOTCH2_T2D", paste0("inadmissible (s ", S_TXT, ")"),
-                fifelse(key == "ING1_CAD", "inadmissible (s not computable)", fifelse(inadm, "inadmissible", "admissible")))]
+             anchor = "^poor fit \\(s {}\\)$")
+cand[, wlab := fifelse(key == "NOTCH2_T2D", paste0("poor fit (s ", S_TXT, ")"),
+                fifelse(key == "ING1_CAD", "poor fit (s not computable)", fifelse(inadm, "poor fit", "fit accepted")))]
 
 X_B <- c(0, 0.5, 1); XLIM <- c(-0.04, 1.55)
 XLAB <- ticks("S2_x_pph4", X_B, XLIM, "linear", "S2 x, PP.H4")
@@ -99,19 +100,19 @@ pb <- ggplot(cand, aes(y = pair)) +
         axis.line.x.top = element_blank())
 
 # header (own strip) and key (own strip), 7 pt
-N_INADM <- led("L886", NULL, function(v) formatC(v, format = "f", digits = 0), where = "S2 header: candidates on inadmissible fits",
-               anchor = "kept\\. {} of 16 candidates")
-N_ALL <- led("L222", 1, function(v) formatC(v, format = "f", digits = 0), where = "S2 header: candidates", anchor = "kept\\. 14 of {} candidates")
+N_INADM <- led("L886", NULL, function(v) formatC(v, format = "f", digits = 0), where = "S2 header: candidates on poor fits",
+               anchor = "^{} of 16 candidates")
+N_ALL <- led("L222", 1, function(v) formatC(v, format = "f", digits = 0), where = "S2 header: candidates", anchor = "^14 of {} candidates")
 ph <- ggplot() +
   annotate("text", x = 0, y = 2, hjust = 0, vjust = 1, size = ANNOT, family = BASE_FONT, lineheight = 1.05,
-           label = paste0("Primary reading: seven fits per locus, build-shifted rows kept. ", N_INADM, " of ", N_ALL,
-                          " candidates rest on inadmissible fits;\nonly GUSB", EN, "eGFR and NT5C3A", EN, "eGFR are admissible. Dot, multi-signal fit; tick, coloc.abf.")) +
+           label = paste0(N_INADM, " of ", N_ALL,
+                          " candidates rest on poor fits;\nonly GUSB", EN, "eGFR and NT5C3A", EN, "eGFR have fits accepted. Dot, multi-signal fit; tick, coloc.abf.")) +
   coord_cartesian(xlim = c(0, 1), ylim = c(0, 2.2), expand = FALSE) + theme_void()
 pk <- ggplot() +
   geom_point(aes(x = 0.000, y = 2), shape = 21, fill = INK, colour = INK, size = 1.9, stroke = 0.35) +
-  geom_text(aes(x = 0.016, y = 2, label = "Admissible fit (LD-admissibility rule met)"), hjust = 0, size = ANNOT, family = BASE_FONT) +
+  geom_text(aes(x = 0.016, y = 2, label = "Fit accepted (reference-fit rule met)"), hjust = 0, size = ANNOT, family = BASE_FONT) +
   geom_hatchdot(aes(x = 0.000, y = 1), data = data.frame(x = 0, y = 1), ink = INK) +
-  geom_text(aes(x = 0.016, y = 1, label = "Inadmissible fit (rule not met), hatched"), hjust = 0, size = ANNOT, family = BASE_FONT) +
+  geom_text(aes(x = 0.016, y = 1, label = "Poor fit (rule not met), hatched"), hjust = 0, size = ANNOT, family = BASE_FONT) +
   coord_cartesian(xlim = c(-0.01, 1), ylim = c(0.4, 2.6), expand = FALSE) + theme_void()
 
 fig <- ph / pb / pk + plot_layout(heights = c(0.10, 1, 0.09))

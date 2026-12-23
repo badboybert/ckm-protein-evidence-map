@@ -1,0 +1,11 @@
+source	pair	cls	kept	ratio	p_d	exp_rep
+N1 (T2D, CAD)	PAM-T2D	neither	True	0.663716	0.05762	0.816
+N1 (T2D, CAD)	MINDY1-T2D	neither	True	0.462411	0.07117	0.974
+N1 (T2D, CAD)	MSRA-T2D	neither	True	0.677122	0.05708	0.8023
+N1 (T2D, CAD)	LY96-T2D	neither	True	0.210318	0.5121	0.8763
+N1 (T2D, CAD)	SLC16A1-CAD	neither	True	0.511896	0.2359	0.6391
+N3 (AF, HF, stroke, eGFR, CKD)	SDCCAG8-CKD	difference replicated	True	0.981972	0.00251223	0.868084
+N3 (AF, HF, stroke, eGFR, CKD)	SDCCAG8-eGFR	difference replicated	True		3.53391e-05	
+N3 (AF, HF, stroke, eGFR, CKD)	DNER-eGFR	difference replicated	True		3.67457e-05	
+N3 (AF, HF, stroke, eGFR, CKD)	ACP1-eGFR	difference replicated	True		0.00433296	
+N3 (AF, HF, stroke, eGFR, CKD)	ADAM15-eGFR	difference replicated	True		2.52545e-07	

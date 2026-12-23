@@ -1,3 +1,4 @@
+# P7 decision 7 (2026-12-06, USER): copy of figures/scripts/P31R_Fig5_f12.R (md5 aa714f0e31311d0a148932333ce248db) made by rp0/p7_fig_stage_2026-12-06.py; drawn strings and their ledger anchors in the plan's vocabulary; 1 replacement(s), 1 source() line(s) re-pointed at figures_p10t.
 # F12h 2026-11-30 (USER): built from P31R_Fig5_r30.R (md5 772beb79) by rp0/f12h_render_2026-11-30.py; 1 edit(s), count asserted:
 #   1. non-rejection -> no association detected (x2)
 # R30 (2026-11-30): Path A Figure 5 after the co-writer's figure review (cowriter/in/S2_DRAFTS_2026-11-29_FIGURE_REVIEW.md, md5 0df10907,
@@ -225,7 +226,7 @@ L_txt <- rbind(
   tx(xs(tab$comp + tab$inc) + 2, 55, lab_n("Discordant", "L080", 4, "a: discordant"), 0, 0.5),
   tx(mean(c(xs(tab$comp), xs(n_same))), 59.4, n_lab("same sign", "L987", c("inconclusive", "same"), "a: inconclusive, same sign"), 0.5, 1),
   tx(mean(c(xs(n_same), xs(n_same + n_opp))), 59.4, n_lab("opposite sign", "L987", c("inconclusive", "opposite"), "a: inconclusive, opposite sign"), 0.5, 1),
-  tx(2, 65.4, paste0(n_lab("of the testable pairs are eGFR pairs in a single East Asian eGFR file", "L967", "evaluable",
+  tx(2, 65.4, paste0(n_lab("of the testable pairs are eGFR pairs in a single East Asian eGFR data set", "L967", "evaluable",
                              "a: eGFR pairs in the held file"), "\n(compared by sign and p only)"), 0, 1))
 
 # right flow -------------------------------------------------------------------------------------------------------------

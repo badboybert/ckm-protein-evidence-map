@@ -27,7 +27,7 @@
     "b"
    ],
    "title": "Checks of the map's estimates (Path A F2)",
-   "generator": "R2_rewrite/figures/scripts/P31R_PA_Fig2_f12.R",
+   "generator": "R2_rewrite/figures/scripts/P31R_PA_Fig2_p13.R",
    "legend": "R2_rewrite/review_R2/reposition_2026-11-22/pathA_fig_2026-11-29/legends/P31R_PA_Legend_Fig2.md"
   },
   {
@@ -37,10 +37,11 @@
    "pages": 1,
    "panels": [
     "a",
-    "b"
+    "b",
+    "c"
    ],
    "title": "Second signals for the same protein (Path A F3)",
-   "generator": "R2_rewrite/figures/scripts/P31R_PA_Fig3_f11.R",
+   "generator": "R2_rewrite/figures/scripts/P31R_PA_Fig3_p13.R",
    "legend": "R2_rewrite/review_R2/reposition_2026-11-22/pathA_fig_2026-11-29/legends/P31R_PA_Legend_Fig3.md"
   },
   {
@@ -163,7 +164,7 @@
    "illustrates": [
     "SM11"
    ],
-   "generator": "R2_rewrite/figures/scripts/P31R_PA_FigS8.R",
+   "generator": "R2_rewrite/figures/scripts/P31R_PA_FigS8_p13.R",
    "legend": "R2_rewrite/review_R2/reposition_2026-11-22/pathA_fig_2026-11-29/legends/P31R_PA_Legend_FigureS8.md"
   },
   {
@@ -202,7 +203,10 @@
   "R2_rewrite/figures/scripts/P31R_PA_Fig1_f11.R",
   "R2_rewrite/figures/scripts/P31R_PA_Fig2_r30.R",
   "R2_rewrite/figures/scripts/P31R_Fig5_r30.R",
-  "R2_rewrite/figures/scripts/P31R_PA_Fig4_f8r.R"
+  "R2_rewrite/figures/scripts/P31R_PA_Fig4_f8r.R",
+  "R2_rewrite/figures/scripts/P31R_PA_Fig2_f12.R",
+  "R2_rewrite/figures/scripts/P31R_PA_Fig3_f11.R",
+  "R2_rewrite/figures/scripts/P31R_PA_FigS8.R"
  ],
  "holds": [
   {
@@ -258,5 +262,6 @@
  "pathA_note_f8r": "F8r 2026-11-30 (USER): main figures renumbered to their order of first citation through FIGURE_MAP_2026-11-30r.tsv (units keep their ids: Figure_5 prints as Figure 3, Figure_3 as Figure 4, Figure_4 as Figure 5); new generators for Figure_1, Figure_4, FigureS5, FigureS6, FigureS7 (rp0/f8r_assemble_generators_2026-11-30.py); the five old generators retired.",
  "pathA_note_f11": "F11b 2026-11-30 (USER): figure labels B1 and B6 (unit Figure_3, prints as Figure 4) and B2 (Figure_1) from the co-writer's pass 1; new generators P31R_PA_Fig3_f11.R and P31R_PA_Fig1_f11.R (rp0/f11b_fig_labels_2026-11-30.py); old ones retired.",
  "pathA_note_f12": "F12h 2026-11-30 (USER): pass 2 section 6 choice 3, plain words drawn in units Figure_1, Figure_2, Figure_5 and Figure_4 (print Figures 1, 2, 3 and 5); new generators P31R_PA_Fig1_f12.R, P31R_PA_Fig2_f12.R, P31R_Fig5_f12.R and P31R_PA_Fig4_f12.R (rp0/f12h_render_2026-11-30.py); old ones retired; every unit re-rendered for ledger 6aa31eb3.",
- "pathA_note_R2": "R2 2026-12-03 (USER D-R2, release step R2): this tree was promoted from the staging copy (the figures folder under pathA_fig_2026-11-29) into R2_rewrite/figures; the staging self-paths were reverted (generators, retired list), the staged copy is left in place as the record, and every active unit was re-rendered here (record: CKM papers/_pre_R2_figures_20261203/PROMOTION_RECORD.json). The legends stay in pathA_fig_2026-11-29/legends/."
+ "pathA_note_R2": "R2 2026-12-03 (USER D-R2, release step R2): this tree was promoted from the staging copy (the figures folder under pathA_fig_2026-11-29) into R2_rewrite/figures; the staging self-paths were reverted (generators, retired list), the staged copy is left in place as the record, and every active unit was re-rendered here (record: CKM papers/_pre_R2_figures_20261203/PROMOTION_RECORD.json). The legends stay in pathA_fig_2026-11-29/legends/.",
+ "pathA_note_v212": "v2.1.2 2026-12-23 (USER: release after p13b): the p13 generators that drew the p13b package figures were promoted here from the staging copy figures_p13w6 (rp0/v212_fig_promote_2026-12-23.py); Figure 2, Figure 3 (panel c added) and Figure S8 (unit FigureS8) are drawn by the *_p13.R generators, whose predecessors are retired; every active unit was re-rendered here."
 }

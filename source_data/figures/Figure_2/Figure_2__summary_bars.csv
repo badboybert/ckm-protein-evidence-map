@@ -1,7 +1,7 @@
 check,group,ledger,state,n_pairs,drawn
-Second outcome data set,Association,L600,agree,20,TRUE
-Second outcome data set,Association,L600,inconclusive,8,TRUE
-Second outcome data set,Association,L600,differ,0,FALSE
+Second outcome data sets,Association,L162,agree,51,TRUE
+Second outcome data sets,Association,L162,inconclusive,29,TRUE
+Second outcome data sets,Association,L162,differ,0,FALSE
 Second kidney marker,Association,L601,agree,18,TRUE
 Second kidney marker,Association,L601,inconclusive,5,TRUE
 Second kidney marker,Association,L601,differ,0,FALSE

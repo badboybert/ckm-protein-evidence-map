@@ -22,7 +22,7 @@
 #      the right. Hues: tier hues are not used in b; 'differ' is vermillion (Okabe-Ito, used by no other main figure), every other state neutral;
 #      filled = a resolved result (agree / differ), open = inconclusive (tested, not resolved), as the spec's filled = significant rule.
 # Sources only through the staged approved manifest (Figure_2 rows, Path A F2). Run:
-#   Rscript "<archive>/code/R2_rewrite/figures/scripts/P31R_PA_Fig2.R"
+#   Rscript "<archive>/code/R2_rewrite/review_R2/reposition_2026-11-22/pathA_fig_2026-11-29/figures/scripts/P31R_PA_Fig2.R"
 
 .this <- normalizePath(sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE)), winslash = "/")
 source(file.path(dirname(.this), "P31R_fig_common.R"))
@@ -32,7 +32,7 @@ af3_begin("Figure_2")
 EN <- "\u2013"
 num <- function(id, idx = NULL) as.numeric(p31r_ledger(id, idx))
 TIERS <- "v3.2/_engine_root/results/repro_phase1_hg38/_fig_results/phase4_annotation/table_s_pair_evidence_tiered.csv"
-COV   <- "R2_rewrite/review_R2/reposition_2026-11-22/pathA_step2_2026-11-28/STEP2_COVERAGE_PROPOSED.tsv"
+COV   <- "R1_stage1/S1R1_R2_18_p13_ext/P13_COVERAGE_81.tsv"
 
 # =====================================================================================================================================
 # panel a (P31R_FigS1.R, unchanged in what it plots and asserts)
@@ -127,9 +127,9 @@ pa <- ggplot(ph, aes(disc_b, wald)) +
 invisible(af3_source(TIERS, "b"))
 cov <- af3_read(COV, "b", sep = "\t")
 CHECKS <- data.table(col = c("external_outcome", "kidney_marker", "eas_outcome", "eas_matched", "platform", "eas_protein", "second_signal"),
-                     head = c("Second outcome\ndataset", "Second kidney\nmarker", "East Asian\noutcome data", "East Asian instrument\nand outcome",
+                     head = c("Second outcome\ndata sets", "Second kidney\nmarker", "East Asian\noutcome data", "East Asian instrument\nand outcome",
                               "Second\nplatform", "East Asian\nprotein data", "Second\nsignal"),
-                     grp = c(1, 1, 1, 1, 2, 2, 3), led = c("L600", "L601", "L604", "L605", "L602", "L603", "L606"))
+                     grp = c(1, 1, 1, 1, 2, 2, 3), led = c("L162", "L601", "L604", "L605", "L602", "L603", "L606"))
 STATES <- c("agree", "differ", "inconclusive", "not testable", "not applicable")
 stopifnot(nrow(cov) == num("L010"), !anyDuplicated(cov[, .(protein, outcome)]),
           setequal(paste(cov$protein, cov$outcome), paste(pe$gene, pe$outcome)), all(CHECKS$col %in% names(cov)))
@@ -144,7 +144,7 @@ for (i in seq_len(nrow(CHECKS))) {
   if (!is.null(L$differ_pairs)) stopifnot(setequal(paste0(cov[v == "differ"]$protein, "-", cov[v == "differ"]$outcome), unlist(L$differ_pairs)))
 }
 stopifnot(sum(cov$second_signal == "seen") == num("L562", 6),
-          all(cov[!outcome %in% c("T2D", "CAD")]$external_outcome == "not applicable"),
+          all(cov[outcome == "NAFLD"]$external_outcome == "not applicable"), !any(cov[outcome != "NAFLD"]$external_outcome == "not applicable"),
           all(cov[!outcome %in% c("eGFR", "CKD")]$kidney_marker == "not applicable"))
 # cross-panel: the second outcome dataset column is panel a's classification
 xo <- merge(cov[outcome %in% c("T2D", "CAD"), .(gene = protein, outcome, external_outcome)], ph[, .(gene, outcome, p, same)], by = c("gene", "outcome"))
@@ -152,7 +152,7 @@ stopifnot(nrow(xo) == nrow(ph), identical(xo$external_outcome == "agree", xo$sam
           !any(xo$external_outcome == "differ"), all(xo[!(same & p < P05)]$external_outcome == "inconclusive"))
 # no resolved result in any of the seven columns (L608)
 res <- cov[, Reduce(`|`, lapply(CHECKS$col, function(cc) get(cc) %in% c("agree", "differ")))]
-L608 <- p31r_ledger("L608")
+L608 <- p31r_ledger("L163")   # p13w3: after N3 (was L608)
 stopifnot(sum(!res) == L608[[1]], L608[[2]] == nrow(cov),
           setequal(paste0(cov[!res]$protein, "-", cov[!res]$outcome), unlist(L608[[3]])))
 
@@ -161,7 +161,7 @@ stopifnot(sum(!res) == L608[[1]], L608[[2]] == nrow(cov),
 # file's cells above. Pairs are the one scale (East Asian protein data are counted by pair here; the text counts them by protein). The 81 x 7
 # grid itself is a supplemental figure.
 BARS <- data.table(col = c("external_outcome", "kidney_marker", "eas_outcome", "eas_matched", "platform", "eas_protein", "second_signal"),
-                   lab = c("Second outcome data set", "Second kidney marker", "East Asian outcome data", "East Asian instrument and outcome",
+                   lab = c("Second outcome data sets", "Second kidney marker", "East Asian outcome data", "East Asian instrument and outcome",
                            "Second platform", "East Asian protein data", "Same protein"),
                    grp = c("Association", "Association", "Association", "Association", "Instrument", "Instrument", "Second signal"))
 stopifnot(identical(BARS$col, CHECKS$col), identical(match(unique(BARS$grp), BARS$grp), c(1L, 5L, 7L)))
@@ -183,7 +183,7 @@ SEGS[, txt := mapply(function(b, s) led(BARS$led[b], s, where = sprintf("2b: %s,
 SEGS[, wt := wpt(txt, ANNOT_PT)]
 invisible(dev.off()); unlink(tf)
 KSB <- BODY_PT / ggplot2::.pt
-XL <- LBW + 2.5; NMAX <- 55; MMP <- (FIG_W_MM - 4 - XL) / NMAX       # bar origin (mm), axis end in pairs, mm per pair
+XL <- LBW + 2.5; NMAX <- 85; MMP <- (FIG_W_MM - 4 - XL) / NMAX       # bar origin (mm), axis end in pairs, mm per pair   # p13w3: NMAX 55 -> 85, the outcome-data bar counts 80 pairs
 stopifnot(max(SEGS_ALL$x1) < NMAX - 2)
 RHB <- 5.0; BH <- 3.4; GHB <- 5.2                                     # row pitch, bar height, group header height (mm)
 ycur <- -6.5; rowy <- numeric(nrow(BARS)); hdr <- data.table()
@@ -199,7 +199,7 @@ stopifnot(SEGS[inside == FALSE, all(last)])                            # a count
 SEGS[, `:=`(tx = fifelse(inside, (xa + xb) / 2, xb + 1.0), thj = fifelse(inside, 0.5, 0),
             tcol = fifelse(!inside | state == "inconclusive", "black", "white"))]
 FILL_B <- c(agree = PAL_NEUTRAL[["dark"]], inconclusive = "white", differ = OI[["vermillion"]])
-XBT <- c(0, 25, 50)
+XBT <- c(0, 25, 50, 75)
 XBT_LAB <- ticks("2b_x_pairs", XBT, c(-1, NMAX), "linear", "2b x, pairs tested")
 KEYX <- XL + c(0, cumsum(W_KEY[1:2] + 4.2 + 6.0))
 KEYD <- data.table(x = KEYX, state = BST, lab = c("Agree", "Inconclusive", "Differ"))

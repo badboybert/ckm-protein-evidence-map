@@ -1,3 +1,5 @@
+# P8 pass 7 item 1.3 (2026-12-06, USER): copy of figures_p10t/scripts/P31R_PA_FigS9.R (md5 d806b0cf3b1818a7ee5cefc625e6d20d) made by rp0/p8_fig_stage_2026-12-06.py; row (a) label renamed to the analysis name used in SM1, SM5.6 and Table S12; 1 replacement.
+# P7 decision 7 (2026-12-06, USER): copy of figures/scripts/P31R_PA_FigS9.R (md5 87987027e8b5d9624043456575884d09) made by rp0/p7_fig_stage_2026-12-06.py; drawn strings and their ledger anchors in the plan's vocabulary; 5 replacement(s), 0 source() line(s) re-pointed at figures_p10t.
 # Paper 3.1 Path A -- supplemental unit FigureS9: kidney share among the 16 multi-signal candidates against the other 144 pool pairs,
 # as an odds-ratio forest (submitted panel 3b), assembled by rp0/assemble_pathA_f7_supp_2026-11-30.py from VERBATIM blocks of
 # scripts/P31R_Fig3.R (md5 e7aa485fc474b25e72a5af8d6a0c7f77): header, b_data, canvas, b_draw, frame. Edits (each once): unit id; the panel a source path dropped (panel a is not copied);
@@ -91,8 +93,8 @@ n11 <- led("L264", 1, num(0), "panel b, header", "^{} of ")
 n57 <- led("L264", 6, num(0), "panel b, header", "vs {} of")
 n144 <- led("L264", 7, num(0), "panel b, header", "of {} other")
 sub1 <- paste0(n11, " of ", n16, " candidates vs ", n57, " of ", n144, " other pool pairs; exploratory and descriptive")
-sub2 <- paste0(led("L886", NULL, num(0), "panel b, inadmissible-fit count", "^{} of 16"), " of ", led("L264", 2, num(0), "panel b, inadmissible-fit denominator", "of {} candidates rest"),
-               " candidates rest on inadmissible fits")
+sub2 <- paste0(led("L886", NULL, num(0), "panel b, poor-fit count", "^{} of 16"), " of ", led("L264", 2, num(0), "panel b, poor-fit denominator", "of {} candidates rest"),
+               " candidates rest on poor fits")
 fmt3 <- function(id, d, anchor, where) led(id, NULL, num(d), where, anchor)
 row_txt <- function(k) {
   switch(k,
@@ -104,11 +106,11 @@ row_txt <- function(k) {
     dkept   = paste0(fmt3("L872", 2, "^{} \\(", "panel b, (d) kept OR"), " (", fmt3("L871", 3, "\\({} to", "panel b, (d) kept low"), " to ", fmt3("L870", 1, "to {}\\)$", "panel b, (d) kept high"), ")"))
 }
 row_lab <- c(primary = "Primary: pair level,\nconditional-MLE OR",
-             a = "(a) Symmetric acceptance rule",
+             a = "(a) PP.H4/PP.H3 requirement\napplied to both routes",
              b = "(b) Each locus counted once",
              c = "(c) Cluster bootstrap of the Haldane OR\n(a different estimator)",
-             d = "(d) Candidates with inadmissible\nfits reclassified",
-             dkept = "(d) Pre-declared version,\nING1–CAD kept")
+             d = "(d) Candidates with poor\nfits reclassified",
+             dkept = "(d) with ING1–CAD kept")
 FR[, text := vapply(vkey, row_txt, "")]
 FR[, label := row_lab[vkey]]
 FR[, y := yr]

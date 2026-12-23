@@ -1,3 +1,4 @@
+# P7 decision 7 (2026-12-06, USER): copy of figures/scripts/P31R_FigS4.R (md5 d58fcd59aae920ddd204f5d5e6115239) made by rp0/p7_fig_stage_2026-12-06.py; drawn strings and their ledger anchors in the plan's vocabulary; 1 replacement(s), 2 source() line(s) re-pointed at figures_p10t.
 # Paper 3.1 rewrite (R2) -- Additional file 3, Figure S4: DPEP1 locus and attribution (moved here from the old Figure 3d; S2-D24). Illustrates SM S-R8.
 #
 # STATE (S2-D25 fix round): DRAWN. The inputs that were not approved for AF3_S4 now have approved rows in registry/APPROVED_SOURCE_MANIFEST.tsv
@@ -240,7 +241,7 @@ PP72 <- led("L072", NULL, fmtd(3), where = "S4 header: DPEP1-cysteinylglycine co
 ph <- ggplot() +
   annotate("text", x = 0, y = 2, hjust = 0, vjust = 1, size = ANNOT, family = BASE_FONT, lineheight = 1.15, fontface = "plain",
            label = paste0("DPEP1", EN, "cysteinylglycine colocalized under the single-causal-variant model (coloc.abf, PP.H4 ", PP72, " at the default prior).\n",
-                          "The reference-LD fine-mapping fit is inadmissible and is not cited as support. Attribution between DPEP1 and CHMP1A is unresolved.")) +
+                          "The reference-LD fine-mapping is a poor fit and is not cited as support. Attribution between DPEP1 and CHMP1A is unresolved.")) +
   coord_cartesian(xlim = c(0, 1), ylim = c(0, 2.2), expand = FALSE) + theme_void()
 row3 <- (pd1 / pd2 / pd3 / pdg) + plot_layout(heights = c(1, 1, 1, 0.95))
 P <- (wrap_elements(full = ph) / wrap_elements(full = row3)) + plot_layout(heights = c(8, 92))

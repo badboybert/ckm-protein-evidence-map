@@ -792,6 +792,9 @@ EXT_RANGES.update({"ext_r2_stage7.py": (543, 548), "ext_r2_item10.py": (549, 599
 # L600-L659 go to ext_r2_pathA.py (the Path A text's counts and values). Registered LAST: it reads base rows, ext_r2_stage1.py rows and ext_r2_item10.py rows.
 del EXT_RANGES["ext_r2_renal.py"], EXT_RANGES["ext_r2_numbers.py"]
 EXT_RANGES.update({"ext_r2_pathA.py": (600, 659)})
+# p13 Track B (2026-12-22, co-writer work order "p13, two tracks", approved by the USER): L124-L199 go to ext_r2_p13.py (numbers new in the p13 text).
+# Registered LAST: it reads base and ext_r2_pathA.py rows only to assert agreement.
+EXT_RANGES.update({"ext_r2_p13.py": (124, 199)})
 sys.path.insert(0, HERE)   # python -I does not put the script's folder on sys.path
 import S1R1_id_alloc as IDA  # noqa: E402
 _unreg = sorted(f for f in os.listdir(HERE) if _re.fullmatch(r"ext_\w+\.py", f) and f not in EXT_RANGES)

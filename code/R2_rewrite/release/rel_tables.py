@@ -210,12 +210,12 @@ NC_REASON = {
 NOT_CARRIED = {
     "regional_variant": _ids("L735-L742"),
     "duplicate": _ids("L904-L908"),
-    "signal_level": _ids("L731-L734 L902 L046 L054 L055 L057 L229 L265 L762-L777 L809-L813 L815 L821 L911 L912 L986 L875-L877 L879-L884 L903 L832-L835 L837-L840 L901 L565 L573 L611-L615 L621-L625 L627-L633 L640 L642 L643"),
-    "ea_outcome_side": ["L060"],
+    "signal_level": _ids("L731-L734 L902 L046 L054 L055 L057 L229 L265 L762-L777 L809-L813 L815 L821 L911 L912 L986 L875-L877 L879-L884 L903 L832-L835 L837-L840 L901 L565 L573 L611-L615 L621-L625 L627-L633 L640 L642 L643 L129 L131 L144 L135"),   # v2.1.2: L129, L131, L144 are p13 second-signal estimates of PCSK9-CAD
+    "ea_outcome_side": _ids("L060 L137"),
     "screen_level": _ids("L244 L428 L436 L437"),
     "literature_record": ["L061"],
     "analysis_inputs": ["L443"],
-    "protocol_count": _ids("L951 L953 L964 L968"),
+    "protocol_count": _ids("L951 L953 L964 L968 L158 L127"),   # v2.1.2: L158, the p13 cross-pair count of second signals
 }
 # the `duplicate` rows: the card pair whose ext_wald_p leaf each row repeats (the row's stored value is asserted equal to that leaf)
 DUP_OF = {"L904": "ARG1-T2D", "L905": "FGFR4-T2D (EAS)", "L906": "PAM-T2D", "L907": "PCSK9-CAD", "L908": "TGFB1-CAD"}

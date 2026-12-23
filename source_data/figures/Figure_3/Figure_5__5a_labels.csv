@@ -12,7 +12,7 @@ x,y,label,hj,vj,tc,row
 90,55,Discordant 0,0,0.5,#333333,11
 52.75,59.4,33 same sign,0.5,1,#333333,12
 82.75,59.4,7 opposite sign,0.5,1,#333333,13
-2,65.4,14 of the testable pairs are eGFR pairs in a single East Asian eGFR file | (compared by sign and p only),0,1,#333333,14
+2,65.4,14 of the testable pairs are eGFR pairs in a single East Asian eGFR data set | (compared by sign and p only),0,1,#333333,14
 110.5,2.5,East Asian instrument and outcome data,0,0.5,#333333,15
 133,9,Eligible pairs 48,0.5,0.5,#333333,16
 133,20,Testable 47,0.5,0.5,#333333,17

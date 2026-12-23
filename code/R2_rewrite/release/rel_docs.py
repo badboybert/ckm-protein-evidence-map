@@ -59,7 +59,7 @@ PROV_TABLE = [      # S2-D37 D4: the three labels and what each does not establi
     ("timestamp evidence only", "the file's modification time precedes the outputs of the run, and no run recorded a hash of it (a candidate historical version)", "a demonstrated match to the executed version"),
 ]
 SELF_FILES = ("RELEASE_MANIFEST.tsv", "README.md", "REPRODUCE.md", "LICENSE", "CITATION.cff", ".gitattributes")
-VERSION = "v2.1.1"   # the release version; it changes whenever the shipped content changes. v2.1.1 (USER 2026-12-08, amendment 1 A.1): the second-signal scripts, the derived Stage 1 statement, the Table S12 names. R4 (USER D-R1, 2026-12-03): v2.1.0 describes the Path A manuscript; v2.0.9-R2 keeps the earlier submission's layout
+VERSION = "v2.1.2"   # the release version; it changes whenever the shipped content changes. v2.1.2 (USER 2026-12-23): the p13 analyses, the p13b Excel Data Set sheet sources, the p13 figures and ledger rows. v2.1.1 (USER 2026-12-08, amendment 1 A.1): the second-signal scripts, the derived Stage 1 statement, the Table S12 names. R4 (USER D-R1, 2026-12-03): v2.1.0 describes the Path A manuscript; v2.0.9-R2 keeps the earlier submission's layout
 # LICENSE and CITATION.cff text lives in release/templates/, outside the shipped code: release gate R15 reads shipped scripts for licence and
 # copyright notices, and the authors' own licence text must not sit in a script. {VERSION} is filled in here and asserted.
 # G5 (2026-11-01): the deposit's identifiers. Written by review_R2/s10h23_make_pairs.py from the Zenodo API record (review_R2/zenodo_record_v2.0.4-R2/), never
@@ -92,11 +92,11 @@ FOLDERS = {
     "decoy": "the decoy-rate script, its log and its result table",
     "druggability": "the druggability shortlist, the source of Excel Data Set Table S6; its Open Targets / ChEMBL development-stage, agent, mode-of-action and tractability columns ship masked (the ChEMBL licence question is open)",
     "east_asian": "East Asian ancestry-matched results (workstream W7 and the stored East Asian scans)",
-    "external_outcomes": "external outcome checks, overlap and LDSC noise correlations; extchecks/ holds the pre-stated external-check workstream",
-    "finemapping": "stored SuSiE grid results and the candidate edge audit; the second-signal test and the Ensembl VEP annotation of its signal variants, the sources of Excel Data Set Table S18",
+    "external_outcomes": "external outcome checks, overlap and LDSC noise correlations; extchecks/ holds the pre-stated external-check workstream; p13/ holds the external check of the AF, HF, stroke, CKD and eGFR pairs (as the source of Excel Data Set Table S21), its coverage counts, its analysis plan and the per-pair coverage table; the shipped plan writes the analysis machine's data drive as `<external>` in its resource paths (`code/P31R_PORTABILITY_LOG.tsv`), so it does not match `P31R_R2_P13_N3_AMEND3.md.md5`, which holds the md5 of the plan as frozen before any estimate was read",
+    "finemapping": "stored SuSiE grid results and the candidate edge audit; the second-signal test and the Ensembl VEP annotation of its signal variants, the sources of Excel Data Set Table S18; p13/ holds the second-signal comparison in independent outcome data, its analysis plan, the selection simulation, the PAM linkage tables and the Table S18 and S19 sources",
     "intermediate_traits": "each map pair's instrument against the intermediate traits, the source of Excel Data Set Table S3",
     "ledger": "the public extract of the claims ledger (every number the shipped figure code prints; a row is masked, with its reason, when it holds a raw per-variant TPMI value or a ChEMBL-derived field or cites a source file withheld for another reason; a row that cites a file withheld only because it prints a TPMI line is not masked, because the derived TPMI values ship; evidence_status is defined below)",
-    "kidney": "renal classification and the UMOD quantity table; the kidney proteins against further kidney markers, the source of Excel Data Set Table S9",
+    "kidney": "renal classification and the UMOD quantity table; the kidney proteins against further kidney markers, the source of Excel Data Set Table S9; TableS20.tsv, the kidney proteins on creatinine and cystatin C eGFR, the source of Excel Data Set Table S20",
     "literature": "prior-art search results and the search log; the per-pair table (pairs81_priorart.tsv) compares each colocalization-supported pair with the three studies named in the pre-specification (Yuan S et al., Yi M et al. and Wang H et al.); rows marked NOT RUN needed a supplementary file or figure image that was not read; later work, such as Zan T et al., is discussed in the manuscript; PAIR_SUMMARY.tsv, the source of Excel Data Set Table S4, and TABLE_S4_SOURCE_KEY.tsv, the key to that table's sources (study, identifiers and whether the source could be read); queries_manifest.tsv and screen_decisions.tsv, the recorded PubMed queries of that table's search and the screening decision for each record screened",
     "metabolite": "metabolite-locus outputs",
     "prep_stamps": "figure input preparation stamps",
@@ -105,7 +105,7 @@ FOLDERS = {
     "screen": "the MR screen: one row per protein x outcome pair, non-primary estimates, reason codes and the instrument list",
     "sensitivity_uncited": "a sensitivity table the manuscript does not cite",
     "source_data": "per-figure plotted frames, one folder per printed figure (source_data/figures/<figure>/; the figure list above gives the unit and generator of each folder), the metabolite bridge screen and figure preparation stamps",
-    "tables": "Table 1 and Table 2 as data, the column definitions and the Table 2 literature search log",
+    "tables": "Table 1, Table 2 and Table 3 as data, the column definitions and the Table 2 literature search log",
     "workstream_A": "the instrument verification workstream (reconciliation, verdict and the second-reader outputs)",
     "workstreams": "Stage 1 workstream result and branch tables, one folder per source id (see the map below)",
 }
@@ -131,7 +131,9 @@ PER_VARIANT_NOTE = ("The release does not redistribute any provider's summary-st
                     "(b) where a single variant defines a per-pair estimate or the manuscript itself prints the provider's value at the analysed variant (for the FGFR4-T2D pair, TPMI's effect and standard error at the instrument follow exactly from the shipped Wald ratio and the shipped CKB exposure effect, and TPMI's own p at the instrument ships, as printed in Table 2 and Figure S1; the CLSA arginine marginal p at the two ARG1 variants is not printed by the manuscript and is withheld); "
                     "(c) as values plotted in a figure (some binned or rounded); and (d) quoted in shipped code or audit notes (listed in `release_records/LEAKSCAN_COINCIDENCES.tsv`, by file, line and provider, with the reason `quoted_value`; the values are not repeated there). "
                     "Separately, Table S7 of the Excel Data Set of the article prints, as instrument reporting, the UKB-PPP lead-variant effect, standard error, -log10(p), F statistic and allele frequency of each colocalization-supported pair; "
-                    "this release withholds the same columns in `screen/cis_pqtl_instruments.csv`, which covers every instrument and not only those pairs.")
+                    "this release withholds the same columns in `screen/cis_pqtl_instruments.csv`, which covers every instrument and not only those pairs. "
+                    "Likewise, Table S21 prints, for the AF, HF, stroke, CKD and eGFR external check, the UKB-PPP instrument frequency and the resource's allele frequency at the variant; "
+                    "its shipped copy, `external_outcomes/p13/TableS21.tsv`, withholds those columns.")
 
 
 class DocsError(Exception):
@@ -631,6 +633,7 @@ def _reproduce(v3, out, led, code, tables):
     # folder. The statement is now derived from the project tree and CODE_INCLUDE when this document is built (_stage1_statement).
     a(_stage1_statement(v3, code, ship_rows))
     a(_second_signal_statement(v3, code))
+    a(_p13_statement(v3, code))
     a("- The ledger builder and its extension modules are in the code bundle, so that each ledger value can be traced to its script. The ledger builder reads the whole project tree and is not rerunnable from this release.")
     a("- The per-cell screen audit files and the full proxy cache stay on the analysis machine; they are not in this release. Rows of the partial proxy record shipped here: %s." % P("L668"))
     a("- The decoy-rate script (`decoy/S1R1_decoy_rates.R`) is released; its inputs are not. Inputs kept out: %s." % P("L669"))
@@ -732,6 +735,42 @@ def _stage1_statement(v3, code, ship_rows):
         t += " Files of this release copied from those folders: %s." % "; ".join(
             "%s (from `%s`)" % (_and(["`%s`" % x for x in sorted(copied[f])]), f) for f in sorted(copied))
     return t
+
+
+P13_DIR = "R1_stage1/S1R1_R2_18_p13_ext"
+P13_RUNS = (   # v2.1.2: the p13 analyses, each in run order, with the files it writes (read from each script's own output names)
+    ("the second-signal comparison of the T2D and CAD pairs in DIAMANTE and CARDIoGRAMplusC4D", ("p13_01_prepare_ext.py", "p13_02_analyse_ext.R", "p13_03_bootstrap_ext.R", "p13_04_summarise_ext.py"), "N1_RESULTS.tsv"),
+    ("the single-instrument check of the AF, heart failure, stroke, CKD and eGFR pairs", ("n3_01_external_check.py",), "N3_PART2_RESULTS.tsv"),
+    ("the second-signal comparison of those pairs", ("n3_02_prepare_part3.py", "n3_03_analyse_ext.R", "n3_04_bootstrap_ext.R", "n3_05_summarise.py"), "N3_PART3_RESULTS.tsv"),
+    ("the selection simulation", ("p13_sim_selection.py",), "sim_selection.tsv"),
+    ("the PAM linkage tables", ("p13_n2_pam_ld.py", "p13_n2b_pam_eas504.py", "p13s2_pam_allsignals.py", "p13s2_pam_carriers.py"), "s2_pam_carriers.tsv"),
+    ("the creatinine and cystatin C comparison", ("p13_n4_kidney.py",), "n4_kidney.tsv"),
+    ("the per-pair coverage table and the rows of Table 3", ("p13_coverage81.py", "p13_table3_v12.py"), "p13_table3_rows_v12.tsv"),
+    ("the sources of Excel Data Set Tables S18 to S21, read from the workbook", ("p13b_sheet_sources.py",), ""))
+
+
+def _p13_statement(v3, code):
+    v3 = Path(v3)
+    d = v3 / P13_DIR
+    shipped = {norm(r["path"]) for r in code if r["ship"] == "1"}
+    top = sorted(p.name for p in d.iterdir() if p.is_file() and p.suffix.lower() in SCRIPT_EXT)
+    named = [f for _, fs, _ in P13_RUNS for f in fs]
+    _req(len(set(named)) == len(named) and set(named) <= set(top), "a p13 script named in REPRODUCE.md is not in the folder")
+    _req(all("%s/%s" % (P13_DIR, f) in shipped for f in top), "a top-level p13 script is not shipped")
+    for _, fs, out in P13_RUNS:
+        if out:
+            _req(out in (d / fs[-1]).read_text(encoding="utf-8") or out in (d / fs[0]).read_text(encoding="utf-8"), "%s does not name its output %s" % (fs, out))
+    rest = [f for f in top if f not in named]
+    subs = sorted(p.name for p in d.iterdir() if p.is_dir() and any(q.suffix.lower() in SCRIPT_EXT for q in p.rglob("*") if q.is_file()))
+    _req(subs == ["verify_n3_agent"], "the p13 folder's subfolders with scripts changed: %s" % subs)
+    return ("- The p13 analyses (`%s`) are deposited with every script at the top of the folder: %s. The folder's other top-level scripts write "
+            "the analysis's ledger rows, its planning and display drafts and its checks: %s. The scripts of `verify_n3_agent/` (an independent "
+            "verification) are not deposited. The analyses read per-variant extracts of the outcome resources (the folder's `extract_*.tsv` files, "
+            "cis-window extracts of third-party summary statistics, not released) and the second-signal analysis's signal set; "
+            "`N3_PART2_RESULTS.tsv` and `n4_kidney.tsv` are not released, and their released forms are `external_outcomes/p13/TableS21.tsv` "
+            "(which withholds the allele frequencies) and `kidney/TableS20.tsv` (whose p values are recomputed where the analysis output underflowed). "
+            "So these scripts document the analyses; they do not run from this release alone." % (
+                P13_DIR, "; ".join("%s, %s" % (w, _and(["`%s`" % f for f in fs])) for w, fs, _ in P13_RUNS), _and(["`%s`" % f for f in rest])))
 
 
 def _second_signal_statement(v3, code):
@@ -1144,8 +1183,8 @@ def _readme(v3, out, led, code, prov):
     a("Result tables, per-figure plotted frames, tables as data and analysis-tail code for the manuscript. `REPRODUCE.md` says what regenerates and what does not. "
       "`RELEASE_MANIFEST.tsv` lists every released file with its size, md5, row and column counts, source file and md5, producing script and md5, software label, citing document and licence class. "
       "The manifest cannot hold its own md5, so it and the files `README.md`, `REPRODUCE.md`, `LICENSE`, `CITATION.cff` and `.gitattributes` have no manifest row. `.gitattributes` holds the one line `* -text`, so that git never rewrites line endings and a clone equals the zip byte for byte.\n")
-    a("This version follows the numbering of the present manuscript: the figures are numbered as in the figure list below, Table 1 and Table 2 are the main tables, Table S12 is printed in the Supplemental Material, "
-      "and the other supplementary tables (Tables S1–S11 and S13–S18) are sheets of the Excel Data Set. Version `v2.0.9-R2` of this repository follows the earlier submission's layout, with its Additional files and its Table 3.\n")
+    a("This version follows the numbering of the present manuscript: the figures are numbered as in the figure list below, Table 1, Table 2 and Table 3 are the main tables, Table S12 is printed in the Supplemental Material, "
+      "and the other supplementary tables (Tables S1–S11 and S13–S21) are sheets of the Excel Data Set. Version `v2.0.9-R2` of this repository follows an earlier submission's layout, with its Additional files.\n")
     a("## Version, licence and citation\n")
     a("This is release `%s`. `LICENSE` gives the terms: the MIT License for code the authors wrote, and `CC BY 4.0` for tables the authors derived "
       "(`own_derived` in `RELEASE_MANIFEST.tsv`); files derived from third-party data keep their providers' terms (below). "

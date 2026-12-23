@@ -1,0 +1,11 @@
+panel	n	rsid	role	position	coded_allele	freq_coded	r_with_rs6867062	r2
+EUR503	503	rs6867062	East Asian instrument	pos37 102199373	A1 C	0.0626		
+EUR503	503	rs35658696	p.Asp563Gly	pos37 102338811	A1 G	0.0398	-0.0845	0.0071
+EUR503	503	rs78408340	p.Ser539Trp	pos37 102338739	A1 G	0.0040	-0.0322	0.0010
+EUR503	503	rs149802978	EUR signal A lead	pos37 102346866	A1 G	0.0378	-0.0811	0.0066
+EUR503	503	rs11742506	EUR signal B lead	pos37 102409952	A1 A	0.1024	-0.0119	0.0001
+EAS	481	rs6867062	East Asian instrument	pos37 102199373	A1 C	0.2672		
+EAS	481	rs35658696	p.Asp563Gly	absent from panel				
+EAS	481	rs78408340	p.Ser539Trp	absent from panel				
+EAS	481	rs149802978	EUR signal A lead	absent from panel				
+EAS	481	rs11742506	EUR signal B lead	absent from panel				

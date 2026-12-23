@@ -1,3 +1,4 @@
+# P7 decision 7 (2026-12-06, USER): copy of figures/scripts/P31R_PA_FigS5.R (md5 1cbc42ab907603d99369c9f7b00053e9) made by rp0/p7_fig_stage_2026-12-06.py; drawn strings and their ledger anchors in the plan's vocabulary; 11 replacement(s), 3 source() line(s) re-pointed at figures_p10t.
 # F8r 2026-11-30 (USER, before F8b): built from P31R_FigS5.R (md5 e3f32493) by rp0/f8r_assemble_generators_2026-11-30.py; 3 edit(s), each applied once:
 #   1. B comparisons are shown in Figure 4a.") -> B comparisons are shown in Figure 5a.")
 #   2. label = "Figure 4b uses the same key: hatched (inadmissible fit) and a dotted ring (not robust to the referenc -> label = "Figure 5b uses the same markers: hatched (inadmissible fit) and a dotted ring (not robust to the refe
@@ -96,9 +97,9 @@ f3[, fires := estimand_id == "vi" & signal == "A"]
 #   (iii) direct comparison: BOTH FinnGen estimands are co-primary (the test requires p < 0.05 under both), DIAMANTE rows are beside;
 #   DIAMANTE with the SE recovered from p = sensitivity in (ii) and (iii). Filled = primary or co-primary; open = beside or sensitivity.
 f3[, stat := fcase(resource == "DIAMANTE_SEfromP", "sensitivity",
-                   estimand_id %in% c("i", "vi"), fifelse(setting == "marginal", "primary", "beside"),
-                   estimand_id == "ii", fifelse((resource == "FinnGen" & setting == "conditional") | (resource == "DIAMANTE" & setting == "marginal"), "primary", "beside"),
-                   estimand_id == "iii", fifelse(resource == "FinnGen", "co-primary", "beside"))]
+                   estimand_id %in% c("i", "vi"), fifelse(setting == "marginal", "primary", "comparison"),
+                   estimand_id == "ii", fifelse((resource == "FinnGen" & setting == "conditional") | (resource == "DIAMANTE" & setting == "marginal"), "primary", "comparison"),
+                   estimand_id == "iii", fifelse(resource == "FinnGen", "co-primary", "comparison"))]
 stopifnot(!anyNA(f3$stat))
 f3[, `:=`(prim = stat %in% c("primary", "co-primary"), sens = resource == "DIAMANTE_SEfromP")]
 cap1 <- function(x) paste0(toupper(substr(x, 1, 1)), substring(x, 2))
@@ -159,7 +160,7 @@ ka <- ggplot() +
   geom_point(aes(x = mm(3), y = 3.3), shape = 21, fill = COL_SIG[["A"]], colour = COL_SIG[["A"]], size = 1.9, stroke = 0.45) + TXT(aes(x = mm(5.5), y = 3.3, label = paste0("Signal A (", SIGA, ")")), hjust = 0) +
   geom_point(aes(x = mm(38), y = 3.3), shape = 21, fill = COL_SIG[["B"]], colour = COL_SIG[["B"]], size = 1.9, stroke = 0.45) + TXT(aes(x = mm(40.5), y = 3.3, label = paste0("Signal B (", SIGB, ")")), hjust = 0) +
   geom_point(aes(x = mm(75), y = 3.3), shape = 21, fill = INK, colour = INK, size = 1.9, stroke = 0.45) + TXT(aes(x = mm(77.5), y = 3.3, label = "Filled: primary or co-primary row"), hjust = 0) +
-  geom_point(aes(x = mm(3), y = 2.55), shape = 21, fill = "white", colour = INK, size = 1.9, stroke = 0.6) + TXT(aes(x = mm(5.5), y = 2.55, label = "Open: beside or sensitivity row"), hjust = 0) +
+  geom_point(aes(x = mm(3), y = 2.55), shape = 21, fill = "white", colour = INK, size = 1.9, stroke = 0.6) + TXT(aes(x = mm(5.5), y = 2.55, label = "Open: comparison or sensitivity row"), hjust = 0) +
   geom_point(aes(x = mm(75), y = 2.55), shape = 13, colour = INK, size = 2.3, stroke = 0.55) + TXT(aes(x = mm(77.5), y = 2.55, label = "Crossed: not colocalized with ARG1 (in the row's color)"), hjust = 0) +
   geom_rect(aes(xmin = mm(3), xmax = mm(11), ymin = 0.9, ymax = 1.95), fill = COL_SIG_L[["A"]], alpha = 0.45) +
   TXT(aes(x = mm(13), y = 1.7, label = "A-based reference for B: signal A's estimate and 95% CI, which assumes the same ratio at both signals."), hjust = 0) +
@@ -274,7 +275,7 @@ for (i in seq_len(nrow(cs1))) stopifnot(cs1$set_size[i] == L986[[cs1$set_signal[
 mem <- cs[status == "included", .(inc = paste(sort(unique(sub("^rs", "rs", variant))), collapse = ", ")), by = .(set_signal, lkey)]
 cs1 <- merge(cs1, mem, by = c("set_signal", "lkey"), all.x = TRUE)
 cs1[is.na(inc), inc := ""]
-cs1[, state := fcase(grepl("^inadmissible", adm), "inadmissible", grepl("^admissible", adm), "admissible",
+cs1[, state := fcase(grepl("^inadmissible", adm), "poor fit", grepl("^admissible", adm), "fit accepted",
                      grepl("^NOT robust", rob), "not robust", grepl("^robust", rob), "robust", default = NA_character_)]
 stopifnot(!anyNA(cs1$state))
 # the mark of a cell: admissible or robust = filled dot; inadmissible SuSiE fit = HATCHED circle (the crossed circle means "no colocalization" on page 1
@@ -294,15 +295,15 @@ cs1[, sz_lab := mapply(function(s, k) led("L986", c(s, k), fmt0, where = paste0(
                        set_signal, lkey)]
 cs1[, cell := paste0(sz_lab, fifelse(set_size == 1, " variant", " variants"))]
 cs1[, inc2 := fifelse(set_size == 0, "no credible set returned;\nnot evidence of no association", fifelse(nzchar(inc), paste0("includes ", inc), "none of the three named variants"))]
-stopifnot(sum(cs1$set_size == 0) == 1L, cs1[set_size == 0, set_signal == "B" & lkey == "m1_T2D_503" & state == "inadmissible"])
+stopifnot(sum(cs1$set_size == 0) == 1L, cs1[set_size == 0, set_signal == "B" & lkey == "m1_T2D_503" & state == "poor fit"])
 # reference panel numerals in the row labels: 503 drawn five times, 489 three times (ledger L936, L937)
 led("L936", NULL, fmt0, where = "S5c row labels: 503-person reference panel", anchor = "reference panel \\({}\\)$", count = 5L)
 led("L937", NULL, fmt0, where = "S5c row labels: 489-person reference panel", anchor = "reference panel \\({}\\)$", count = 3L)
 YM <- 0.32                                                                          # first text line, below the row top (units)
 pcg <- ggplot(cs1) +
   geom_hline(yintercept = ROWDEF$top - ROWDEF$h, colour = "grey85", linewidth = 0.3) +
-  geom_point(data = cs1[state %in% c("admissible", "robust")], aes(x = x - 0.14, y = top - YM), shape = 21, fill = INK, colour = INK, size = 1.9, stroke = 0.4) +
-  geom_hatchdot(data = cs1[state == "inadmissible"], aes(x = x - 0.14, y = top - YM), ink = INK) +
+  geom_point(data = cs1[state %in% c("fit accepted", "robust")], aes(x = x - 0.14, y = top - YM), shape = 21, fill = INK, colour = INK, size = 1.9, stroke = 0.4) +
+  geom_hatchdot(data = cs1[state == "poor fit"], aes(x = x - 0.14, y = top - YM), ink = INK) +
   geom_dotring(data = cs1[state == "not robust"], aes(x = x - 0.14, y = top - YM), r_mm = 1.0, ink = INK) +
   geom_text(aes(x = x - 0.125, y = top - YM, label = paste0(state, "; ", cell)), hjust = 0, size = ANNOT, family = BASE_FONT) +
   geom_text(aes(x = x - 0.125, y = top - 0.52, label = inc2), hjust = 0, vjust = 1, size = ANNOT, family = BASE_FONT, colour = "grey30", lineheight = 1.0) +
@@ -312,12 +313,12 @@ pcg <- ggplot(cs1) +
   annotate("text", x = 0.0, y = 0.2, label = "Method, trait and reference LD", hjust = 0, size = ANNOT, family = BASE_FONT, fontface = "bold") +
   coord_cartesian(xlim = c(0, 1.02), ylim = c(-sum(ROWDEF$h) - 0.02, 0.7), expand = FALSE) + theme_void()
 kc2 <- ggplot() +
-  geom_point(aes(x = mm(3), y = 1), shape = 21, fill = INK, colour = INK, size = 1.9, stroke = 0.4) + TXT(aes(x = mm(6), y = 1, label = "Admissible or robust"), hjust = 0) +
-  geom_hatchdot(aes(x = mm(42), y = 1), data = data.frame(x = 1, y = 1), ink = INK) + TXT(aes(x = mm(45), y = 1, label = "Inadmissible SuSiE fit, hatched"), hjust = 0) +
+  geom_point(aes(x = mm(3), y = 1), shape = 21, fill = INK, colour = INK, size = 1.9, stroke = 0.4) + TXT(aes(x = mm(6), y = 1, label = "Fit accepted or robust"), hjust = 0) +
+  geom_hatchdot(aes(x = mm(42), y = 1), data = data.frame(x = 1, y = 1), ink = INK) + TXT(aes(x = mm(45), y = 1, label = "Poor SuSiE fit, hatched"), hjust = 0) +
   geom_dotring(aes(x = mm(86), y = 1), data = data.frame(x = 1, y = 1), r_mm = 1.0, ink = INK) + TXT(aes(x = mm(89), y = 1, label = "Not robust to the reference LD, dotted ring"), hjust = 0) +
   TXT(aes(x = mm(3), y = 0.35, label = "Shared ABF set: the set shared by the ARG1 protein and T2D associations. Credible-set membership and pairwise LD answer"), hjust = 0) +
   TXT(aes(x = mm(3), y = -0.15, label = "different questions, so no set is shown as an LD tag. Status is read from each method's own row of the credible-set table."), hjust = 0) +
-  TXT(aes(x = mm(3), y = -0.65, label = "Figure 5b uses the same markers: hatched (inadmissible fit) and a dotted ring (not robust to the reference LD)."), hjust = 0) +
+  TXT(aes(x = mm(3), y = -0.65, label = "Figure 5b uses the same markers: hatched (poor fit) and a dotted ring (not robust to the reference LD)."), hjust = 0) +
   coord_cartesian(xlim = c(0, 1), ylim = c(-0.95, 1.6), expand = FALSE) + theme_void()
 
 # ---- d: the 1-Mb overview of the ARG1 region (S2-D25: its sources now have approved AF3_S5 rows) --------------------------------------------------

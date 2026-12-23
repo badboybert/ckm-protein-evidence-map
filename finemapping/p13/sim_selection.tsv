@@ -1,0 +1,5 @@
+theta_setting	threshold_abs_z	mean_differ	lo95	hi95	P_count_ge_observed	observed
+i_observed	3.452	1.057	0	3	0.0000	11
+i_observed	4.657	3.978	1	8	0.0019	11
+ii_kA_bound	3.452	2.618	0	8	0.0013	11
+ii_kA_bound	4.657	10.143	5	16	0.4411	11

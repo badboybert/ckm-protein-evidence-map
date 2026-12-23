@@ -3,7 +3,7 @@
 # scripts/P31R_PA_Fig2.R (md5 caf79f91ac4e49ea14e2c3b06d4e70f6): header, a_reads, grid. Panel a's reads are kept for the grid's cross-checks only (nothing of panel a is drawn).
 # Edits (each once): review items 1 (group 'Second signal', column 'Same protein'), 2 (key 'Examined before the comparison was defined'),
 # 4 ('Second outcome data set'); no panel letter; the grid's key lines placed under the grid without the 'Panel b' heading.
-# Run: Rscript "<archive>/code/R2_rewrite/figures/scripts/P31R_PA_FigS8.R"
+# Run: Rscript "<archive>/code/R2_rewrite/review_R2/reposition_2026-11-22/pathA_fig_2026-11-29/figures/scripts/P31R_PA_FigS8.R"
 
 .this <- normalizePath(sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE)), winslash = "/")
 source(file.path(dirname(.this), "P31R_fig_common.R"))
@@ -13,7 +13,7 @@ af3_begin("FigureS8")
 EN <- "\u2013"
 num <- function(id, idx = NULL) as.numeric(p31r_ledger(id, idx))
 TIERS <- "v3.2/_engine_root/results/repro_phase1_hg38/_fig_results/phase4_annotation/table_s_pair_evidence_tiered.csv"
-COV   <- "R2_rewrite/review_R2/reposition_2026-11-22/pathA_step2_2026-11-28/STEP2_COVERAGE_PROPOSED.tsv"
+COV   <- "R1_stage1/S1R1_R2_18_p13_ext/P13_COVERAGE_81.tsv"
 BRIDGE <- "V4_local/source_data/l3_metabolite/bridge_screen_results.csv"
 
 ph <- af3_read("R2_rewrite/posthoc/P31R_posthoc_results.tsv", "a", sep = "\t")
@@ -46,9 +46,9 @@ invisible(af3_source(TIERS, "b"))
 cov <- af3_read(COV, "b", sep = "\t")
 br  <- af3_read(BRIDGE, "b")
 CHECKS <- data.table(col = c("external_outcome", "kidney_marker", "eas_outcome", "eas_matched", "platform", "eas_protein", "second_signal"),
-                     head = c("Second outcome\ndata set", "Second kidney\nmarker", "East Asian\noutcome data", "East Asian instrument\nand outcome",
+                     head = c("Second outcome\ndata sets", "Second kidney\nmarker", "East Asian\noutcome data", "East Asian instrument\nand outcome",
                               "Second\nplatform", "East Asian\nprotein data", "Same\nprotein"),
-                     grp = c(1, 1, 1, 1, 2, 2, 3), led = c("L600", "L601", "L604", "L605", "L602", "L603", "L606"))
+                     grp = c(1, 1, 1, 1, 2, 2, 3), led = c("L162", "L601", "L604", "L605", "L602", "L603", "L606"))
 STATES <- c("agree", "differ", "inconclusive", "not testable", "not applicable")
 stopifnot(nrow(cov) == num("L010"), !anyDuplicated(cov[, .(protein, outcome)]),
           setequal(paste(cov$protein, cov$outcome), paste(pe$gene, pe$outcome)), all(CHECKS$col %in% names(cov)))
@@ -63,7 +63,7 @@ for (i in seq_len(nrow(CHECKS))) {
   if (!is.null(L$differ_pairs)) stopifnot(setequal(paste0(cov[v == "differ"]$protein, "-", cov[v == "differ"]$outcome), unlist(L$differ_pairs)))
 }
 stopifnot(sum(cov$second_signal == "seen") == num("L562", 6),
-          all(cov[!outcome %in% c("T2D", "CAD")]$external_outcome == "not applicable"),
+          all(cov[outcome == "NAFLD"]$external_outcome == "not applicable"), !any(cov[outcome != "NAFLD"]$external_outcome == "not applicable"),
           all(cov[!outcome %in% c("eGFR", "CKD")]$kidney_marker == "not applicable"))
 # cross-panel: the second outcome dataset column is panel a's classification
 xo <- merge(cov[outcome %in% c("T2D", "CAD"), .(gene = protein, outcome, external_outcome)], ph[, .(gene, outcome, p, same)], by = c("gene", "outcome"))
@@ -71,7 +71,7 @@ stopifnot(nrow(xo) == nrow(ph), identical(xo$external_outcome == "agree", xo$sam
           !any(xo$external_outcome == "differ"), all(xo[!(same & p < P05)]$external_outcome == "inconclusive"))
 # no resolved result in any of the seven columns (L608)
 res <- cov[, Reduce(`|`, lapply(CHECKS$col, function(cc) get(cc) %in% c("agree", "differ")))]
-L608 <- p31r_ledger("L608")
+L608 <- p31r_ledger("L163")   # p13w3: after N3 (was L608)
 stopifnot(sum(!res) == L608[[1]], L608[[2]] == nrow(cov),
           setequal(paste0(cov[!res]$protein, "-", cov[!res]$outcome), unlist(L608[[3]])))
 # metabolite screen (L209: tests, proteins, metabolites, colocalizations, at proteins)
